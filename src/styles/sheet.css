@@ -1,0 +1,107 @@
+/* A panel that slides up from the bottom of a phone */
+.has-sheet {
+  overflow: hidden;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 620px;
+  max-height: 86vh;
+  max-height: 86dvh;
+  margin: auto auto 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 28px 28px 0 0;
+  background: #fff;
+  color: var(--ink);
+  animation: sheet-up 0.36s var(--ease);
+}
+
+.sheet::backdrop {
+  background: rgba(20, 20, 26, 0.55);
+  animation: sheet-fade 0.2s;
+}
+
+.sheet__body {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+
+.sheet__top {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px 14px 10px 22px;
+  touch-action: none;
+}
+
+.sheet__top::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: calc(50% - 21px);
+  width: 42px;
+  height: 5px;
+  border-radius: 3px;
+  background: #c9c9d2;
+}
+
+.sheet__top h2 {
+  font: 700 26px/1.1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.sheet__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #f0f0f4;
+}
+
+.sheet__content {
+  padding: 6px 22px calc(26px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sheet--tinted {
+  --sheet-soft: color-mix(in srgb, var(--sheet-tint) 50%, #fff);
+}
+
+.sheet--tinted .sheet__top {
+  padding-bottom: 18px;
+  background: var(--sheet-soft);
+}
+
+.sheet--tinted .sheet__top::before {
+  background: rgba(20, 20, 26, 0.3);
+}
+
+.sheet--tinted .sheet__close {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.sheet--tinted .sheet__content {
+  padding-top: 20px;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-fade {
+  from {
+    opacity: 0;
+  }
+}

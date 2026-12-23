@@ -1,0 +1,9 @@
+export const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+// Phones get layouts of their own. Keep in step with the 760px rules in styles/.
+export const PHONE = "(max-width: 760px)";
+// Wide and tall enough to pin a section, and the visitor is fine with motion.
+export const CAN_PIN =
+  "(min-width: 1001px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
+
+export const matches = (query) => window.matchMedia(query).matches;
+export const prefersReducedMotion = () => matches(REDUCED_MOTION);

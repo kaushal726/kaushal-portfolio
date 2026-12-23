@@ -1,0 +1,339 @@
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: end;
+}
+
+.about-hero img {
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  border-radius: 34px;
+  object-fit: cover;
+  object-position: 50% 15%;
+  rotate: 2.5deg;
+}
+
+.about-hero__actions {
+  margin-top: 26px;
+}
+
+/* What I do */
+.services {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.services .card {
+  padding: 24px;
+  background: var(--tint);
+}
+
+.services__art {
+  padding: 10px 6px 26px;
+}
+
+/* Where I've worked */
+.timeline {
+  margin: 42px 0 26px;
+}
+
+.timeline__bars {
+  position: relative;
+  height: 92px;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.timeline__bar {
+  position: absolute;
+  top: 0;
+  min-width: 44px;
+  height: 100%;
+  padding: 0 12px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: var(--tint);
+  color: var(--ink);
+  font: 700 20px var(--display);
+  white-space: nowrap;
+  transition: background 0.28s var(--ease), color 0.28s var(--ease), transform 0.28s var(--ease);
+}
+
+.timeline__bar[aria-pressed="true"] {
+  background: var(--color);
+  color: #fff;
+}
+
+.timeline__years {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 10px;
+  color: #3c3c46;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.job {
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.job h3 {
+  font: 700 clamp(32px, 4vw, 54px) / 1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.job__title {
+  margin-top: 10px;
+  color: #1b4f9c;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.job__text {
+  max-width: 60ch;
+  margin: 18px 0 22px;
+  color: var(--ink-soft);
+  font-size: 21px;
+}
+
+/* Clarity over cleverness */
+.code-style {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(28px, 5vw, 76px);
+  align-items: center;
+}
+
+.code-style .row {
+  margin-top: 28px;
+}
+
+.code-style__sample {
+  min-height: 330px;
+  padding: 28px;
+  overflow-x: auto;
+  border-radius: 26px;
+  background: #24242d;
+  font: 500 clamp(13px, 1.2vw, 16.5px) / 1.75 var(--mono);
+}
+
+.code-style__sample:focus-visible {
+  outline: 3px solid var(--sun);
+}
+
+.code-style__sample code {
+  display: block;
+  font: inherit;
+}
+
+.code-style__line {
+  display: block;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 56px;
+}
+
+/* Toolbox */
+.job__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 28px clamp(28px, 5vw, 80px);
+  align-items: stretch;
+}
+
+/* Tiles stretch to fill their row, so the card has no empty side. */
+.job__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.job__stack li {
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
+  min-height: 58px;
+  padding: 8px 20px;
+  border-radius: 18px;
+  font: 700 20px/1.1 var(--display);
+}
+
+.toolbox {
+  display: grid;
+  grid-auto-flow: dense;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.drawer {
+  padding: 28px;
+  border-radius: 28px;
+  color: var(--drawer-ink);
+}
+
+.drawer--wide {
+  grid-column: span 2;
+}
+
+.drawer h3 {
+  font: 800 clamp(30px, 3vw, 42px) / 1 var(--display);
+  letter-spacing: -0.025em;
+}
+
+.drawer p {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.drawer ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drawer--small ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tool {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 11px;
+  min-height: 112px;
+  padding: 14px 6px;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  transition: transform 0.28s var(--ease);
+}
+
+.tool svg {
+  flex: none;
+}
+
+@media (hover: hover) {
+  .tool:hover {
+    transform: translateY(-5px);
+  }
+
+  .timeline__bar[aria-pressed="false"]:hover {
+    transform: scaleY(1.05);
+  }
+}
+
+@media (max-width: 1000px) {
+  .services,
+  .toolbox {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  /* The photo comes first and whole, then the words. */
+  .about-cover {
+    padding-top: 92px;
+    padding-bottom: 36px;
+  }
+
+  .about-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    align-items: stretch;
+  }
+
+  .about-hero img {
+    order: -1;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 1 / 0.76;
+    border-radius: 26px;
+    object-fit: cover;
+    object-position: 50% 0;
+    rotate: none;
+  }
+
+  .about-hero .lead {
+    margin-top: 16px;
+  }
+
+  .about-hero__actions {
+    flex-wrap: nowrap;
+  }
+
+  .about-hero__actions .button {
+    flex: 1 1 auto;
+    padding: 0 12px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  .job__title {
+    margin: 0;
+  }
+
+  .job__text {
+    max-width: none;
+    margin: 12px 0 0;
+    font-size: 18px;
+  }
+
+  .job__stack {
+    gap: 7px;
+    margin-top: 20px;
+  }
+
+  .job__stack li {
+    min-height: 42px;
+    padding: 6px 12px;
+    border-radius: 13px;
+    font-size: 16px;
+  }
+
+  /* An app grid: logo on top, name below */
+  .tool-sheet {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .tool-logos {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+  }
+
+  .phone-list .tool-logos svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .tool {
+    min-height: 96px;
+    padding: 10px 4px;
+    border-radius: 18px;
+    background: #f1f1f5;
+    font-size: 14px;
+  }
+}

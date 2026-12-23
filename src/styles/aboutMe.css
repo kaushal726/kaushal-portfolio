@@ -1,0 +1,278 @@
+/* "A little about me" on Home */
+.me__backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+
+.me__pin {
+  position: relative;
+}
+
+.me__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 5vw, 76px);
+  align-items: center;
+  margin-top: 44px;
+}
+
+.me__lead {
+  margin-bottom: 20px;
+  color: var(--ink-soft);
+  font-size: 20px;
+}
+
+/* The steps */
+.me__step {
+  position: relative;
+  border-bottom: 1.5px solid rgba(20, 20, 26, 0.16);
+}
+
+.me__step button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 60px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 700 25px var(--display);
+  text-align: left;
+}
+
+.me__plus {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.me__plus::before,
+.me__plus::after {
+  content: "";
+  position: absolute;
+  inset: 8px 0;
+  background: var(--ink);
+}
+
+.me__plus::after {
+  transform: rotate(90deg);
+  transition: transform 0.28s var(--ease);
+}
+
+.me__step--on .me__plus::after {
+  transform: none;
+}
+
+.me__text {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s var(--ease);
+}
+
+.me__step--on .me__text {
+  grid-template-rows: 1fr;
+}
+
+.me__text p {
+  min-height: 0;
+  padding-right: 40px;
+  overflow: hidden;
+  color: #3c3c46;
+}
+
+.me__text p::after {
+  content: "";
+  display: block;
+  height: 18px;
+}
+
+.me__bar {
+  position: absolute;
+  bottom: -1.5px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--ink);
+  opacity: 0;
+  transform-origin: left;
+}
+
+.me__step--on .me__bar {
+  opacity: 1;
+}
+
+.me--auto .me__step--on .me__bar {
+  animation: fill var(--step-time) linear;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* The picture */
+.me__stage {
+  position: relative;
+  height: 560px;
+  overflow: hidden;
+  border-radius: 30px;
+}
+
+.me__pane {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s var(--ease), visibility 0.28s;
+}
+
+.me__pane--on {
+  opacity: 1;
+  visibility: visible;
+}
+
+.me__card {
+  width: min(460px, 100%);
+  padding: 26px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 44px rgba(10, 40, 48, 0.16);
+}
+
+.me__pane--on .me__card {
+  animation: card-in 0.5s var(--ease) backwards;
+}
+
+.me__pane--on .me-in {
+  animation: enter 0.4s var(--ease) calc(var(--order) * 0.05s + 0.06s) backwards;
+}
+
+@keyframes card-in {
+  from {
+    transform: translateY(22px) scale(0.97);
+  }
+}
+
+.me-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.me-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.me-head b {
+  display: block;
+  font-weight: 600;
+}
+
+.me-head div span {
+  color: var(--ink-quiet);
+  font-size: 15px;
+}
+
+.me-head__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+}
+
+.me-head__status {
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.me-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid #ececf0;
+  font-size: 18px;
+}
+
+.me-line__label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.me-line__value {
+  color: var(--ink-quiet);
+  white-space: nowrap;
+}
+
+.me-line__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1f8f4e;
+  color: #fff;
+}
+
+.me-link {
+  padding-top: 14px;
+}
+
+/* Keep in step with CAN_PIN in lib/media.js */
+@media (min-width: 1001px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .me {
+    height: 400vh;
+    padding: 0;
+  }
+
+  .me__pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100vh;
+    padding: 34px var(--side) 84px;
+  }
+
+  .me__columns {
+    margin-top: 30px;
+  }
+
+  .me__stage {
+    height: min(560px, 62vh);
+  }
+
+  .me__step button {
+    min-height: 54px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .me-line {
+    padding: 13px 0;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  .me-line__label {
+    gap: 9px;
+  }
+}

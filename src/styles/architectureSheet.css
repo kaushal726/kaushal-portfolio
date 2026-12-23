@@ -1,0 +1,23 @@
+/* The drawing continues the coloured top of its sheet. */
+.architecture-sheet__art {
+  display: grid;
+  place-items: center;
+  margin: -20px -22px 0;
+  padding: 0 16px 20px;
+  background: var(--sheet-soft);
+}
+
+.architecture-sheet__art svg {
+  height: 170px;
+}
+
+.architecture-sheet__tagline {
+  margin: 18px 0 8px;
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+.architecture-sheet__stack {
+  gap: 8px;
+  margin-top: 18px;
+}

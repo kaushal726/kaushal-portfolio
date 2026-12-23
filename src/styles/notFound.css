@@ -1,0 +1,62 @@
+.lost-hero {
+  min-height: calc(100vh - 10px);
+  min-height: calc(100svh - 10px);
+  padding-bottom: 120px;
+}
+
+.lost {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  align-items: end;
+}
+
+.lost > div {
+  padding-bottom: 20px;
+}
+
+.lost__actions {
+  margin-top: 28px;
+}
+
+.wicket {
+  width: 100%;
+  overflow: visible;
+}
+
+/* The ball arrives, then the stumps lean and the bails fly. */
+.ball {
+  animation: bowl 0.75s cubic-bezier(0.5, 0.1, 0.9, 0.6) both;
+}
+
+.stump {
+  transform: translateX(var(--slide)) rotate(var(--lean));
+  animation: knock 0.8s 0.75s var(--ease) both;
+}
+
+.bail {
+  transform: translate(var(--slide), -190px) rotate(var(--spin));
+  animation: knock 1s 0.75s var(--ease) both;
+}
+
+@keyframes bowl {
+  from {
+    transform: translate(-620px, -330px) scale(0.3);
+  }
+}
+
+@keyframes knock {
+  from {
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .lost {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wicket {
+    max-height: 46vh;
+  }
+}

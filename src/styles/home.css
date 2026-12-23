@@ -1,0 +1,267 @@
+/* Signature hero */
+.home-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  height: 100svh;
+  min-height: 540px;
+  margin: 0 -10px;
+  overflow: hidden;
+  background: #075a66;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.home-hero__signature {
+  position: relative;
+  width: min(620px, 78%);
+  margin-top: -40px;
+}
+
+.home-hero__signature img {
+  width: 100%;
+  animation: sign 2.6s cubic-bezier(0.5, 0.1, 0.2, 1) 0.3s backwards;
+}
+
+@keyframes sign {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% 0 -10% 0);
+  }
+}
+
+.home-hero__scroll {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  transform: translateX(-50%);
+}
+
+.home-hero__hint {
+  padding: 6px 15px;
+  border-radius: 99px;
+  background: #06343c;
+}
+
+.home-hero__mouse {
+  display: grid;
+  justify-items: center;
+  width: 28px;
+  height: 44px;
+  padding-top: 7px;
+  border: 2.5px solid #fff;
+  border-radius: 14px;
+}
+
+.home-hero__mouse span {
+  width: 4px;
+  height: 9px;
+  border-radius: 2px;
+  background: #fff;
+  animation: wheel 1.8s ease-in-out infinite;
+}
+
+@keyframes wheel {
+  50% {
+    transform: translateY(12px);
+  }
+}
+
+/* Introduction */
+.intro {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: clamp(26px, 4vw, 60px);
+  align-items: center;
+}
+
+.intro__photo {
+  width: 250px;
+  height: 300px;
+  border-radius: 28px;
+  object-fit: cover;
+  object-position: 50% 18%;
+  rotate: -3deg;
+}
+
+.intro__hello {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.intro__name {
+  margin-top: 4px;
+  font: 800 clamp(58px, 9vw, 136px) / 0.92 var(--display);
+  letter-spacing: -0.045em;
+}
+
+.intro__role {
+  margin-top: 18px;
+  color: var(--accent-deep);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.intro__text {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px clamp(26px, 4vw, 60px);
+  margin-top: 44px;
+  color: var(--ink-soft);
+  font-size: 21px;
+}
+
+.intro__actions {
+  margin: 30px 0 40px;
+}
+
+/* Skills that never stop rolling */
+.skills {
+  display: flex;
+  margin-top: 16px;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.skills__list {
+  display: flex;
+  flex: none;
+  gap: 14px;
+  padding-right: 14px;
+  animation: roll 46s linear infinite;
+}
+
+.skills--reverse .skills__list {
+  animation-direction: reverse;
+}
+
+@keyframes roll {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.skills__list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 24px 13px 18px;
+  border-radius: 16px;
+  font-size: 23px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The end of the page */
+.ending {
+  --tint: #f4f3f6;
+  padding-bottom: 104px;
+}
+
+.ending__call {
+  display: grid;
+  justify-items: center;
+  gap: 30px;
+  text-align: center;
+}
+
+.ending__call .title {
+  max-width: 15ch;
+}
+
+.ending__call .slide {
+  width: min(400px, 100%);
+}
+
+.ending__links {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 40px;
+  margin: 72px 0 32px;
+}
+
+.ending__links p {
+  max-width: 40ch;
+  color: var(--ink-soft);
+  font-size: 20px;
+}
+
+.ending__name {
+  position: relative;
+  height: clamp(240px, 30vw, 440px);
+  overflow: hidden;
+  border-radius: 28px;
+  background: #0a7480;
+  color: #fff;
+}
+
+.ending__name img {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  width: clamp(120px, 15vw, 210px);
+}
+
+.ending__name span {
+  position: absolute;
+  bottom: -0.21em;
+  left: 1.2vw;
+  font: 800 clamp(82px, 21.5vw, 330px) / 1 var(--display);
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .skills {
+    margin-top: 10px;
+  }
+
+  .skills__list {
+    gap: 10px;
+    padding-right: 10px;
+  }
+
+  .skills__list li {
+    padding: 10px 17px 10px 13px;
+    font-size: 19px;
+  }
+
+  .ending__call .title {
+    font-size: 44px;
+  }
+
+  .ending__links {
+    display: block;
+    margin: 40px 0;
+  }
+
+  .ending__links p,
+  .ending__links nav:first-of-type {
+    display: none;
+  }
+
+  .ending__links nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 24px;
+  }
+
+  .ending__links .text-link {
+    justify-content: center;
+    min-width: 44px;
+  }
+}

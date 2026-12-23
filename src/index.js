@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
+import './styles/base.css'; // before App, so each page's own styles can build on these
+import './styles/layout.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
