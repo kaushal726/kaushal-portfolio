@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import photo from "../../assets/kaushal.jpg";
+import signature from "../../assets/signature.svg";
 import { links, routes } from "../../content/site";
 import { NotesArt, ResumeArt } from "../illustrations/menu";
 import Icon from "../ui/Icon";
@@ -23,8 +23,8 @@ const DockMenu = ({ id, onClose }) => {
     <ul id={id} className="dock-menu">
       <li className="dock-menu__about">
         <Link to={routes.about} onClick={onClose}>
-          <img src={photo} alt="" />
           <b>About me</b>
+          <img src={signature} alt="" />
         </Link>
       </li>
       <li className="dock-menu__guestbook">
