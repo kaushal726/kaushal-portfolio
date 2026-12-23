@@ -1,61 +1,102 @@
-# My Portfolio
+# Kaushal Raj
 
-Welcome to my portfolio! I'm Kaushal Raj a MERN stack developer passionate about creating web applications that deliver seamless user experiences. This portfolio showcases my skills, projects, and a glimpse into my journey as a developer.
+My portfolio, live at **[kaushalraj.online](https://kaushalraj.online)**.
 
-## Sections
+I'm a full-stack and DevOps developer, now exploring AI engineering. This site shows how I work, and visitors can write on it too: publish an article, or draw a note for the wall.
 
--
+[![The home page: a white signature on a moving peacock background](docs/home.jpg)](https://kaushalraj.online)
 
-1. **Home**: Get to know me and my skills at a glance.
-2. **About**: Learn more about my background, interests, and what drives my passion for web development.
-3. **Projects**: Explore some of the exciting projects I've worked on. Each project comes with a brief description and links to view the code or live demo.
-4. **Contact**: Reach out to me! Whether you have a project in mind or just want to connect, I'm always open to new opportunities and collaborations.
+<p align="center">
+  <img src="docs/phone-work.jpg" width="30%" alt="The Work page on a phone">
+  <img src="docs/phone-community.jpg" width="30%" alt="The Community page on a phone">
+  <img src="docs/phone-guestbook.jpg" width="30%" alt="The Guestbook page on a phone">
+</p>
 
-## How to Clone
+## What's inside
 
-To get a copy of this portfolio up and running on your local machine, follow these simple steps:
+| Page | What it does |
+| --- | --- |
+| [Home](https://kaushalraj.online) | My signature on a WebGL background, my skills, the time I've been working, and a quote for the day |
+| [About](https://kaushalraj.online/about) | Where I've worked and the tools I use |
+| [Work](https://kaushalraj.online/work) | e-BillX, my billing app, and the architectures I've worked with |
+| [Community](https://kaushalraj.online/community) | Sign in with Google to publish articles and short posts, and to like others' |
+| [Guestbook](https://kaushalraj.online/guestbook) | Draw or write a note, no account needed |
+| [Contact](https://kaushalraj.online/contact) | A letter that lands in my inbox |
+| [Search](https://kaushalraj.online/search) | Finds pages, skills and architectures |
 
-1. **Clone the Repository:**
-   ```bash
-   git clone [https://github.com/kaushal726/kaushal-portfolio.git]
-   ```
-2. **Jump To Repository:**
-   ```bash
-   cd kaushal-portfolio
-   ```
-3. **Start the development Server:**
-   ```bash
-   npm run start
-   ```
+Nothing a visitor writes is public until I've read it. Phones get their own layouts, not the desktop page squeezed into one column.
 
-## About Me
+## How it fits together
 
-Hello, I'm Kaushal Raj, a results-driven MERN stack developer . I am deeply passionate about crafting web applications that not only meet technical excellence but also provide meaningful solutions to users.
+```mermaid
+flowchart LR
+  B[Browser] -->|pages| N[Netlify<br>React site]
+  B -->|notes and posts| W[Cloudflare Worker<br>Hono API]
+  W --> D[(D1<br>SQLite)]
+  B -->|sign-in| G[Google]
+  B -->|contact form| E[EmailJS]
+```
 
-### Background and Motivation
+- **Site:** React 18 and React Router, with plain CSS. The home background is a small hand-written shader.
+- **API:** TypeScript on a Cloudflare Worker, with a D1 database.
+- **Sign-in:** Google confirms who you are. The Worker checks that and gives the browser its own 30-day session.
 
-My journey into web development started with a fascination for technology and a desire to contribute to the ever-evolving digital landscape. This curiosity led me to explore various programming languages and frameworks, ultimately finding my niche in the MERN (MongoDB, Express.js, React.js, Node.js) stack.
+## Run it on your computer
 
-### Technical Skills
+You need Node 22.19 or newer.
 
-My technical expertise spans both the frontend and backend, allowing me to create seamless and robust applications. Here's a breakdown of my key skills:
+**1. Get the code**
 
-- **Frontend:** I specialize in developing dynamic user interfaces using React.js. Proficient in crafting responsive and user-friendly experiences with HTML, CSS, and JavaScript.
+```bash
+git clone https://github.com/kaushal726/kaushal-portfolio.git
+cd kaushal-portfolio
+npm install
+```
 
-- **Backend:** Skilled in building server-side applications with Node.js and Express.js. I focus on creating scalable and efficient backend solutions that power the frontend.
+**2. Start the API** in one terminal. It uses a local database, so nothing touches the live one.
 
-- **Database:** I have hands-on experience working with MongoDB, utilizing its flexibility and scalability to design effective database structures.
+```bash
+cd api
+npm install
+cp .dev.vars.example .dev.vars   # then set SESSION_SECRET to a long random string
+npm run db:migrate:local
+npm run dev                      # http://localhost:8799
+```
 
-- **Version Control:** Proficient in using Git and GitHub for collaborative development, version control, and code management.
+**3. Start the site** in another terminal, from the main folder. The API only accepts port 3100.
 
-- **Tools:** I am well-versed in utilizing tools such as Visual Studio Code for efficient coding, Postman for API testing, and npm for package management.
+```bash
+PORT=3100 npm start              # http://localhost:3100
+```
 
-### Connect With Me
+The site also opens without the API, but Community and Guestbook will have nothing to load. The contact form sends real email even from your computer.
 
-Feel free to connect with me on the following platforms:
+## Where things are
 
-- **LinkedIn:** [LinkedIn](https://linkedin.com/in/kaushal726)
-- **GitHub:** [GitHub](https://github.com/kaushal726)
-- **Email:** [Email](mailto:guddu797976@gmail.com)
+```text
+src/
+  content/      facts, lists and links: start here to make it yours
+  pages/        one folder per page
+  components/   ui/ (small parts), layout/ (menu, footer), illustrations/
+  hooks/, lib/  shared logic
+  styles/       one CSS file per area
+api/
+  src/          the Worker: auth/, notes/, posts/
+  migrations/   the database, one step per file
+  tests/        run with npm test inside api/
+```
 
-I'm excited about the opportunities ahead and looking forward to sharing my passion for web development with the world. Thanks for visiting!
+Every API request and the steps to set up your own copy are in [api/README.md](api/README.md).
+
+## Putting it live
+
+- **Site:** Netlify builds every pull request as a preview, and publishes `main` on its own.
+- **API:** goes live only when `npx wrangler deploy` is run inside `api/`.
+
+## Using it for your own site
+
+Start with `src/content/`, then the headings inside `src/pages/`. In `src/content/site.js`, replace the EmailJS keys, or your visitors' messages will come to me.
+
+## Say hello
+
+[kausraj11@gmail.com](mailto:kausraj11@gmail.com) · [LinkedIn](https://www.linkedin.com/in/kaushal-raj-074673213) · [GitHub](https://github.com/kaushal726)
