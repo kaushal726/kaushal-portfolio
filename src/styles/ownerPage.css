@@ -1,0 +1,21 @@
+/* Pages only the owner uses */
+.owner-hero__pages {
+  margin-top: 26px;
+}
+
+.owner-hero__pages .pill {
+  text-decoration: none;
+}
+
+.owner-hero__pages .pill[aria-current="page"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.review-problem {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+  padding-top: 36px;
+  padding-bottom: 36px;
+}

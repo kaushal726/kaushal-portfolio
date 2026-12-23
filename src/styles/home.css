@@ -239,8 +239,29 @@
     font-size: 19px;
   }
 
+  .ending {
+    margin: 0 -10px -10px;
+    padding-bottom: 0;
+    border-radius: 28px 28px 0 0;
+  }
+
   .ending__call .title {
     font-size: 44px;
+  }
+
+  /* Fills the bottom of the screen, with the name standing just above the menu */
+  .ending__name {
+    height: calc(62vw + var(--dock-room));
+    margin: 0 calc(var(--side) * -1);
+    border-radius: 28px 28px 0 0;
+  }
+
+  .ending__name span {
+    bottom: calc(var(--dock-room) - 0.12em);
+    left: -0.03em; /* evens out the tight letter spacing */
+    width: 100%;
+    font-size: 29vw;
+    text-align: center;
   }
 
   .ending__links {

@@ -1,0 +1,325 @@
+.guestbook-hero {
+  padding-bottom: 60px;
+}
+
+/* A drawing, on the pad and on a note */
+.drawing {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* Writing a note */
+.writer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 60px);
+  align-items: center;
+}
+
+.writer__paper {
+  padding: 22px;
+  border-radius: 12px 12px 40px 12px;
+  transition: background 0.2s;
+}
+
+.pad {
+  position: relative;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: crosshair;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.pad__hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  font: 700 22px var(--display);
+  pointer-events: none;
+}
+
+.writer__message {
+  width: 100%;
+  min-height: 62px;
+  margin-top: 14px;
+  padding: 0 18px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.5);
+  font: 700 24px/1.25 var(--display);
+}
+
+.writer__name {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 18px;
+  border: 2px solid #d6d6de;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.writer__message::placeholder,
+.writer__name::placeholder {
+  color: var(--ink-quiet);
+  opacity: 1;
+}
+
+.writer__message:focus,
+.writer__name:focus {
+  border-color: var(--ink);
+  outline: 0;
+}
+
+.writer__tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.writer__tools span {
+  flex: 1;
+  padding-left: 4px;
+}
+
+.writer__tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.5);
+  font-weight: 600;
+}
+
+.swatches {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.subtitle + .swatches {
+  margin-top: 22px;
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+.swatches--pen .swatch {
+  border-radius: 50%;
+  color: #fff;
+}
+
+.swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ink);
+}
+
+.writer__label {
+  display: block;
+  margin: 26px 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.writer__error {
+  min-height: 26px;
+  margin: 8px 0 10px;
+  color: #7a1408;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.writer__send {
+  min-height: 60px;
+  padding: 0 32px;
+  font-size: 19px;
+}
+
+/* A note */
+.sticky {
+  position: relative;
+  padding: 18px 20px 16px;
+  border-radius: 6px 6px 24px 6px;
+  color: var(--ink);
+  box-shadow: 0 10px 22px rgba(60, 20, 30, 0.13);
+}
+
+.sticky__message {
+  margin-top: 8px;
+  font: 700 22px/1.2 var(--display);
+  overflow-wrap: anywhere;
+}
+
+.sticky__name {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.sticky__tag {
+  margin-top: 12px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sticky--loading {
+  min-height: 210px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: none;
+  animation: sticky-wait 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes sticky-wait {
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* The wall */
+.wall__notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 34px 30px;
+  align-items: start;
+  margin-top: 44px;
+}
+
+.wall .notice {
+  margin-top: 36px;
+}
+
+.wall__drag-hint {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 761px) {
+  .wall__drag-hint {
+    display: block;
+  }
+
+  .sticky--loose {
+    cursor: grab;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: box-shadow 0.2s;
+  }
+
+  .sticky--loose:active {
+    cursor: grabbing;
+    box-shadow: 0 24px 44px rgba(60, 20, 30, 0.24);
+  }
+}
+
+@media (max-width: 760px) {
+  .guestbook-hero {
+    padding-bottom: 36px;
+  }
+
+  .guestbook-hero__write {
+    align-self: flex-start;
+    min-height: 56px;
+    margin-top: 24px;
+    padding: 0 30px;
+    font-size: 18px;
+  }
+
+  .writer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .writer__paper {
+    padding: 12px;
+    border-radius: 10px 10px 30px 10px;
+  }
+
+  .writer__message {
+    min-height: 52px;
+    margin-top: 10px;
+    padding: 0 14px;
+    font-size: 19px;
+  }
+
+  .swatches {
+    justify-content: space-between;
+  }
+
+  .swatches:first-of-type {
+    margin-top: 0;
+  }
+
+  /* Still read aloud. On screen the placeholder says it, which leaves room for the button. */
+  .writer__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .writer__name {
+    margin-top: 18px;
+  }
+
+  .writer__error {
+    min-height: 0;
+    margin: 10px 0;
+  }
+
+  .writer__error:empty {
+    margin: 14px 0 0;
+  }
+
+  .writer__send {
+    width: 100%;
+  }
+
+  /* Two notes side by side, the same height in each pair. */
+  .wall__notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+    align-items: stretch;
+    margin: 26px -8px 0;
+  }
+
+  .sticky {
+    padding: 12px 14px 14px;
+    border-radius: 5px 5px 20px 5px;
+  }
+
+  .sticky__message {
+    font-size: 18px;
+  }
+
+  .sticky--loading {
+    min-height: 170px;
+  }
+}

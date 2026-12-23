@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import signature from "../../assets/signature.svg";
-import { links, navigation } from "../../content/site";
+import { links, navigation, routes } from "../../content/site";
 import SignatureField, { FOOTER_LIGHTNESS } from "../ui/SignatureField";
 
 const FIELD_OFFSET = 9; // starts the colours somewhere other than the Home hero does
@@ -32,6 +32,9 @@ const SiteFooter = () => (
           {label}
         </a>
       ))}
+      <Link className="text-link" to={routes.privacy}>
+        Privacy
+      </Link>
     </nav>
   </footer>
 );

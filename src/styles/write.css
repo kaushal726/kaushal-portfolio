@@ -1,0 +1,248 @@
+.write {
+  padding-top: clamp(28px, 3vw, 44px);
+}
+
+.write > * {
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 20px;
+  padding: clamp(16px, 3vw, 40px);
+  border-radius: 30px;
+  background: #fff;
+}
+
+.editor__cover {
+  position: relative;
+  aspect-ratio: 21 / 8;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+}
+
+.editor__cover .pill {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+}
+
+/* The box and the hidden copy of its text share one grid cell and the same type. */
+.growing {
+  display: grid;
+  min-width: 0;
+}
+
+.growing::after {
+  content: attr(data-text);
+  visibility: hidden;
+}
+
+.growing textarea,
+.growing::after {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.growing textarea {
+  overflow: hidden;
+  background: none;
+  outline: 0;
+  resize: none;
+}
+
+.growing textarea::placeholder {
+  color: var(--ink-quiet);
+  opacity: 1;
+}
+
+.editor__title {
+  font: 800 clamp(34px, 4.4vw, 58px) / 1.05 var(--display);
+  letter-spacing: -0.03em;
+}
+
+.editor__body {
+  min-height: 320px;
+  font-size: 20px;
+  line-height: 1.65;
+}
+
+.editor__post {
+  min-height: 220px;
+  font: 700 clamp(28px, 3.4vw, 44px) / 1.12 var(--display);
+  letter-spacing: -0.02em;
+}
+
+/* Stays in reach while a long article scrolls */
+.editor__tools {
+  position: sticky;
+  z-index: 1;
+  top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.editor__tools .pill {
+  margin-left: auto;
+}
+
+.editor__tools .pill:not([aria-pressed="true"]) {
+  background: #f0f0f4;
+}
+
+.mark-bar {
+  display: flex;
+  border-radius: 16px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.mark-bar button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+}
+
+.mark-bar button:focus-visible {
+  outline-color: var(--sun);
+  outline-offset: -4px;
+}
+
+.cover-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 6px;
+}
+
+.cover-picker button {
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+}
+
+.cover-picker button[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ink);
+}
+
+.write__end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.write__length {
+  font-weight: 600;
+}
+
+.write__send {
+  flex: none;
+  min-height: 60px;
+  padding: 0 32px;
+  font-size: 19px;
+}
+
+.write__hint {
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
+.write__loading {
+  min-height: 420px;
+  border-radius: 30px;
+  background: #fff;
+}
+
+@media (hover: hover) {
+  .mark-bar button:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+}
+
+@media (max-width: 760px) {
+  /* The paper is the page: no box inside a box. */
+  .write.write.panel {
+    background: #fff;
+  }
+
+  .editor {
+    gap: 20px;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .editor__cover {
+    aspect-ratio: 16 / 7;
+  }
+
+  .editor__body {
+    min-height: 240px;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .editor__tools {
+    justify-content: flex-start;
+  }
+
+  .editor__tools .pill {
+    padding: 0 14px;
+  }
+
+  .write .pill[aria-pressed="false"],
+  .write__loading {
+    background: #f0f0f4;
+  }
+
+  .mark-bar {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .mark-bar button {
+    flex: 1 0 44px;
+  }
+
+  .write__end {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .write__send {
+    width: 100%;
+  }
+
+  .write__hint {
+    text-align: center;
+  }
+}

@@ -38,6 +38,8 @@ export const searchIndex = [
     to: routes.work,
     words: "projects portfolio",
   },
+  { kind: "Page", title: "Community", tint: "#BDE7C8", icon: "chat", text: "Read an article, or publish your own", to: routes.community, words: "blog post write publish feed" },
+  { kind: "Page", title: "Guestbook", tint: "#FFC3D3", icon: "note", text: "Draw a note for my wall", to: routes.guestbook, words: "sign message drawing visitor" },
   { kind: "Page", title: "Contact", tint: "#93D9DB", icon: "mail", text: "Write to me", to: routes.contact, words: "email hire linkedin github" },
   {
     kind: "Project",

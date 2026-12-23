@@ -42,6 +42,11 @@
   color: #fff;
 }
 
+.hero--short {
+  min-height: 0;
+  padding-top: 150px;
+}
+
 .hero--ink {
   color: var(--ink);
 }
@@ -77,62 +82,6 @@
 
 .topbar--ink .topbar__home img {
   filter: invert(1);
-}
-
-/* Dock */
-.dock {
-  position: fixed;
-  z-index: 9;
-  left: 50%;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-  padding: 9px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.82);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 8px 28px rgba(20, 20, 26, 0.2);
-  transform: translateX(-50%);
-}
-
-.dock__item {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 15px;
-  background: #fff;
-  color: var(--ink);
-  transform-origin: bottom;
-  transition: transform 0.2s var(--ease), background 0.15s, color 0.15s;
-}
-
-.dock__item[aria-current="page"] {
-  background: var(--ink);
-  color: #fff;
-}
-
-.dock__item span {
-  position: absolute;
-  bottom: calc(100% + 10px);
-  padding: 6px 11px;
-  border-radius: 9px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.5;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s;
-}
-
-.dock__item:focus-visible span {
-  opacity: 1;
 }
 
 /* Footer */
@@ -224,10 +173,6 @@
 }
 
 @media (hover: hover) {
-  .dock__item:hover span {
-    opacity: 1;
-  }
-
   .cta:hover {
     transform: translateY(-6px);
   }
@@ -238,6 +183,10 @@
 }
 
 @media (max-width: 760px) {
+  .page {
+    --dock-room: calc(94px + env(safe-area-inset-bottom, 0px)); /* what the menu covers, and a little air */
+  }
+
   /* Colours are softer on a phone, where one panel fills the whole screen. */
   .panel:not(.panel--dark, .hero, .footer) {
     background: color-mix(in srgb, var(--tint) var(--tint-strength, 45%), #fff);
@@ -255,6 +204,11 @@
     border-radius: 0 0 28px 28px;
   }
 
+  .hero--short {
+    min-height: 0;
+    padding-bottom: 32px;
+  }
+
   .topbar__home img {
     width: 108px;
   }
@@ -262,7 +216,9 @@
   .footer {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 10px;
-    padding-bottom: 116px;
+    margin: 0 -10px -10px;
+    padding-bottom: calc(var(--dock-room) + 14px);
+    border-radius: 28px 28px 0 0;
   }
 
   .footer > div {

@@ -21,7 +21,7 @@ const RisingName = () => {
       onScroll((_, viewport) => {
         const { top, height } = boxRef.current.getBoundingClientRect();
         if (top > viewport) return;
-        const progress = prefersReducedMotion() ? 1 : Math.min(1, Math.max(0, (viewport - top) / (height * 1.15)));
+        const progress = prefersReducedMotion() ? 1 : Math.min(1, Math.max(0, (viewport - top) / height));
         nameRef.current.style.transform = `translateY(${(1 - progress) * RISE_FROM}%)`;
       }),
     []
@@ -71,6 +71,9 @@ const HomeFooter = () => (
         <a className="text-link" href={mailto}>
           Email
         </a>
+        <Link className="text-link" to={routes.privacy}>
+          Privacy
+        </Link>
       </nav>
     </div>
     <RisingName />

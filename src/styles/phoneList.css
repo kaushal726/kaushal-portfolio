@@ -88,7 +88,7 @@
   display: grid;
 }
 
-.phone-list--tiles button {
+.phone-list--tiles :is(button, a) {
   display: flex;
   flex-direction: column;
   gap: 10px;

@@ -16,16 +16,28 @@ export const routes = {
   about: "/about",
   work: "/work",
   ebillx: "/work/e-billx",
+  community: "/community",
+  communityWrite: "/community/write",
+  communityReview: "/community/review",
+  guestbook: "/guestbook",
+  guestbookReview: "/guestbook/review",
   contact: "/contact",
   search: "/search",
+  privacy: "/privacy",
 };
 
+export const postPath = (id) => `${routes.community}/${id}`;
+export const editPath = (id) => `${routes.communityWrite}?edit=${id}`;
+
+// `inMenu` pages sit behind "More" in the bar on a phone.
 export const navigation = [
   { label: "Home", to: routes.home, icon: "home" },
-  { label: "About", to: routes.about, icon: "person" },
+  { label: "About", to: routes.about, icon: "person", inMenu: true },
   { label: "Work", to: routes.work, icon: "briefcase" },
+  { label: "Community", to: routes.community, icon: "chat" },
+  { label: "Guestbook", to: routes.guestbook, icon: "note", inMenu: true },
   { label: "Contact", to: routes.contact, icon: "mail" },
-  { label: "Search", to: routes.search, icon: "search" },
+  { label: "Search", to: routes.search, icon: "search", inMenu: true },
 ];
 
 // Public browser keys for EmailJS, the same ones the old contact form used.

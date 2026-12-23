@@ -1,0 +1,272 @@
+.community-hero__actions {
+  margin-top: 28px;
+}
+
+/* The feed */
+.feed {
+  padding-top: clamp(28px, 3vw, 44px);
+}
+
+.feed__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.feed__columns {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 22px;
+  align-items: start;
+}
+
+.feed__column {
+  display: grid;
+  gap: 22px;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* A post in the feed */
+.post-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #fff;
+}
+
+.post-card__cover {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.post-card__cover .cover {
+  transition: transform 0.6s var(--ease);
+}
+
+.post-card__body {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding: 24px 26px 22px;
+}
+
+.post-card h3 {
+  font: 700 clamp(26px, 2.4vw, 34px) / 1.06 var(--display);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.post-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The whole card opens the post. The like button sits above this. */
+.post-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.post-card h3 a:focus-visible {
+  outline: 0;
+}
+
+.post-card:has(h3 a:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.post-card__excerpt {
+  color: var(--ink-soft);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.post-card--post h3 {
+  white-space: pre-line;
+}
+
+/* Short posts have no picture, so they get a colour. */
+.post-card--post {
+  background: #d8e8ff;
+}
+
+.post-card--post:nth-child(3n + 1) {
+  background: #ffe9a6;
+}
+
+.post-card--post:nth-child(3n + 2) {
+  background: #cdeedd;
+}
+
+.post-card--loading {
+  min-height: 420px;
+  animation: post-wait 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes post-wait {
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* Who wrote it */
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.byline p {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.byline b {
+  display: block;
+  font-size: 16px;
+}
+
+.byline__status {
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #ffe9a6;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.byline__status--declined {
+  background: #ffd0dc;
+}
+
+.like {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(20, 20, 26, 0.06);
+  font-weight: 600;
+  transition: background 0.15s;
+}
+
+.like[aria-pressed="true"] {
+  background: #ffd0dc;
+  color: #8d1236;
+}
+
+.like[aria-pressed="true"] .icon {
+  fill: currentColor;
+}
+
+@media (hover: hover) {
+  .post-card:hover .cover {
+    transform: scale(1.04);
+  }
+
+  .like:not([aria-pressed="true"]):hover {
+    background: rgba(20, 20, 26, 0.12);
+  }
+}
+
+@media (max-width: 760px) {
+  .feed__top {
+    margin: 0 0 20px;
+  }
+
+  .feed .pill {
+    padding: 0 16px;
+  }
+
+  .account {
+    order: -1;
+    width: 100%;
+  }
+
+  .account b {
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .feed__columns,
+  .feed__column {
+    gap: 30px;
+  }
+
+  /* Open pictures and coloured notes instead of a stack of white cards */
+  .post-card--article {
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+  }
+
+  .post-card__cover {
+    border-radius: 24px;
+  }
+
+  .post-card--article .post-card__body {
+    padding: 16px 4px 0;
+  }
+
+  .post-card__body {
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .post-card h3 {
+    order: -1;
+    font-size: 28px;
+  }
+
+  .post-card--article .like {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(255, 255, 255, 0.9);
+  }
+
+  .post-card--post .byline {
+    padding-right: 64px;
+  }
+
+  .post-card--post .like {
+    position: absolute;
+    right: 18px;
+    bottom: 20px;
+  }
+
+  .post-card__excerpt {
+    display: none;
+  }
+
+  .post-card--loading {
+    min-height: 300px;
+  }
+}
