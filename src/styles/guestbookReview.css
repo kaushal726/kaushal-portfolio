@@ -1,0 +1,14 @@
+.review-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 40px 30px;
+  align-items: start;
+}
+
+.title + .review-notes {
+  margin-top: 40px;
+}
+
+.review-notes .row {
+  margin-top: 18px;
+}

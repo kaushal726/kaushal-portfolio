@@ -1,0 +1,13 @@
+/* Holds the button's place while it loads */
+.sign-in__google {
+  min-height: 44px;
+}
+
+.sheet .sign-in {
+  margin-top: 22px;
+}
+
+.sheet .text-link {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}

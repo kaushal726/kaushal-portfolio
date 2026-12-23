@@ -315,3 +315,47 @@ input[type="range"]:focus-visible {
     display: revert;
   }
 }
+
+.form-error {
+  margin-top: 12px;
+  color: #7a1408;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+/* An empty or failed list */
+.notice {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #bce6e8;
+  color: #0a3f47;
+  font: 700 19px var(--display);
+  object-fit: cover;
+}
+
+/* Loads the next part of a list */
+.more-button {
+  display: flex;
+  margin: 48px auto 0;
+}
+
+@media (max-width: 760px) {
+  .more-button {
+    width: 100%;
+    margin-top: 28px;
+  }
+}

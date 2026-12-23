@@ -1,0 +1,104 @@
+/* The menu that floats at the bottom of every page */
+.dock {
+  position: fixed;
+  z-index: 9;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 14px 34px rgba(20, 20, 26, 0.28);
+  transform: translateX(-50%);
+}
+
+.dock__mark {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+  width: var(--mark-width, 0);
+  border-radius: 99px;
+  background: #fff;
+  opacity: var(--mark-shown, 0);
+  transform: translateX(var(--mark-left, 0));
+  transition: transform 0.45s var(--ease), width 0.45s var(--ease), opacity 0.2s;
+}
+
+.dock__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  font: 600 16px var(--body);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.dock__item[aria-current] {
+  color: var(--ink);
+}
+
+.dock__item:focus-visible {
+  outline-color: var(--sun);
+  outline-offset: -3px;
+}
+
+/* Wide screens have room for the names, which say more than pictures. */
+@media (min-width: 761px) {
+  .dock__item .icon {
+    display: none;
+  }
+}
+
+@media (hover: hover) {
+  .dock__item:not([aria-current]):hover {
+    color: var(--sun);
+  }
+}
+
+@media (max-width: 860px) {
+  .dock__item {
+    padding: 0 14px;
+  }
+}
+
+@media (max-width: 760px) {
+  .dock {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    gap: 0;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 5px;
+    border-radius: 26px;
+    transform: none;
+  }
+
+  .dock__mark {
+    top: 5px;
+    bottom: 5px;
+    border-radius: 21px;
+  }
+
+  .dock__item {
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 50px;
+    min-height: 56px;
+    padding: 0 4px;
+    border-radius: 21px;
+    font-size: 12px;
+    line-height: 1;
+  }
+}

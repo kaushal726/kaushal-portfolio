@@ -105,3 +105,21 @@
     opacity: 0;
   }
 }
+
+/* On larger screens the same panel sits in the middle. */
+@media (min-width: 761px) {
+  .sheet {
+    max-width: 520px;
+    margin: auto;
+    border-radius: 28px;
+    animation-name: sheet-fade;
+  }
+
+  .sheet__top {
+    touch-action: auto;
+  }
+
+  .sheet__top::before {
+    display: none;
+  }
+}

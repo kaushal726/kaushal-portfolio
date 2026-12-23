@@ -35,3 +35,10 @@ export const elapsedSince = ({ year, month, day }, date) => {
 export const plural = (count, word) => (count === 1 ? word : `${word}s`);
 
 export const dayNumber = (date) => Math.floor(date.getTime() / 86400000);
+
+/** "24 Dec", with the year only when it isn't this one. */
+export const shortDate = (time, now = new Date()) => {
+  const date = new Date(time);
+  const year = date.getFullYear() === now.getFullYear() ? undefined : "numeric";
+  return date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year });
+};
