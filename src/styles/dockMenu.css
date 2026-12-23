@@ -1,0 +1,110 @@
+/* What opens above the bar on a phone */
+.dock-scrim {
+  position: fixed;
+  z-index: 8;
+  inset: 0;
+  background: rgba(20, 20, 26, 0.55);
+  animation: dock-scrim 0.2s;
+}
+
+.dock-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  left: 0;
+  display: grid;
+  grid-template: 92px 104px 56px / repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  border-radius: 32px;
+  background: #fff;
+  color: var(--ink);
+  transform-origin: calc(100% - 36px) 100%;
+  animation: dock-menu 0.32s var(--ease);
+}
+
+.dock-menu li {
+  display: grid;
+}
+
+.dock-menu a {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 12px 14px;
+  border-radius: 23px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s var(--ease);
+}
+
+.dock-menu a:active {
+  transform: scale(0.975);
+}
+
+.dock-menu b {
+  position: relative;
+  font: 700 19px/1.12 var(--display);
+  letter-spacing: -0.015em;
+}
+
+.dock-menu a > svg:not(.icon) {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 84px;
+}
+
+.dock-menu__about,
+.dock-menu__search {
+  grid-column: 1 / -1;
+}
+
+.dock-menu__about a {
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 18px;
+  background: #0a7480;
+  color: #fff;
+}
+
+.dock-menu__about img {
+  width: min(150px, 46%);
+}
+
+.dock-menu__guestbook a {
+  background: #ffe6ec;
+}
+
+.dock-menu__resume a {
+  background: #dcebff;
+}
+
+.dock-menu__search a {
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  background: #f0f0f4;
+}
+
+/* A phone on its side */
+@media (max-height: 430px) {
+  .dock-menu {
+    grid-template-rows: 64px 64px 48px;
+  }
+}
+
+@keyframes dock-menu {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+}
+
+@keyframes dock-scrim {
+  from {
+    opacity: 0;
+  }
+}

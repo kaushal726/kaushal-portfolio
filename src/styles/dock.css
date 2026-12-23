@@ -43,8 +43,14 @@
   transition: color 0.2s;
 }
 
-.dock__item[aria-current] {
+.dock__item[aria-current],
+.dock__item[aria-expanded="true"] {
   color: var(--ink);
+}
+
+/* The mark has moved to the menu's button. */
+.dock--open .dock__item[aria-current]:not([aria-expanded]) {
+  color: inherit;
 }
 
 .dock__item:focus-visible {

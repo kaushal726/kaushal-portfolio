@@ -1,35 +1,30 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { links, navigation, routes } from "../../content/site";
+import { navigation, routes } from "../../content/site";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { PHONE } from "../../lib/media";
-import BottomSheet from "../ui/BottomSheet";
 import Icon from "../ui/Icon";
-import PhoneList from "../ui/PhoneList";
+import DockMenu from "./DockMenu";
 import "../../styles/dock.css";
 
 const barPages = navigation.filter(({ inMenu }) => !inMenu);
 const menuPages = navigation.filter(({ inMenu }) => inMenu);
+const MENU_ID = "dock-menu";
 
-const menuItems = [
-  ...menuPages.map(({ label, to, icon }) => ({ title: label, to, icon })),
-  { title: "Resume", href: links.resume, icon: "arrowOut" },
-];
-
-/** Keeps the light mark behind whichever item is current, and slides it there when that changes. */
-const useMark = (pathname) => {
+/** Keeps the light mark behind the open menu's button or else the current page, and slides it there when that changes. */
+const useMark = (pathname, isMenuOpen) => {
   const barRef = useRef(null);
 
   const place = useCallback(() => {
     const bar = barRef.current;
-    const current = bar.querySelector("[aria-current]");
+    const current = bar.querySelector("[aria-expanded=true]") ?? bar.querySelector("[aria-current]");
     bar.style.setProperty("--mark-shown", current ? 1 : 0);
     if (!current) return;
     bar.style.setProperty("--mark-left", `${current.offsetLeft}px`);
     bar.style.setProperty("--mark-width", `${current.offsetWidth}px`);
   }, []);
 
-  useLayoutEffect(place, [place, pathname]);
+  useLayoutEffect(place, [place, pathname, isMenuOpen]);
 
   // The items change size when the fonts arrive, and between a phone and a larger screen.
   useEffect(() => {
@@ -46,38 +41,38 @@ const Dock = () => {
   const phone = useMediaQuery(PHONE);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
-  const barRef = useMark(pathname);
+  const barRef = useMark(pathname, isMenuOpen);
   const isMenuPage = menuPages.some(({ to }) => pathname.startsWith(to));
 
-  useEffect(closeMenu, [closeMenu, key]);
+  useEffect(closeMenu, [closeMenu, key, phone]);
 
   return (
-    <nav ref={barRef} className="dock" aria-label="Main">
-      <span className="dock__mark" />
-      {(phone ? barPages : navigation).map(({ label, to, icon }) => (
-        <NavLink key={to} className="dock__item" to={to} end={to === routes.home}>
-          <Icon name={icon} />
-          {label}
-        </NavLink>
-      ))}
-      {phone && (
-        <button
-          type="button"
-          className="dock__item"
-          aria-haspopup="dialog"
-          aria-current={isMenuPage || undefined}
-          onClick={() => setIsMenuOpen(true)}
-        >
-          <Icon name="grid" />
-          More
-        </button>
-      )}
-      {isMenuOpen && (
-        <BottomSheet title="More" onClose={closeMenu}>
-          <PhoneList items={menuItems} look="tiles" />
-        </BottomSheet>
-      )}
-    </nav>
+    <>
+      {isMenuOpen && <div className="dock-scrim" onClick={closeMenu} />}
+      <nav ref={barRef} className={isMenuOpen ? "dock dock--open" : "dock"} aria-label="Main">
+        <span className="dock__mark" />
+        {(phone ? barPages : navigation).map(({ label, to, icon }) => (
+          <NavLink key={to} className="dock__item" to={to} end={to === routes.home}>
+            <Icon name={icon} />
+            {label}
+          </NavLink>
+        ))}
+        {phone && (
+          <button
+            type="button"
+            className="dock__item"
+            aria-expanded={isMenuOpen}
+            aria-controls={MENU_ID}
+            aria-current={isMenuPage || undefined}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            <Icon name={isMenuOpen ? "close" : "grid"} />
+            {isMenuOpen ? "Close" : "More"}
+          </button>
+        )}
+        {phone && isMenuOpen && <DockMenu id={MENU_ID} onClose={closeMenu} />}
+      </nav>
+    </>
   );
 };
 
