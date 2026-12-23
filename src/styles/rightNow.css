@@ -1,0 +1,188 @@
+/* Right now */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 28px;
+  border-radius: 26px;
+  background: #fff;
+}
+
+.tile__title {
+  font: 700 26px/1.1 var(--display);
+  letter-spacing: -0.01em;
+}
+
+.tile__text {
+  margin-top: 10px;
+  color: #3c3c46;
+  font-size: 17px;
+}
+
+.clock {
+  grid-column: span 4;
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--ink);
+  color: #fff;
+}
+
+.clock > p {
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.25;
+}
+
+.clock__day {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.clock__india {
+  color: #c3c3ce;
+  text-align: right;
+}
+
+.clock__time {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(10px, 1.5vw, 22px);
+}
+
+.clock__digits {
+  font: 800 clamp(92px, 17vw, 250px) / 0.8 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.clock__seconds {
+  display: grid;
+  place-items: center;
+  width: clamp(54px, 6.5vw, 92px);
+  height: clamp(54px, 6.5vw, 92px);
+  margin-bottom: clamp(4px, 1vw, 16px);
+  overflow: hidden;
+  border-radius: 28%;
+  background: var(--accent);
+  font: 800 clamp(28px, 3.4vw, 48px) / 1 var(--display);
+}
+
+.clock__seconds span {
+  animation: tick 0.26s var(--ease);
+}
+
+@keyframes tick {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+  }
+}
+
+.quote {
+  grid-row: span 2;
+  margin: 0;
+  background: var(--sun);
+}
+
+.quote__top,
+.quote__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.quote .tile__title {
+  white-space: nowrap;
+}
+
+.quote__mark {
+  height: 38px;
+  font: 800 104px/0.92 var(--display);
+}
+
+/* The quote is sized to fill this box, so the box must not depend on the quote. */
+.quote__box {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+}
+
+.quote blockquote {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  margin: 0;
+  font: 800 30px/1.02 var(--display);
+  letter-spacing: -0.03em;
+  translate: 0 -50%;
+  animation: enter 0.42s var(--ease);
+}
+
+.quote__foot {
+  align-items: flex-end;
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+}
+
+.quote__author {
+  font-weight: 700;
+}
+
+.quote__note {
+  margin-top: 2px;
+  color: #4d3a00;
+  font-size: 16px;
+}
+
+.quote__next {
+  flex: none;
+  background: var(--ink);
+  color: #fff;
+}
+
+.experience {
+  display: grid;
+  gap: 16px;
+}
+
+.experience span {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font: 700 clamp(24px, 2.4vw, 34px) / 1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.experience b {
+  min-width: 1.18em;
+  font: 800 clamp(56px, 5.4vw, 78px) / 0.86 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+}
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  .bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .quote {
+    grid-column: span 4;
+    grid-row: auto;
+  }
+
+  .quote__box {
+    min-height: 240px;
+  }
+}

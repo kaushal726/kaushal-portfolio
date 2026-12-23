@@ -1,0 +1,148 @@
+/* Try to break in */
+.attacks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 18px;
+  align-items: stretch;
+  margin-top: 38px;
+}
+
+.attacks__list {
+  --gap: 8px;
+  position: relative;
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--gap);
+}
+
+/* The dark marker slides to the picked case. */
+.attacks__list::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc((100% - (var(--count) - 1) * var(--gap)) / var(--count));
+  border-radius: 18px;
+  background: var(--ink);
+  transform: translateY(calc(var(--current) * (100% + var(--gap))));
+  transition: transform 0.34s var(--ease);
+}
+
+.attacks__list button {
+  min-height: 56px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--ink);
+  font: 600 18px var(--body);
+  text-align: left;
+  transition: color 0.2s;
+}
+
+.attacks__list button[aria-pressed="true"] {
+  z-index: 1;
+  background: none;
+  color: #fff;
+}
+
+.attack {
+  padding: clamp(14px, 1.6vw, 22px);
+}
+
+.attack__request {
+  min-height: 190px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.attack__defence {
+  display: grid;
+  gap: 4px;
+  padding: 16px clamp(8px, 1.4vw, 20px) 4px;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.attack__defence li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+}
+
+.attack__defence svg {
+  flex: none;
+  color: #1f8f4e;
+}
+
+/* What it doesn't do yet */
+.gaps {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+.gaps__title {
+  font: 700 clamp(30px, 3.2vw, 46px) / 1.02 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.gaps li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 18px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(20, 20, 27, 0.16);
+  font-size: 19px;
+}
+
+.gaps ul {
+  margin-top: 18px;
+}
+
+.gaps b {
+  font: 700 23px/1.15 var(--display);
+}
+
+@media (max-width: 1000px) {
+  .attacks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* One row that slides under the finger, so the answer stays in view while picking. */
+  .attacks__list {
+    display: flex;
+    margin: 0 calc(var(--side) * -1);
+    padding: 0 var(--side);
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .attacks__list::-webkit-scrollbar,
+  .attacks__list::before {
+    display: none;
+  }
+
+  .attacks__list button[aria-pressed="true"] {
+    background: var(--ink);
+  }
+
+  .attacks__list button {
+    flex: none;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 99px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .attack.card {
+    padding: 0;
+  }
+
+  .attack__defence {
+    padding: 14px 0 0;
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,241 @@
+/* e-BillX, in short */
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 4vw, 60px);
+  align-items: center;
+}
+
+.project__name {
+  font: 800 clamp(58px, 8vw, 124px) / 0.9 var(--display);
+  letter-spacing: -0.05em;
+}
+
+.project__text {
+  max-width: 40ch;
+  margin-top: 18px;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.project__numbers {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 22px;
+  justify-content: start;
+  margin: 26px 0;
+}
+
+.project__numbers b {
+  display: block;
+  font: 800 clamp(38px, 4vw, 60px) / 0.95 var(--display);
+  letter-spacing: -0.04em;
+}
+
+.project__numbers span,
+.project__stack {
+  color: #1d3b2b;
+  font-size: 16px;
+}
+
+.project__stack {
+  margin-top: 24px;
+}
+
+.layers {
+  display: grid;
+  gap: 46px;
+  width: min(520px, 100%);
+  margin: 0 auto;
+  font: 700 clamp(15px, 1.35vw, 19px) var(--display);
+  text-align: center;
+}
+
+.layers__row {
+  position: relative;
+  display: flex;
+  gap: 10px;
+}
+
+.layers__row + .layers__row::before {
+  content: "";
+  position: absolute;
+  top: -34px;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 22px;
+  background: repeating-linear-gradient(var(--ink) 0 6px, transparent 6px 11px);
+}
+
+.layers__row span {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 70px;
+  padding: 6px;
+  border-radius: 18px;
+}
+
+.layers__row--screen span {
+  background: #fff;
+}
+
+.layers__row--guard span {
+  background: var(--sun);
+}
+
+.layers__row--module span {
+  background: var(--ink);
+  color: #fff;
+}
+
+.layers__row--module span:last-child {
+  flex: 0.6;
+}
+
+.layers__row--store span {
+  min-height: 86px;
+  background: #0f5130;
+  color: #fff;
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: clamp(28px, 3.4vw, 48px);
+}
+
+.highlight {
+  padding: clamp(20px, 2vw, 30px);
+  overflow: hidden;
+  border-radius: 30px;
+  color: var(--ink);
+  font-size: 18.500px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.highlight__art {
+  margin-bottom: 26px;
+  transition: transform 0.4s var(--ease);
+}
+
+.highlight__art svg {
+  display: block;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.highlight h3 {
+  margin-bottom: 10px;
+  font: 800 clamp(27px, 2.4vw, 35px) / 1.02 var(--display);
+  letter-spacing: -0.025em;
+}
+
+@media (hover: hover) {
+  .highlight:hover .highlight__art {
+    transform: translateY(-6px) scale(1.03);
+  }
+}
+
+/* Architectures at work */
+.systems {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 38px;
+}
+
+.system {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border-radius: 30px;
+}
+
+.system__art {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  width: 100%;
+  max-width: 470px;
+  margin: 0 auto;
+  padding: 22px 14px;
+}
+
+.system__text {
+  padding: clamp(20px, 2.4vw, 34px);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ink-soft);
+  font-size: 19px;
+}
+
+.system__text h3 {
+  color: var(--ink);
+  font: 700 clamp(28px, 3vw, 42px) / 1 var(--display);
+  letter-spacing: -0.025em;
+}
+
+.system__text .system__tagline {
+  margin: 8px 0 12px;
+  color: var(--accent-deep);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.system__text .row {
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--ink);
+}
+
+/* How I decide */
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 38px;
+}
+
+.principles .card {
+  padding: clamp(24px, 2.6vw, 36px);
+}
+
+.principles h3 {
+  font: 700 clamp(28px, 2.6vw, 36px) / 1.05 var(--display);
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 1100px) {
+  .highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .principles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project__numbers {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    justify-content: stretch;
+  }
+
+  .project__numbers b {
+    font-size: 40px;
+  }
+
+  .project__numbers span {
+    font-size: 14px;
+  }
+}

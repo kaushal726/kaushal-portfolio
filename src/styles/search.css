@@ -1,0 +1,355 @@
+.finder {
+  min-height: calc(100vh - 10px);
+  margin: 0 -10px;
+  padding-top: 112px;
+  padding-bottom: 130px;
+  border-radius: 0 0 36px 36px;
+}
+
+/* On large screens the field itself is the headline. */
+.finder__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.finder__field {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 4px solid var(--ink);
+}
+
+.finder__field > .icon {
+  display: none;
+}
+
+.finder__field input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 0 14px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: 800 clamp(44px, 6.6vw, 104px) / 1.05 var(--display);
+  letter-spacing: -0.045em;
+  caret-color: var(--accent);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.finder__field input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.finder__field input::placeholder {
+  color: #85858f;
+  opacity: 1;
+}
+
+.finder__clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: #e3e3ea;
+}
+
+.finder__try {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+  color: var(--ink-quiet);
+}
+
+.finder__try button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 11px;
+  border: 0;
+  background: none;
+  color: var(--accent-deep);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.finder__try button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Only for screen readers: the list already shows it. */
+.finder__count {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.finder__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  margin-top: 34px;
+}
+
+.result-group + .result-group {
+  margin-top: 30px;
+}
+
+.result-group h2 {
+  margin-bottom: 8px;
+  padding-left: 18px;
+  color: var(--ink-quiet);
+  font: 600 16px/1.4 var(--body);
+}
+
+.result {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  min-height: 72px;
+  padding: 12px 18px;
+  border-radius: 20px;
+  color: var(--ink);
+  text-decoration: none;
+  scroll-margin: 90px 0 120px;
+}
+
+.result[aria-selected="true"] {
+  background: #fff;
+}
+
+.result b {
+  display: block;
+  font: 700 23px/1.15 var(--display);
+  letter-spacing: -0.015em;
+}
+
+.result mark {
+  border-radius: 4px;
+  background: #bce6e8;
+  color: inherit;
+}
+
+.result__text > span,
+.result__kind {
+  color: var(--ink-quiet);
+  font-size: 16px;
+}
+
+/* The chosen result, before opening it */
+.preview {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  height: clamp(380px, 100vh - 430px, 560px);
+  padding: 16px;
+  border-radius: 32px;
+  transition: background 0.28s var(--ease);
+}
+
+.preview__art {
+  display: grid;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  min-height: 0;
+  padding: 24px;
+}
+
+.preview__art svg {
+  width: 100%;
+  max-width: 400px;
+  max-height: 100%;
+}
+
+.preview__art .icon {
+  width: 150px;
+}
+
+.preview__art img {
+  width: 74%;
+}
+
+.preview__art .photo-art {
+  width: auto;
+  height: 100%;
+  min-height: 0;
+  border-radius: 24px;
+}
+
+.preview__text {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 22px;
+  background: #fff;
+}
+
+.preview h2 {
+  font: 800 clamp(28px, 2.6vw, 38px) / 1.02 var(--display);
+  letter-spacing: -0.03em;
+}
+
+.preview p {
+  margin-top: 8px;
+  color: var(--ink-soft);
+}
+
+.preview .button {
+  flex: none;
+}
+
+.finder__empty {
+  margin-top: 60px;
+}
+
+.finder__empty b {
+  font: 700 34px/1.1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.finder__empty p {
+  margin: 8px 0 22px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1000px) {
+  .finder__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones: a large title, a search bar that stays at the top, and plain lists. */
+@media (max-width: 760px) {
+  .finder {
+    --tint-strength: 0%; /* one white page, with no cards on it */
+    padding-top: 104px;
+    border-radius: 0 0 28px 28px;
+  }
+
+  .finder__title {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    font: 800 46px/1 var(--display);
+    letter-spacing: -0.045em;
+  }
+
+  .finder__field {
+    position: sticky;
+    z-index: 3;
+    top: 10px;
+    gap: 12px;
+    height: 58px;
+    margin: 18px -4px 0;
+    padding: 0 6px 0 18px;
+    border: 0;
+    border-radius: 20px;
+    background: #f0f0f4;
+    box-shadow: 0 0 0 12px #fff; /* hides the list passing behind it */
+  }
+
+  .finder__field:focus-within {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+  }
+
+  .finder__field > .icon {
+    display: block;
+  }
+
+  .finder__field input {
+    height: 100%;
+    padding: 0;
+    font: 500 19px var(--body);
+    letter-spacing: 0;
+  }
+
+  .finder__clear {
+    width: 44px;
+    height: 44px;
+    background: none;
+  }
+
+  .finder__try {
+    display: none;
+  }
+
+  .finder__columns {
+    margin-top: 32px;
+  }
+
+  .result-group + .result-group {
+    margin-top: 34px;
+  }
+
+  .result-group h2 {
+    padding: 0 0 4px;
+    color: var(--ink);
+    font: 700 27px/1.1 var(--display);
+    letter-spacing: -0.025em;
+  }
+
+  .result,
+  .result[aria-selected="true"] {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: 14px;
+    min-height: 66px;
+    padding: 9px 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .result + .result {
+    border-top: 1px solid #ececf0;
+  }
+
+  .result:active {
+    opacity: 0.6;
+  }
+
+  /* A name is enough while browsing. The line under it appears with a search. */
+  .finder__columns--browsing .result__text > span {
+    display: none;
+  }
+
+  .result__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    background: color-mix(in srgb, var(--tint) var(--icon-strength, 70%), #fff);
+    color: var(--tint-ink, var(--ink));
+  }
+
+  .result b {
+    font-size: 21px;
+  }
+
+  .result__text > span {
+    display: block;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .result__kind {
+    font-size: 14px;
+  }
+}

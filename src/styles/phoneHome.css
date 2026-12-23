@@ -1,0 +1,130 @@
+/* Home on phones: soft panels, large type, very little text. The drawings carry the colour. */
+.phone h2 {
+  font: 700 38px/1 var(--display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.phone__quiet {
+  color: var(--ink-soft);
+}
+
+.phone__hello {
+  font-size: 20px;
+}
+
+.phone__name {
+  margin-top: 2px;
+  font: 800 16.8vw/0.95 var(--display);
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.phone__photo {
+  width: 100%;
+  margin: 26px 0 30px;
+  aspect-ratio: 1 / 1.08;
+  border-radius: 20px;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+.phone__statement {
+  font: 700 31px/1.12 var(--display);
+  letter-spacing: -0.028em;
+  text-wrap: pretty;
+}
+
+.phone__statement + .phone__quiet {
+  margin-top: 14px;
+}
+
+.phone .button {
+  margin-top: 24px;
+}
+
+/* Rolls from edge to edge */
+.phone__skills {
+  margin: 38px calc(var(--side) * -1) 0;
+}
+
+.phone__facts {
+  display: grid;
+  gap: 26px;
+  margin: 26px 0 0;
+}
+
+.phone__label {
+  display: inline-block;
+  padding: 3px 13px;
+  border-radius: 99px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.phone__facts dd {
+  margin: 8px 0 0;
+  font: 700 27px/1.12 var(--display);
+  letter-spacing: -0.025em;
+}
+
+.phone__clock {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 22px 0 14px -4px;
+  font: 800 31vw/0.8 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.06em;
+}
+
+.phone__clock span {
+  color: var(--accent-deep);
+  font-size: 8.500vw;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+.phone__experience {
+  margin-top: 40px;
+}
+
+.phone__quote {
+  display: flex;
+  flex-direction: column;
+  height: 380px;
+  margin: 0;
+  padding-block: 28px 22px;
+}
+
+.phone__quote.phone h2 {
+  font: 600 18px var(--body);
+  letter-spacing: 0;
+}
+
+/* The quote is sized to fill this box, so the box must not depend on the quote. */
+.phone__quote-box {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  min-height: 0;
+  margin: 18px 0;
+}
+
+.phone__quote blockquote {
+  margin: 0;
+  font: 800 34px/1.04 var(--display);
+  letter-spacing: -0.035em;
+}
+
+.phone__quote figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.phone__quote .round {
+  background: var(--ink);
+  color: #fff;
+}

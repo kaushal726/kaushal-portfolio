@@ -1,0 +1,117 @@
+/* Architecture carousel */
+.carousel__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.carousel__top .row {
+  flex: none;
+}
+
+/* Reaches the edges of the panel, so cards slide out of sight instead of being cut at the text margin. */
+.carousel__row {
+  display: flex;
+  gap: 18px;
+  margin: 0 calc(var(--side) * -1);
+  padding: 0 var(--side);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-padding: 0 var(--side);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.carousel__row::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel__row.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.slide-card {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 34px;
+  width: min(1120px, 94%);
+  padding: 26px;
+  border-radius: 30px;
+  opacity: 0.55;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  transition: opacity 0.4s var(--ease);
+}
+
+.slide-card--on {
+  opacity: 1;
+}
+
+.slide-card__text {
+  padding: clamp(22px, 3vw, 40px);
+  border-radius: 20px;
+  background: #fff;
+  color: #3c3c46;
+  font-size: 19px;
+}
+
+.slide-card__text h3 {
+  color: var(--ink);
+  font: 700 clamp(32px, 3.4vw, 48px) / 1.02 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.slide-card__text .slide-card__tagline {
+  margin: 10px 0 20px;
+  color: var(--accent-deep);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.slide-card__stack {
+  margin-top: 18px;
+  color: var(--ink-quiet);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.slide-card__art {
+  display: grid;
+  align-items: center;
+  padding: 10px 14px;
+}
+
+.carousel__dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.carousel__dots button {
+  display: grid;
+  flex: 0 1 44px;
+  place-items: center;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.carousel__dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background: #9a8a5c;
+  transition: width 0.28s var(--ease), background 0.28s;
+}
+
+.carousel__dots [aria-current="true"] span {
+  width: 30px;
+  background: var(--ink);
+}
