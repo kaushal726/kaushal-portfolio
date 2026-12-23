@@ -1,0 +1,18 @@
+# Portfolio API. One Worker and one D1 database, Cloudflare free plan. See README.md for the deploy steps.
+name = "kaushal-portfolio-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kaushal-portfolio"
+database_id = "33015982-a03f-4574-9fa6-864c677929b6"
+migrations_dir = "migrations"
+
+[vars]
+# OAuth client ID (Web) from Google Cloud Console. A public value.
+GOOGLE_CLIENT_ID = "15782294706-gkc8rshisk3oo6bvc7lu0j3rgrh1p0ob.apps.googleusercontent.com"
+# Origins the site is served from, separated by commas.
+ALLOWED_ORIGINS = "https://kaushalraj.online,https://kaushalraj.netlify.app,http://localhost:3100"
+# Secrets, set with `wrangler secret put`: SESSION_SECRET and OWNER_EMAILS.
+# Local only, in .dev.vars and never here: ALLOW_DEV_AUTH=1
