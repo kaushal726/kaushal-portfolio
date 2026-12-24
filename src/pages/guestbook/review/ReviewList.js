@@ -1,8 +1,8 @@
 import ConfirmButton from "../../../components/ui/ConfirmButton";
 import StickyNote from "../StickyNote";
 
-const ReviewList = ({ title, empty, color, notes, busyId, onPin, onRemove }) => (
-  <section className="panel" style={{ "--tint": color }}>
+const ReviewList = ({ title, empty, notes, busyId, onPin, onRemove }) => (
+  <section className="panel">
     <h2 className="title">{title}</h2>
     {!notes.length && <p className="lead">{empty}</p>}
     <div className="review-notes">

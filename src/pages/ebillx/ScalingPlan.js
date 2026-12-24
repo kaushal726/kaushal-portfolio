@@ -13,7 +13,6 @@ const stageRows = scalingStages.map((stage, index) => ({
   title: stage.name,
   headline: stage.title,
   note: stage.title,
-  color: STAGE_COLORS[index],
 }));
 
 const Stage = ({ status, title, reason, changes }) => (
@@ -54,7 +53,7 @@ const ScalingPlan = () => {
   const [current, setCurrent] = useState(0);
 
   return (
-    <section id="scaling" className="panel" style={{ "--tint": "#BDE7C8" }}>
+    <section id="scaling" className="panel panel--mist">
       <Heading>What breaks first</Heading>
       <p className="lead wide-only">
         Every design has a limit. This is where I expect this one to strain, and what I would change, in order.

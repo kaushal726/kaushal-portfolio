@@ -9,7 +9,7 @@ import { useUser } from "../../hooks/useUser";
 import Feed from "./Feed";
 import "../../styles/community.css";
 
-const HERO_COLORS = ["#FFF0BF", "#93D9DB", "#A9E3BC", "#FF9DBA", "#8CB4FF"];
+const HERO_COLORS = ["#F6F2EA", "#CFE0FA", "#FBF8F2", "#E3ECFA", "#F6F2EA"];
 
 const CommunityPage = () => {
   const user = useUser();
@@ -34,7 +34,7 @@ const CommunityPage = () => {
         </div>
       </PageHero>
       <Feed />
-      <CtaPanel to={routes.guestbook} color="#FFC3D3">
+      <CtaPanel to={routes.guestbook} wash="blush">
         Or just draw me something
       </CtaPanel>
       <SiteFooter />

@@ -58,7 +58,7 @@
   height: 48px;
   border: 0;
   border-radius: 50%;
-  background: #e3e3ea;
+  background: var(--sand);
 }
 
 .finder__try {
@@ -157,6 +157,7 @@
   height: clamp(380px, 100vh - 430px, 560px);
   padding: 16px;
   border-radius: 32px;
+  background: var(--sand);
   transition: background 0.28s var(--ease);
 }
 
@@ -237,7 +238,7 @@
 /* Phones: a large title, a search bar that stays at the top, and plain lists. */
 @media (max-width: 760px) {
   .finder {
-    --tint-strength: 0%; /* one white page, with no cards on it */
+    --tint: #fff; /* one white page, with no cards on it */
     padding-top: 104px;
     border-radius: 0 0 28px 28px;
   }
@@ -261,7 +262,7 @@
     padding: 0 6px 0 18px;
     border: 0;
     border-radius: 20px;
-    background: #f0f0f4;
+    background: var(--soft);
     box-shadow: 0 0 0 12px #fff; /* hides the list passing behind it */
   }
 
@@ -317,7 +318,7 @@
   }
 
   .result + .result {
-    border-top: 1px solid #ececf0;
+    border-top: 1px solid var(--line);
   }
 
   .result:active {
@@ -335,8 +336,8 @@
     width: 48px;
     height: 48px;
     border-radius: 15px;
-    background: color-mix(in srgb, var(--tint) var(--icon-strength, 70%), #fff);
-    color: var(--tint-ink, var(--ink));
+    background: var(--icon-tint, var(--soft));
+    color: var(--icon-ink, var(--ink));
   }
 
   .result b {

@@ -22,7 +22,7 @@ const MonolithChoice = () => {
   const { answers, Art } = designs[name];
 
   return (
-    <section id="monolith" className="panel" style={{ "--tint": "#FFF0C4" }}>
+    <section id="monolith" className="panel panel--sky">
       <div className="choice">
         <div>
           <Heading>Why not microservices?</Heading>

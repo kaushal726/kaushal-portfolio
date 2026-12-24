@@ -46,12 +46,10 @@ const beliefs = [
   {
     title: "Build the whole thing",
     text: "Front end, back end and deploy. Owning every layer makes for better decisions everywhere.",
-    color: "#5FC4C9",
   },
   {
     title: "Polish matters",
     text: "Loading states, error paths and small interactions are what make software feel real.",
-    color: "#FFC933",
   },
 ];
 
@@ -86,8 +84,8 @@ const CodeStyle = () => {
         </pre>
       </div>
       <div className="pair">
-        {beliefs.map(({ title, text, color }) => (
-          <div key={title} className="card" style={{ background: color }} data-reveal>
+        {beliefs.map(({ title, text }) => (
+          <div key={title} className="card belief" data-reveal>
             <h3 className="subtitle">{title}</h3>
             <p className="card__text">{text}</p>
           </div>

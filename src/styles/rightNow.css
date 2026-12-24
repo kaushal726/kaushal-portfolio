@@ -92,7 +92,7 @@
 .quote {
   grid-row: span 2;
   margin: 0;
-  background: var(--sun);
+  background: #ffe9a6;
 }
 
 .quote__top,

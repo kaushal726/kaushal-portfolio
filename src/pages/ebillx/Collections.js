@@ -14,7 +14,7 @@ const Collections = () => {
   const [selected, setSelected] = useState(collections[1]);
 
   return (
-    <section id="database" className="panel" style={{ "--tint": "#DCE9FF" }}>
+    <section id="database" className="panel panel--lilac">
       <Heading>Fifteen collections</Heading>
       <p className="lead">Pick one. Blue is what it points to, yellow is what points back at it.</p>
       <div className="collections">

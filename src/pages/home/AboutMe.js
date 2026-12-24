@@ -77,23 +77,15 @@ const AboutMe = () => {
     <section
       ref={sectionRef}
       id="about-me"
-      className={`panel me ${auto ? "me--auto" : ""}`}
+      className={`panel panel--mist me ${auto ? "me--auto" : ""}`}
       style={{ "--step-time": `${STEP_SECONDS}s` }}
     >
-      {steps.map((step, index) => (
-        <div
-          key={step.title}
-          className="me__backdrop"
-          aria-hidden="true"
-          style={{ background: step.background, opacity: index === active ? 1 : 0 }}
-        />
-      ))}
       <div className="me__pin">
         <Heading>A little about me</Heading>
         <div className="me__columns">
           <div>
             <p className="me__lead">
-              What I’m learning, what I share, and how I work.
+              What I’m into, what I share, and how I work.
             </p>
             {steps.map((step, index) => (
               <div key={step.title} className={`me__step ${index === active ? "me__step--on" : ""}`}>

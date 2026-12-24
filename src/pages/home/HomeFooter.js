@@ -39,7 +39,7 @@ const RisingName = () => {
 };
 
 const HomeFooter = () => (
-  <footer className="panel ending">
+  <footer className="panel panel--sky ending">
     <div className="ending__call">
       <Heading>Let’s build something together.</Heading>
       <SlideToEmail>Start with an email</SlideToEmail>

@@ -1,0 +1,118 @@
+/* A hand of cards. The row scrolls by itself; `--at` (see useSlider) turns that into the fan. */
+.deck__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.deck {
+  --card: clamp(300px, 34vw, 440px);
+  position: relative;
+  z-index: 0;
+  display: flex;
+  margin: 0 calc(var(--side) * -1);
+  padding: 44px calc(50% + var(--side) - var(--card) / 2) 64px;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.deck::-webkit-scrollbar {
+  display: none;
+}
+
+.deck.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.deck__place {
+  --offset: calc(var(--index) - var(--at, 0));
+  --away: max(var(--offset), -1 * var(--offset));
+  position: relative;
+  flex: none;
+  width: var(--card);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.deck__card {
+  position: relative;
+  display: block;
+  height: 100%;
+  padding: clamp(22px, 2.2vw, 32px);
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--beige);
+  color: var(--ink);
+  font-size: 18.500px;
+  line-height: 1.4;
+  text-decoration: none;
+  transform: translateX(calc(var(--offset) * -34%)) rotate(calc(var(--offset) * 6deg))
+    scale(calc(1 - var(--away) * 0.08));
+  transform-origin: 50% 130%;
+}
+
+/* Cards further back sit in shadow. */
+.deck__card::after {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: calc(var(--away) * 0.3);
+  content: "";
+  pointer-events: none;
+}
+
+.deck__art {
+  --sand: var(--beige);
+  margin-bottom: 26px;
+  transform: translateX(calc(var(--offset) * 24px)) scale(calc(1 - var(--away) * 0.16));
+}
+
+.deck__art svg {
+  display: block;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.deck__card h3 {
+  margin-bottom: 10px;
+  font: 800 clamp(27px, 2.4vw, 35px) / 1.02 var(--display);
+  letter-spacing: -0.025em;
+}
+
+/* A finger turns the cards, so the arrows go. */
+@media (max-width: 760px) {
+  .deck {
+    --card: min(300px, 78vw);
+    padding-top: 30px;
+    padding-bottom: 44px;
+  }
+
+  .deck__top .slider-arrows {
+    display: none;
+  }
+
+  .deck__card {
+    font-size: 17px;
+  }
+
+  .deck__art {
+    margin-bottom: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck {
+    gap: 18px;
+  }
+
+  .deck__card,
+  .deck__art {
+    transform: none;
+  }
+}

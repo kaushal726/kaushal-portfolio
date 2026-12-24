@@ -14,7 +14,7 @@ import LetterSent from "./LetterSent";
 import PhoneContactForm from "./PhoneContactForm";
 import "../../styles/contact.css";
 
-const HERO_COLORS = ["#93D9DB", "#BCE6E8", "#5FC4C9", "#DFF4F4", "#8CC8FF"];
+const HERO_COLORS = ["#F6F2EA", "#BFE4E4", "#FBF8F2", "#DDF0EE", "#F6F2EA"];
 const EMAIL_SHAPE = /^\S+@\S+\.\S+$/;
 
 const sentence = ({ name, subject, time }) =>

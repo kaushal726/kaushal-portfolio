@@ -2,7 +2,7 @@ import { road } from "../../content/profile";
 import Heading from "../../components/ui/Heading";
 
 const Road = () => (
-  <section id="road" className="panel" style={{ "--tint": "#EAE6FF" }}>
+  <section id="road" className="panel panel--blush">
     <Heading>The road so far</Heading>
     <div className="road">
       <svg className="road__path" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none">
@@ -16,8 +16,8 @@ const Road = () => (
         />
       </svg>
       <ol className="road__stops">
-        {road.map(({ when, title, text, color, dark, Art }) => (
-          <li key={when} className={dark ? "stop stop--dark" : "stop"} style={{ "--stop": color }} data-reveal>
+        {road.map(({ when, title, text, dark, Art }) => (
+          <li key={when} className={dark ? "stop stop--dark" : "stop"} data-reveal>
             <div className="stop__art">
               <Art />
             </div>

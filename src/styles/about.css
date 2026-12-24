@@ -27,12 +27,19 @@
 }
 
 .services .card {
-  padding: 24px;
-  background: var(--tint);
+  padding: 10px 10px 24px;
+}
+
+.services .card > :not(.services__art) {
+  margin-right: 14px;
+  margin-left: 14px;
 }
 
 .services__art {
-  padding: 10px 6px 26px;
+  margin-bottom: 22px;
+  padding: 22px 18px;
+  border-radius: 18px;
+  background: var(--sand);
 }
 
 /* Where I've worked */
@@ -43,8 +50,6 @@
 .timeline__bars {
   position: relative;
   height: 92px;
-  border-radius: 20px;
-  background: #fff;
 }
 
 .timeline__bar {
@@ -56,7 +61,7 @@
   overflow: hidden;
   border: 0;
   border-radius: 18px;
-  background: var(--tint);
+  background: #fff;
   color: var(--ink);
   font: 700 20px var(--display);
   white-space: nowrap;
@@ -64,7 +69,7 @@
 }
 
 .timeline__bar[aria-pressed="true"] {
-  background: var(--color);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -88,7 +93,7 @@
 
 .job__title {
   margin-top: 10px;
-  color: #1b4f9c;
+  color: var(--accent-deep);
   font-size: 20px;
   font-weight: 600;
 }
@@ -141,6 +146,10 @@
   margin-top: 56px;
 }
 
+.belief {
+  background: var(--beige);
+}
+
 /* Toolbox */
 .job__body {
   display: grid;
@@ -166,6 +175,7 @@
   min-height: 58px;
   padding: 8px 20px;
   border-radius: 18px;
+  background: var(--soft);
   font: 700 20px/1.1 var(--display);
 }
 
@@ -180,7 +190,7 @@
 .drawer {
   padding: 28px;
   border-radius: 28px;
-  color: var(--drawer-ink);
+  background: #fff;
 }
 
 .drawer--wide {
@@ -219,12 +229,18 @@
   min-height: 112px;
   padding: 14px 6px;
   border-radius: 20px;
-  background: #fff;
+  background: var(--soft);
   font-size: 15.5px;
   font-weight: 600;
   line-height: 1.15;
   text-align: center;
   transition: transform 0.28s var(--ease);
+}
+
+/* The logos carry the colour. */
+.tool svg,
+.tool-logos {
+  color: var(--drawer-ink);
 }
 
 .tool svg {
@@ -333,7 +349,7 @@
     min-height: 96px;
     padding: 10px 4px;
     border-radius: 18px;
-    background: #f1f1f5;
+    background: var(--soft);
     font-size: 14px;
   }
 }

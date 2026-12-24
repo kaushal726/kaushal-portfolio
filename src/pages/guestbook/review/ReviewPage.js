@@ -14,7 +14,7 @@ const loadNotes = async () => {
 };
 
 const LoadingNotes = () => (
-  <section className="panel" role="status" aria-label="Loading the notes" style={{ "--tint": "#F4F3F6" }}>
+  <section className="panel" role="status" aria-label="Loading the notes">
     <div className="review-notes">
       <div className="sticky sticky--loading" />
       <div className="sticky sticky--loading" />
@@ -35,7 +35,6 @@ const NoteLists = () => {
           <ReviewList
             title="Waiting"
             empty="Nothing to review. New notes show up here first."
-            color="#F4F3F6"
             notes={data.waiting}
             busyId={busyId}
             onPin={(id) => decide(id, () => pinNote(id))}
@@ -44,7 +43,6 @@ const NoteLists = () => {
           <ReviewList
             title="On the wall"
             empty="No notes on the wall yet."
-            color="#FFE3EA"
             notes={data.pinned}
             busyId={busyId}
             onRemove={remove}

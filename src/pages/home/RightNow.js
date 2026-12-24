@@ -25,8 +25,8 @@ const ExperienceTile = () => {
         ))}
       </p>
       <div>
-        <h3 className="tile__title">and counting</h3>
-        <p className="tile__text">Building for the web, full-time.</p>
+        <h3 className="tile__title">of experience</h3>
+        <p className="tile__text">And counting.</p>
       </div>
     </div>
   );
@@ -43,7 +43,7 @@ const EmailTile = () => (
 );
 
 const RightNow = () => (
-  <section id="now" className="panel" style={{ "--tint": "#DCE9FF" }}>
+  <section id="now" className="panel">
     <Heading>Right now</Heading>
     <div className="bento">
       <ClockTile />

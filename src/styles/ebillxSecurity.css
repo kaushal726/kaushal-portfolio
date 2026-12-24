@@ -32,7 +32,7 @@
   padding: 0 22px;
   border: 0;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.62);
+  background: #fff;
   color: var(--ink);
   font: 600 18px var(--body);
   text-align: left;
@@ -72,7 +72,7 @@
 
 .attack__defence svg {
   flex: none;
-  color: #1f8f4e;
+  color: #187a41;
 }
 
 /* What it doesn't do yet */

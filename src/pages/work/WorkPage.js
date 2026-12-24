@@ -1,15 +1,14 @@
-import { Link } from "react-router-dom";
 import PageHero from "../../components/layout/PageHero";
 import SiteFooter from "../../components/layout/SiteFooter";
+import ArchitecturePile from "../../components/ui/ArchitecturePile";
 import ButtonLink from "../../components/ui/ButtonLink";
 import CtaPanel from "../../components/ui/CtaPanel";
 import Heading from "../../components/ui/Heading";
 import WideOnly from "../../components/ui/WideOnly";
 import { headlineNumbers } from "../../content/ebillx";
-import { ebillxHighlights } from "../../content/ebillxRules";
 import { routes } from "../../content/site";
 import { usePageTitle } from "../../hooks/usePageTitle";
-import ArchitectureGallery from "./ArchitectureGallery";
+import EbillxDeck from "./EbillxDeck";
 import "../../styles/work.css";
 
 const HERO_COLORS = ["#2F6BE8", "#1741A6", "#6FA4FF", "#0B2A73", "#3F8CFF"];
@@ -26,22 +25,19 @@ const principles = [
   {
     title: "Shape the data first",
     text: "The schema decides what is easy later. Screens and endpoints come after it.",
-    color: "#FFC933",
   },
   {
     title: "Guard every write",
     text: "If two things must agree, they are saved in the same transaction or not at all.",
-    color: "#5FC4C9",
   },
   {
     title: "Know the next limit",
     text: "I would rather write down what breaks first than promise that nothing will.",
-    color: "#8CBBFF",
   },
 ];
 
 const EbillxPreview = () => (
-  <section className="panel" style={{ "--tint": "#8FDDAE" }}>
+  <section className="panel">
     <div className="project">
       <div>
         <h2 className="project__name">e‑BillX</h2>
@@ -75,29 +71,12 @@ const EbillxPreview = () => (
   </section>
 );
 
-const EbillxHighlights = () => (
-  <section className="panel panel--dark">
-    <Heading>What holds e‑BillX up</Heading>
-    <div className="highlights">
-      {ebillxHighlights.map(({ title, text, color, Art, to }) => (
-        <Link key={title} to={to} className="highlight" style={{ background: color }} data-reveal>
-          <div className="highlight__art">
-            <Art />
-          </div>
-          <h3>{title}</h3>
-          <p>{text}</p>
-        </Link>
-      ))}
-    </div>
-  </section>
-);
-
 const Principles = () => (
   <section className="panel panel--dark">
     <Heading>How I decide</Heading>
     <div className="principles">
-      {principles.map(({ title, text, color }) => (
-        <div key={title} className="card" style={{ background: color }}>
+      {principles.map(({ title, text }) => (
+        <div key={title} className="card">
           <h3>{title}</h3>
           <p className="card__text">{text}</p>
         </div>
@@ -121,14 +100,12 @@ const WorkPage = () => {
         </p>
       </PageHero>
       <EbillxPreview />
-      <WideOnly>
-        <EbillxHighlights />
-      </WideOnly>
-      <ArchitectureGallery />
+      <EbillxDeck />
+      <ArchitecturePile />
       <WideOnly>
         <Principles />
       </WideOnly>
-      <CtaPanel to={routes.contact} color="#FFC933">
+      <CtaPanel to={routes.contact} wash="blush">
         Need someone who thinks like this?
       </CtaPanel>
       <SiteFooter />

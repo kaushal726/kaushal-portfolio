@@ -14,7 +14,7 @@ import NoteWriter from "./NoteWriter";
 import Wall from "./Wall";
 import "../../styles/guestbook.css";
 
-const HERO_COLORS = ["#FF8FB0", "#A9DDE0", "#FFD65C", "#FF6F91", "#FFC3D3"];
+const HERO_COLORS = ["#F6F2EA", "#FFCBD8", "#FBF8F2", "#FFE2E8", "#F6F2EA"];
 const NOTES_ON_PHONE = 8;
 const NOTES_ON_WIDE = 12;
 
@@ -81,7 +81,7 @@ const GuestbookPage = () => {
         )}
       </PageHero>
       {!phone && (
-        <section ref={writerRef} className="panel" aria-label="Leave a note" style={{ "--tint": "#F4F3F6" }}>
+        <section ref={writerRef} className="panel" aria-label="Leave a note">
           {writer}
         </section>
       )}

@@ -30,7 +30,7 @@ const AttackDetail = ({ name, request, answer, defence }) => (
 const attackTiles = attacks.map((attack) => ({ ...attack, title: attack.name }));
 
 const STILL_TO_BUILD = "Still to build";
-const gapsRow = [{ title: STILL_TO_BUILD, note: "What it doesn’t have yet", icon: "plus", color: "#fff" }];
+const gapsRow = [{ title: STILL_TO_BUILD, note: "What it doesn’t have yet", icon: "plus" }];
 
 const GapsSheet = () => (
   <dl className="sheet-facts">
@@ -63,7 +63,7 @@ const AttackDemo = () => {
   const [current, setCurrent] = useState(0);
 
   return (
-    <section id="security" className="panel" style={{ "--tint": "#FFDDE6" }}>
+    <section id="security" className="panel panel--blush">
       <Heading>If someone tries to break in</Heading>
       <p className="lead wide-only">Pick a case to see the API’s real answer, and what keeps the shop safe.</p>
       <PhoneList items={attackTiles} look="tiles" limit={4} renderSheet={(attack) => <AttackDetail {...attack} />}>

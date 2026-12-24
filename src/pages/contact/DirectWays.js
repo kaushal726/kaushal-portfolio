@@ -8,12 +8,11 @@ import { useNow } from "../../hooks/useNow";
 import { timeInIndia } from "../../lib/time";
 
 const COPIED_FOR = 2200;
-const EMAIL_COLOR = "#BCE6E8";
 
 const ways = [
-  { title: "LinkedIn", href: links.linkedin, color: "#BCD6FF", Logo: SiLinkedin },
-  { title: "GitHub", href: links.github, color: "#D2D2DC", Logo: SiGithub },
-  { title: "Resume", href: links.resume, color: "#BDE7C8", icon: "briefcase" },
+  { title: "LinkedIn", href: links.linkedin, Logo: SiLinkedin },
+  { title: "GitHub", href: links.github, Logo: SiGithub },
+  { title: "Resume", href: links.resume, icon: "briefcase" },
 ];
 
 const useCopyEmail = () => {
@@ -40,20 +39,20 @@ const useCopyEmail = () => {
 const DirectWays = () => {
   const now = useNow();
   const { copy, label } = useCopyEmail();
-  const rows = [{ title: label, note: links.email, onSelect: copy, color: EMAIL_COLOR, Logo: SiGmail }, ...ways];
+  const rows = [{ title: label, note: links.email, onSelect: copy, Logo: SiGmail }, ...ways];
 
   return (
-    <section className="panel" style={{ "--tint": "#F4F3F6" }}>
+    <section className="panel panel--sky">
       <Heading>Or go direct</Heading>
       <p className="lead">It’s {timeInIndia(now)} where I am, in India.</p>
       <PhoneList items={rows}>
         <div className="ways">
-          <button type="button" className="way" onClick={copy} style={{ background: EMAIL_COLOR }}>
+          <button type="button" className="way" onClick={copy}>
             <span aria-live="polite">{label}</span>
             <Icon name="mail" size={28} />
           </button>
-          {ways.map(({ title, href, color }) => (
-            <a key={title} className="way" href={href} target="_blank" rel="noreferrer" style={{ background: color }}>
+          {ways.map(({ title, href }) => (
+            <a key={title} className="way" href={href} target="_blank" rel="noreferrer">
               {title}
               <Icon name="arrowOut" size={28} />
             </a>

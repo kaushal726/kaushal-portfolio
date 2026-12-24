@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { navigation, routes } from "../../content/site";
+import { useMagnify } from "../../hooks/useMagnify";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { PHONE } from "../../lib/media";
 import Icon from "../ui/Icon";
@@ -22,18 +23,19 @@ const useMark = (pathname, isMenuOpen) => {
     if (!current) return;
     bar.style.setProperty("--mark-left", `${current.offsetLeft}px`);
     bar.style.setProperty("--mark-width", `${current.offsetWidth}px`);
+    bar.style.setProperty("--mark-near", current.style.getPropertyValue("--near") || 0);
   }, []);
 
   useLayoutEffect(place, [place, pathname, isMenuOpen]);
 
-  // The items change size when the fonts arrive, and between a phone and a larger screen.
+  // The items change size between a phone and a larger screen.
   useEffect(() => {
     const observer = new ResizeObserver(place);
     observer.observe(barRef.current);
     return () => observer.disconnect();
   }, [place]);
 
-  return barRef;
+  return { barRef, place };
 };
 
 const Dock = () => {
@@ -41,7 +43,8 @@ const Dock = () => {
   const phone = useMediaQuery(PHONE);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
-  const barRef = useMark(pathname, isMenuOpen);
+  const { barRef, place } = useMark(pathname, isMenuOpen);
+  const magnify = useMagnify(barRef, place);
   const isMenuPage = menuPages.some(({ to }) => pathname.startsWith(to));
 
   useEffect(closeMenu, [closeMenu, key, phone]);
@@ -49,12 +52,12 @@ const Dock = () => {
   return (
     <>
       {isMenuOpen && <div className="dock-scrim" onClick={closeMenu} />}
-      <nav ref={barRef} className={isMenuOpen ? "dock dock--open" : "dock"} aria-label="Main">
+      <nav ref={barRef} className={isMenuOpen ? "dock dock--open" : "dock"} aria-label="Main" {...magnify}>
         <span className="dock__mark" />
         {(phone ? barPages : navigation).map(({ label, to, icon }) => (
           <NavLink key={to} className="dock__item" to={to} end={to === routes.home}>
             <Icon name={icon} />
-            {label}
+            <span className="dock__name">{label}</span>
           </NavLink>
         ))}
         {phone && (
@@ -67,7 +70,7 @@ const Dock = () => {
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             <Icon name={isMenuOpen ? "close" : "grid"} />
-            {isMenuOpen ? "Close" : "More"}
+            <span className="dock__name">{isMenuOpen ? "Close" : "More"}</span>
           </button>
         )}
         {phone && isMenuOpen && <DockMenu id={MENU_ID} onClose={closeMenu} />}

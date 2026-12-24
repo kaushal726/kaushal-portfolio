@@ -1,10 +1,9 @@
-/* The drawing continues the coloured top of its sheet. */
 .architecture-sheet__art {
   display: grid;
   place-items: center;
-  margin: -20px -22px 0;
-  padding: 0 16px 20px;
-  background: var(--sheet-soft);
+  padding: 18px 16px;
+  border-radius: 22px;
+  background: var(--sand);
 }
 
 .architecture-sheet__art svg {

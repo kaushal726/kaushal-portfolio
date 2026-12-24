@@ -21,11 +21,9 @@ const Details = ({ tagline, text, stack, Art }) => (
   </>
 );
 
-/** Every architecture, opening in a sheet on phones. Larger screens show `children`. */
-const ArchitectureList = ({ look, limit, children }) => (
-  <PhoneList items={items} look={look} limit={limit} renderSheet={(item) => <Details {...item} />}>
-    {children}
-  </PhoneList>
+/** Every architecture, opening in a sheet. Phones only. */
+const ArchitectureList = ({ limit }) => (
+  <PhoneList items={items} limit={limit} renderSheet={(item) => <Details {...item} />} />
 );
 
 export default ArchitectureList;

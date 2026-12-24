@@ -68,7 +68,7 @@ const EbillxPage = () => {
           <ExampleRequest />
         </div>
       </PageHero>
-      <section className="panel" style={{ "--tint": "#DDF3E4" }}>
+      <section className="panel">
         <div className="numbers">
           {headlineNumbers.map(({ value, label, short }) => (
             <div key={label} data-reveal>
@@ -90,7 +90,7 @@ const EbillxPage = () => {
       <TransactionDemo />
       <AttackDemo />
       <ScalingPlan />
-      <CtaPanel to={routes.contact} color="#93D9DB">
+      <CtaPanel to={routes.contact} wash="sky">
         Would you build it differently? Tell me.
       </CtaPanel>
       <SiteFooter />

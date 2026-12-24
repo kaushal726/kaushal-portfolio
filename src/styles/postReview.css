@@ -59,7 +59,7 @@
 }
 
 .review-post__actions .pill {
-  background: #f0f0f4;
+  background: var(--soft);
 }
 
 @media (max-width: 760px) {

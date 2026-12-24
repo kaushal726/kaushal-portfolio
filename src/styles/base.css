@@ -5,6 +5,11 @@
   --accent: #0c808d;
   --accent-deep: #0a6672;
   --sun: #ffc933;
+  --beige: #f6f2ea; /* panels */
+  --sand: #ece5d9; /* cards on a panel, and the ground behind drawings */
+  --soft: #f2ede3; /* small fills on white */
+  --line: #e6dfd1;
+  --edge: #d3cabb; /* borders of fields */
   --display: "Gabarito", "Trebuchet MS", sans-serif;
   --body: "Figtree", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -187,7 +192,7 @@ input[type="range"]:focus-visible {
 .tag {
   padding: 8px 14px;
   border-radius: 11px;
-  background: #f0f0f4;
+  background: var(--soft);
   font-size: 16px;
   font-weight: 600;
 }
@@ -272,7 +277,7 @@ input[type="range"]:focus-visible {
   }
 
   .pill:not([aria-pressed="true"]):not([aria-checked="true"]):hover {
-    background: #e9e9ee;
+    background: var(--sand);
   }
 
   .on-dark .pill:not([aria-pressed="true"]):hover {

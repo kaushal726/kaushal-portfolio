@@ -16,7 +16,6 @@ import RichText from "../../components/ui/RichText";
 import "../../styles/community.css";
 import "../../styles/article.css";
 
-const POST_COLORS = ["#D8E8FF", "#A9DDE0", "#FFE48A", "#FFC3D3", "#BDE7C8"];
 const TITLE_FROM_POST = 40; // letters of a short post that name its browser tab
 
 const STATUS_NOTES = {
@@ -43,7 +42,7 @@ const Article = ({ post }) => (
 );
 
 const ShortPost = ({ post }) => (
-  <PageHero colors={POST_COLORS} ink className="short-post">
+  <PageHero className="short-post">
     <h1>{post.body}</h1>
     <Byline post={post} />
     {STATUS_NOTES[post.status] && <p className="article-note">{STATUS_NOTES[post.status]}</p>}
@@ -59,7 +58,7 @@ const PostPage = () => {
   if (!post) {
     return (
       <>
-        <PageHero colors={POST_COLORS} ink className="short-post">
+        <PageHero className="short-post">
           {status === "loading" && <div className="short-post__loading" role="status" aria-label="Loading the post" />}
           {status === "missing" && (
             <Notice text="This page isn’t here. It may have been taken down.">
@@ -81,7 +80,7 @@ const PostPage = () => {
   return (
     <>
       {post.kind === ARTICLE ? <Article post={post} /> : <ShortPost post={post} />}
-      <CtaPanel to={routes.community} color="#BDE7C8">
+      <CtaPanel to={routes.community}>
         Read something else
       </CtaPanel>
       <SiteFooter />

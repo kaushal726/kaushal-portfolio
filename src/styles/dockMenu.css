@@ -75,18 +75,18 @@
 }
 
 .dock-menu__guestbook a {
-  background: #ffe6ec;
+  background: var(--soft);
 }
 
 .dock-menu__resume a {
-  background: #dcebff;
+  background: var(--soft);
 }
 
 .dock-menu__search a {
   align-items: center;
   gap: 12px;
   padding: 0 18px;
-  background: #f0f0f4;
+  background: var(--soft);
 }
 
 /* A phone on its side */

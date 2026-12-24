@@ -87,7 +87,7 @@
 
 @media (hover: hover) {
   .picker__options [aria-selected="false"]:hover {
-    background: #f0f0f4;
+    background: var(--soft);
   }
 }
 

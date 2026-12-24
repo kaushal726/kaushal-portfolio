@@ -1,11 +1,4 @@
 /* "A little about me" on Home */
-.me__backdrop {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  transition: opacity 0.4s var(--ease);
-}
-
 .me__pin {
   position: relative;
 }
@@ -121,6 +114,7 @@
   height: 560px;
   overflow: hidden;
   border-radius: 30px;
+  background: var(--sand);
 }
 
 .me__pane {
@@ -190,11 +184,15 @@
   width: 46px;
   height: 46px;
   border-radius: 12px;
+  background: var(--soft);
+  color: var(--accent-deep);
 }
 
 .me-head__status {
   padding: 6px 12px;
   border-radius: 99px;
+  background: var(--soft);
+  color: var(--accent-deep);
   font-size: 14px;
   font-weight: 600;
 }
@@ -205,7 +203,7 @@
   justify-content: space-between;
   gap: 14px;
   padding: 16px 0;
-  border-top: 1px solid #ececf0;
+  border-top: 1px solid var(--line);
   font-size: 18px;
 }
 
@@ -227,7 +225,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #1f8f4e;
+  background: var(--accent);
   color: #fff;
 }
 

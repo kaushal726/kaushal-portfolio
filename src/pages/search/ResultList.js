@@ -47,7 +47,7 @@ const ResultList = forwardRef(({ results, query, active, onPoint }, ref) => {
                 to={to}
                 onPointerMove={({ pointerType }) => pointerType === "mouse" && index !== active && onPoint(index)}
               >
-                <span className="result__icon" style={{ "--tint": tint, "--tint-ink": ink }}>
+                <span className="result__icon" style={{ "--icon-tint": tint, "--icon-ink": ink }}>
                   <Icon name={icon} size={24} />
                 </span>
                 <span className="result__text">

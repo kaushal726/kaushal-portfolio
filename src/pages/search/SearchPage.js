@@ -79,7 +79,7 @@ const SearchPage = () => {
   };
 
   return (
-    <section className="panel finder" style={{ "--tint": "#F4F3F6" }}>
+    <section className="panel finder">
       <TopBar ink />
       <h1 className="finder__title">Search</h1>
       <div className="finder__field">

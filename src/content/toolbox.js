@@ -34,7 +34,6 @@ export const toolbox = [
     title: "Screens",
     text: "What people see and tap",
     size: "wide",
-    color: "#BCD6FF",
     ink: "#0E3C7D",
     tools: [
       { name: "React", Logo: SiReact },
@@ -51,7 +50,6 @@ export const toolbox = [
     title: "Servers",
     text: "Where the rules are kept",
     size: "wide",
-    color: "#BDE7C8",
     ink: "#0F5130",
     tools: [
       { name: "Java", Logo: SiOpenjdk },
@@ -68,7 +66,6 @@ export const toolbox = [
     title: "Data",
     text: "What must never be wrong",
     size: "small",
-    color: "#FFE07A",
     ink: "#664600",
     tools: [
       { name: "PostgreSQL", Logo: SiPostgresql },
@@ -81,7 +78,6 @@ export const toolbox = [
     title: "Shipping",
     text: "From my laptop to everyone else",
     size: "wide",
-    color: "#FFC4D4",
     ink: "#861B40",
     tools: [
       { name: "Git", Logo: SiGit },
@@ -95,10 +91,9 @@ export const toolbox = [
     ],
   },
   {
-    title: "Learning now",
-    text: "What I’m exploring",
+    title: "AI and more",
+    text: "What I’m most curious about",
     size: "small",
-    color: "#D3C8FF",
     ink: "#4A2A9E",
     tools: [
       { name: "AI engineering", icon: "atom" },
