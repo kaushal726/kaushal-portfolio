@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import signature from "../../assets/signature.svg";
 import { links, routes } from "../../content/site";
 import { NotesArt, ResumeArt } from "../illustrations/menu";
 import Icon from "../ui/Icon";
+import SmallName from "../ui/SmallName";
 import "../../styles/dockMenu.css";
 
 /** The pages behind "More" on a phone. Opens right above the bar, which stays in reach. */
@@ -24,7 +24,7 @@ const DockMenu = ({ id, onClose }) => {
       <li className="dock-menu__about">
         <Link to={routes.about} onClick={onClose}>
           <b>About me</b>
-          <img src={signature} alt="" />
+          <SmallName />
         </Link>
       </li>
       <li className="dock-menu__guestbook">

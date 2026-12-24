@@ -1,0 +1,96 @@
+/* Small services */
+.services-demo__map {
+  position: relative;
+  aspect-ratio: 1.5;
+}
+
+.services-demo__map > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.services-demo__map > svg path {
+  fill: none;
+  stroke: var(--tone-line);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.services-demo__map .is-off path {
+  stroke-dasharray: 3 12;
+}
+
+.services-demo__map > svg .services-demo__call {
+  stroke: var(--sun);
+  stroke-width: 9;
+  stroke-dasharray: 0.02 1.2;
+  animation: call 1.5s linear calc(var(--order) * -0.5s) infinite;
+}
+
+@keyframes call {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -1.1;
+  }
+}
+
+.services-demo__app {
+  position: absolute;
+  top: 18%;
+  left: 0;
+  display: grid;
+  align-content: center;
+  gap: 0.6em;
+  width: 5.2em;
+  height: 64%;
+  padding: 0.8em;
+  border: 0.45em solid var(--ink);
+  border-radius: 1.1em;
+  background: #fff;
+}
+
+.services-demo__app span {
+  height: 0.7em;
+  border-radius: 1em;
+  background: var(--tone-tint);
+}
+
+.services-demo__app span:first-child {
+  height: 2.2em;
+  border-radius: 0.5em;
+  background: var(--sun);
+}
+
+.services-demo__list {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  align-content: space-between;
+  width: 7.9em;
+}
+
+.services-demo__list button {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: max(48px, 3.4em);
+  padding: 0 1em;
+  border: 0;
+  border-radius: 1em;
+  background: #fff;
+  color: var(--ink);
+  font: 700 max(15px, 0.95em) var(--body);
+  transition: background 0.3s, color 0.3s, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.services-demo__list button[aria-checked="false"] {
+  background: var(--tone-soft);
+  color: var(--tone-tint);
+  text-decoration: line-through;
+  transform: translate(0.4em, 0.15em) rotate(4deg);
+}

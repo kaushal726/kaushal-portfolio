@@ -1,3 +1,4 @@
+import NimbuMirchi from "../../../components/illustrations/NimbuMirchi";
 import Icon from "../../../components/ui/Icon";
 import { careerStart } from "../../../content/profile";
 import { useFitText } from "../../../hooks/useFitText";
@@ -19,10 +20,12 @@ const PhoneClock = () => {
         <span>{twoDigits(now.getSeconds())}</span>
       </p>
       <p className="phone__quiet">{greeting(now)}</p>
-      <p className="phone__statement phone__experience">
-        {years} {plural(years, "year")}, {months} {plural(months, "month")} and {days} {plural(days, "day")} of
-        experience.
-      </p>
+      <div className="phone__experience">
+        <p className="phone__statement">
+          {`${years}\u00a0${plural(years, "year")}, ${months}\u00a0${plural(months, "month")} and ${days}\u00a0${plural(days, "day")} of experience.`}
+        </p>
+        <NimbuMirchi />
+      </div>
     </section>
   );
 };

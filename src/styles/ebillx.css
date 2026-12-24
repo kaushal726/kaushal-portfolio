@@ -30,126 +30,6 @@
   background: #33333d;
 }
 
-.numbers {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.numbers b {
-  display: block;
-  font: 800 clamp(56px, 8vw, 124px) / 0.9 var(--display);
-  letter-spacing: -0.05em;
-}
-
-.numbers p {
-  max-width: 18ch;
-  margin-top: 12px;
-  color: #1d3b2b;
-  font-size: 19px;
-}
-
-/* The whole system */
-.system-map {
-  --side-panel: 38%;
-  position: relative;
-  display: grid;
-  gap: 14px;
-  margin-top: 40px;
-  padding-right: calc(var(--side-panel) + 22px);
-}
-
-.map-layer {
-  display: grid;
-  gap: 14px;
-  justify-items: center;
-  padding: 20px;
-  border-radius: 26px;
-  background: #24242d;
-}
-
-.map-layer h3,
-.map-layer .row {
-  justify-self: stretch;
-}
-
-.map-layer h3 {
-  color: #c3c3ce;
-  font-size: 17px;
-  font-weight: 600;
-}
-
-/* Sits on the seam between two layers, above both of them. */
-.map-layer__arrow {
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  margin: -45px 0 -19px;
-  border-radius: 50%;
-  background: var(--sun);
-  color: var(--ink);
-  box-shadow: 0 0 0 5px var(--ink);
-}
-
-.map-layer button {
-  min-height: 50px;
-  padding: 0 19px;
-  border: 0;
-  border-radius: 15px;
-  background: #3a3a46;
-  color: #fff;
-  font-size: 17px;
-  font-weight: 600;
-  transition: background 0.15s, color 0.15s;
-}
-
-.map-layer button[aria-pressed="true"] {
-  background: var(--sun);
-  color: var(--ink);
-}
-
-.map-detail {
-  position: absolute;
-  inset: 0 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  width: var(--side-panel);
-  padding: clamp(24px, 2.6vw, 38px);
-  border-radius: 26px;
-  background: var(--beige);
-  color: var(--ink);
-}
-
-.map-detail h4 {
-  font: 700 clamp(32px, 3.4vw, 50px) / 1 var(--display);
-  letter-spacing: -0.02em;
-}
-
-.map-detail p {
-  margin-top: 16px;
-  font-size: 21px;
-  line-height: 1.42;
-}
-
-.map-position {
-  display: grid;
-  gap: 8px;
-}
-
-.map-position span {
-  height: 26px;
-  border-radius: 9px;
-  background: rgba(20, 20, 26, 0.14);
-}
-
-.map-position .map-position--on {
-  background: var(--ink);
-}
-
 /* Why not microservices? */
 .choice {
   display: grid;
@@ -462,10 +342,6 @@
 }
 
 @media (hover: hover) {
-  .map-layer button[aria-pressed="false"]:hover {
-    background: #4c4c5a;
-  }
-
   .bill__quantity button:hover {
     background: var(--sand);
   }
@@ -474,20 +350,6 @@
 @media (max-width: 1100px) {
   .scaling {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .system-map {
-    padding-right: 0;
-  }
-
-  .map-detail {
-    position: static;
-    justify-self: stretch;
-    width: auto;
-  }
-
-  .map-position {
-    display: none;
   }
 
   .bill__database dl {
@@ -499,23 +361,6 @@
   .ebillx-hero,
   .bill {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .numbers {
-    display: flex;
-    gap: 6px;
-    justify-content: space-between;
-  }
-
-  .numbers b {
-    font-size: 46px;
-  }
-
-  .numbers p {
-    margin-top: 4px;
-    font-size: 15px;
-    line-height: 1.2;
-    white-space: nowrap;
   }
 
   /* The steps sit above the form, so they stay in view when the bill is saved. */

@@ -1,0 +1,40 @@
+/* A table with one row to find */
+.lookup {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+.lookup__rows {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.lookup__rows i {
+  height: 34px;
+  border-radius: 9px;
+  background: #fff;
+  transition: background 0.2s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lookup__rows .is-read {
+  background: #9ad9b1;
+}
+
+.lookup__rows .is-found {
+  background: var(--ink);
+  transform: scale(1.25);
+}
+
+@media (max-width: 760px) {
+  .lookup__rows {
+    gap: 7px;
+  }
+
+  .lookup__rows i {
+    height: 28px;
+  }
+}

@@ -1,0 +1,193 @@
+/* The top of Community: a bright room, three pages with faces, and an empty one to write on */
+.welcome {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: center;
+  padding-top: 116px;
+  padding-bottom: 56px;
+  background: #ffd23f;
+}
+
+.welcome .display {
+  font-size: clamp(58px, 8.4vw, 138px);
+}
+
+.welcome .row {
+  margin-top: 28px;
+}
+
+.welcome .row:empty {
+  display: none;
+}
+
+.friends {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 5%;
+  margin-bottom: -11%; /* they stand behind the sheet */
+}
+
+.friend {
+  display: block;
+  width: 29%;
+  transform: rotate(-7deg);
+  animation: friend-up 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) 0.25s backwards;
+}
+
+.friend:nth-child(2) {
+  margin-top: -14px;
+  transform: rotate(3deg);
+  animation-delay: 0.4s;
+}
+
+.friend:nth-child(3) {
+  transform: rotate(8deg);
+  animation-delay: 0.55s;
+}
+
+@keyframes friend-up {
+  from {
+    transform: translateY(75%);
+  }
+}
+
+.friend__pupil {
+  transform: translate(var(--look-x, 0), var(--look-y, 3px));
+  transition: transform 0.18s ease-out;
+}
+
+/* Someone is writing, so they read along. */
+.welcome__desk:focus-within .friend__pupil {
+  transform: translate(0, 4.5px);
+}
+
+.friend__eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: friend-blink 5.2s 2s infinite;
+}
+
+.friend:nth-child(2) .friend__eyes {
+  animation-delay: 3.4s;
+}
+
+.friend:nth-child(3) .friend__eyes {
+  animation-delay: 4.7s;
+}
+
+@keyframes friend-blink {
+  0%,
+  3.5%,
+  100% {
+    transform: none;
+  }
+
+  1.7% {
+    transform: scaleY(0.08);
+  }
+}
+
+.start {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 268px;
+  padding: 24px 26px 22px;
+  border-radius: 28px;
+  background: #fff;
+}
+
+.start__label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.start__text {
+  flex: 1;
+  width: 100%;
+  min-height: 112px;
+  margin: 10px 0 14px;
+  padding: 0;
+  overflow-wrap: anywhere;
+  border: 0;
+  background: none;
+  font: 700 clamp(26px, 2.3vw, 34px) / 1.16 var(--display);
+  letter-spacing: -0.02em;
+  outline: 0;
+  resize: none;
+}
+
+p.start__text {
+  display: -webkit-box;
+  flex: 0 1 auto;
+  max-height: 3.48em;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.start__text::placeholder {
+  color: var(--ink-quiet);
+  opacity: 1;
+}
+
+.start:focus-within:has(textarea:focus-visible) {
+  outline: 3px solid var(--ink);
+}
+
+.start__end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: auto;
+}
+
+@media (max-width: 1000px) and (min-width: 761px) {
+  .welcome {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .welcome__desk {
+    max-width: 560px;
+  }
+}
+
+/* On a phone the sheet is the bottom of the screen, like a keyboard that is already open */
+@media (max-width: 760px) {
+  .welcome {
+    display: block;
+    padding-top: 104px;
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+
+  .welcome .display {
+    font-size: clamp(50px, 15.6vw, 76px);
+  }
+
+  .welcome__desk {
+    margin: 30px calc(-1 * var(--side)) 0;
+  }
+
+  .friends {
+    padding: 0 9%;
+    margin-bottom: -10%;
+  }
+
+  .friend {
+    width: 27%;
+  }
+
+  .start {
+    min-height: 236px;
+    padding: 22px var(--side) 24px;
+    border-radius: 28px 28px 0 0;
+  }
+
+  .start__text {
+    min-height: 92px;
+    font-size: 27px;
+  }
+}

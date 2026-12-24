@@ -1,0 +1,66 @@
+/* A request and its answer */
+.request {
+  display: grid;
+  gap: 12px;
+}
+
+.request__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+  padding: 8px 12px 8px 20px;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.request code {
+  font: 600 16px/1.7 var(--mono);
+}
+
+.request__bar b {
+  color: #6b3fd6;
+}
+
+.request__answer {
+  min-height: 212px;
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.request__answer p {
+  margin-bottom: 8px;
+  font: 700 21px var(--display);
+}
+
+.request__answer code {
+  display: block;
+  white-space: pre;
+}
+
+.request__answer .is-good {
+  color: #7bd69c;
+}
+
+.request__answer .is-bad {
+  color: #ff9db4;
+}
+
+@media (max-width: 760px) {
+  .request__bar {
+    padding: 4px 12px 4px 16px;
+  }
+
+  .request code {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .request__answer {
+    min-height: 188px;
+    padding: 14px 18px;
+  }
+}

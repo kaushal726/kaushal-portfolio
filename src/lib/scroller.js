@@ -5,6 +5,7 @@ import { prefersReducedMotion } from "./media";
 const WHEEL_SPEED = 7;
 const LINE_HEIGHT = 32;
 const LONGEST_GLIDE = 1400;
+const PEEK_TIME = 1700;
 
 const scrollListeners = new Set();
 let frame = 0;
@@ -12,11 +13,12 @@ let lastTime = 0;
 let lastY = -1;
 let lastHeight = -1;
 let wheel = null; // { y, target }
-let glide = null; // { from, to, start, duration }
+let glide = null; // { from, to, start, duration, ease }
 
 const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
 const clamp = (y) => Math.min(maxScroll(), Math.max(0, y));
 const easeInOut = (k) => (k < 0.5 ? 8 * k ** 4 : 1 - (-2 * k + 2) ** 4 / 2);
+const thereAndBack = (k) => Math.sin(Math.PI * k) ** 2;
 const jump = (y) => window.scrollTo({ top: y, behavior: "instant" });
 
 const stopMoving = () => {
@@ -47,7 +49,7 @@ const onWheel = (event) => {
 const move = (time, seconds) => {
   if (glide) {
     const k = Math.min(1, (time - glide.start) / glide.duration);
-    jump(glide.from + (glide.to - glide.from) * easeInOut(k));
+    jump(glide.from + (glide.to - glide.from) * glide.ease(k));
     if (k === 1) glide = null;
   } else if (wheel) {
     wheel.y += (wheel.target - wheel.y) * (1 - Math.exp(-seconds * WHEEL_SPEED));
@@ -103,7 +105,15 @@ export const glideTo = (y) => {
   wheel = null;
   const from = window.scrollY;
   const duration = Math.min(LONGEST_GLIDE, 700 + Math.abs(to - from) * 0.16);
-  glide = { from, to, start: performance.now(), duration };
+  glide = { from, to, start: performance.now(), duration, ease: easeInOut };
 };
+
+/** Moves the page down by `distance` and back to where it was. */
+export const peek = (distance) => {
+  const from = window.scrollY;
+  glide = { from, to: clamp(from + distance), start: performance.now(), duration: PEEK_TIME, ease: thereAndBack };
+};
+
+export const isPeeking = () => glide?.ease === thereAndBack;
 
 export const glideToElement = (element) => glideTo(element.getBoundingClientRect().top + window.scrollY);

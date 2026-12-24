@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import signature from "../../assets/signature.svg";
 import { links, navigation, routes } from "../../content/site";
 import SignatureField, { FOOTER_LIGHTNESS } from "../ui/SignatureField";
+import SmallName from "../ui/SmallName";
 
 const FIELD_OFFSET = 9; // starts the colours somewhere other than the Home hero does
 
@@ -16,7 +16,9 @@ const SiteFooter = () => (
   <footer className="panel footer">
     <SignatureField offset={FIELD_OFFSET} lightness={FOOTER_LIGHTNESS} />
     <div>
-      <img className="footer__signature" src={signature} alt="Kaushal Raj" />
+      <div className="footer__signature" role="img" aria-label="Kaushal Raj">
+        <SmallName />
+      </div>
       <p>Full-stack and DevOps developer. Open to collaboration.</p>
     </div>
     <nav aria-label="Pages">

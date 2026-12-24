@@ -1,11 +1,6 @@
 // Facts about e-BillX, all read from its backend source. Change them only when that code changes.
 
-export const headlineNumbers = [
-  { value: "90", label: "API endpoints across 14 route groups", short: "endpoints" },
-  { value: "15", label: "collections, scoped to one shop at a time", short: "collections" },
-  { value: "23", label: "indexes, 13 of them compound", short: "indexes" },
-  { value: "7", label: "write paths wrapped in a transaction", short: "safe writes" },
-];
+export const smallNumbers = ["90 endpoints", "15 collections", "23 indexes", "7 safe writes"];
 
 export const systemLayers = [
   {
@@ -27,7 +22,7 @@ export const systemLayers = [
     ],
   },
   {
-    title: "Before any module runs",
+    title: "Before any module",
     icon: "shield",
     parts: [
       {
@@ -48,7 +43,7 @@ export const systemLayers = [
       },
       {
         name: "Identity",
-        detail: "A signed token in an httpOnly, Secure cookie. Page scripts can’t read it, and it expires in five days.",
+        detail: "A signed token (JWT) in an httpOnly, Secure cookie. Page scripts can’t read it, and it expires in five days.",
       },
       {
         name: "Plan check",

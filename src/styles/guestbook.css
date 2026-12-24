@@ -1,7 +1,3 @@
-.guestbook-hero {
-  padding-bottom: 60px;
-}
-
 /* A drawing, on the pad and on a note */
 .drawing {
   display: block;
@@ -14,6 +10,11 @@
 }
 
 /* Writing a note */
+.writer-desk {
+  background: #0a6b77;
+  color: #fff;
+}
+
 .writer {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -22,9 +23,25 @@
 }
 
 .writer__paper {
-  padding: 22px;
+  color: var(--ink);
+  position: relative;
+  padding: 26px 22px 22px;
   border-radius: 12px 12px 40px 12px;
-  transition: background 0.2s;
+  box-shadow: 0 26px 50px rgba(6, 40, 46, 0.34);
+  transition: background 0.3s;
+}
+
+/* A strip of tape holds it down. */
+.writer__paper::before {
+  position: absolute;
+  top: -17px;
+  left: calc(50% - 64px);
+  width: 128px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 2px 6px rgba(50, 30, 90, 0.12);
+  content: "";
+  transform: rotate(-2.5deg);
 }
 
 .pad {
@@ -41,10 +58,46 @@
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
+  place-items: end center;
+  padding-bottom: 14px;
   color: var(--ink-soft);
   font: 700 22px var(--display);
   pointer-events: none;
+}
+
+.pad__hint svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pad__hint path {
+  fill: none;
+  stroke: #c9c9d4;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1.02;
+  transform: translateX(22px);
+  animation: pad-example 6s ease-in-out infinite;
+}
+
+@keyframes pad-example {
+  0% {
+    stroke-dashoffset: 1.02;
+  }
+
+  55%,
+  85% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
 }
 
 .writer__message {
@@ -65,6 +118,7 @@
   border: 2px solid var(--edge);
   border-radius: 16px;
   background: #fff;
+  color: var(--ink);
 }
 
 .writer__message::placeholder,
@@ -116,23 +170,67 @@
 }
 
 .swatch {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
   padding: 0;
   border: 0;
-  border-radius: 14px;
-  box-shadow: 0 0 0 3px #fff;
+  background: none;
+}
+
+/* Felt-tips in a row. The one in use stands up. */
+.swatches--pen {
+  gap: 6px;
+  height: 118px;
+  margin-top: 20px;
+  overflow: hidden;
+  border-bottom: 5px solid #fff;
 }
 
 .swatches--pen .swatch {
-  border-radius: 50%;
-  color: #fff;
+  width: 48px;
+  height: 118px;
+  transform: translateY(32px);
+  transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
-.swatch[aria-pressed="true"] {
-  box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ink);
+.swatches--pen svg {
+  display: block;
+  height: 118px;
+  margin: 0 auto;
+}
+
+.swatches--pen .swatch[aria-pressed="true"] {
+  transform: translateY(6px);
+}
+
+.swatches--paper {
+  margin-top: 24px;
+}
+
+.swatch__paper {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 6px 6px 18px 6px;
+  color: var(--ink);
+  transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.swatches--paper .swatch[aria-pressed="true"] .swatch__paper {
+  transform: rotate(-6deg) scale(1.12);
+}
+
+.swatch:focus-visible {
+  outline: 3px solid var(--sun);
+}
+
+@media (hover: hover) {
+  .swatches--pen .swatch:not([aria-pressed="true"]):hover {
+    transform: translateY(20px);
+  }
+
+  .swatches--paper .swatch:not([aria-pressed="true"]):hover .swatch__paper {
+    transform: rotate(-4deg);
+  }
 }
 
 .writer__label {
@@ -145,9 +243,14 @@
 .writer__error {
   min-height: 26px;
   margin: 8px 0 10px;
-  color: #7a1408;
+  color: #ffd23f;
   font-size: 16px;
   font-weight: 600;
+}
+
+.writer-desk .writer__send {
+  background: #fff;
+  color: var(--ink);
 }
 
 .writer__send {
@@ -163,6 +266,28 @@
   border-radius: 6px 6px 24px 6px;
   color: var(--ink);
   box-shadow: 0 10px 22px rgba(60, 20, 30, 0.13);
+}
+
+/* A bit of tape, not always in the same place */
+.sticky:not(.sticky--loading)::before {
+  position: absolute;
+  top: -13px;
+  left: 36%;
+  width: 74px;
+  height: 25px;
+  background: rgba(255, 255, 255, 0.62);
+  content: "";
+  rotate: -5deg;
+}
+
+.sticky:nth-child(3n + 2)::before {
+  left: 12%;
+  rotate: -14deg;
+}
+
+.sticky:nth-child(3n)::before {
+  left: 52%;
+  rotate: 6deg;
 }
 
 .sticky__message {
@@ -211,6 +336,32 @@
   margin-top: 44px;
 }
 
+/* Pinned one after another, and each drawing draws itself. */
+.is-seen .sticky {
+  animation: pin-up 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.is-seen .drawing path {
+  stroke-dasharray: 1.02;
+  animation: sketch 0.5s ease-in-out calc(0.35s + var(--order) * 0.11s) backwards;
+}
+
+.wall__notes:not(.is-seen) {
+  visibility: hidden;
+}
+
+@keyframes pin-up {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(1.15);
+  }
+}
+
+.wall .more-button {
+  background: #fff;
+  color: var(--ink);
+}
+
 .wall .notice {
   margin-top: 36px;
 }
@@ -238,18 +389,6 @@
 }
 
 @media (max-width: 760px) {
-  .guestbook-hero {
-    padding-bottom: 36px;
-  }
-
-  .guestbook-hero__write {
-    align-self: flex-start;
-    min-height: 56px;
-    margin-top: 24px;
-    padding: 0 30px;
-    font-size: 18px;
-  }
-
   .writer {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
@@ -271,8 +410,42 @@
     justify-content: space-between;
   }
 
-  .swatches:first-of-type {
+  /* In the sheet, which has the colour of the paper */
+  .swatches--pen {
+    height: 70px;
     margin-top: 0;
+    border-color: var(--ink);
+  }
+
+  .swatches--pen .swatch {
+    height: 70px;
+    transform: translateY(20px);
+  }
+
+  .swatches--pen svg {
+    height: 76px;
+  }
+
+  .swatches--pen .swatch[aria-pressed="true"] {
+    transform: translateY(3px);
+  }
+
+  .swatches--paper {
+    margin-top: 16px;
+  }
+
+  .swatch__paper {
+    width: 46px;
+    height: 46px;
+    box-shadow: 0 0 0 3px #fff;
+  }
+
+  .writer__paper {
+    box-shadow: none;
+  }
+
+  .writer__error {
+    color: #7a1408;
   }
 
   /* Still read aloud. On screen the placeholder says it, which leaves room for the button. */

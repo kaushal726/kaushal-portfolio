@@ -1,11 +1,5 @@
 import { MapLayersArt } from "../components/illustrations/architectures";
 import { NightLaptopArt, SearchBoxArt, StackArt } from "../components/illustrations/road";
-import {
-  DataModelArt,
-  FullStackArt,
-  InterfaceArt,
-  ShippingArt,
-} from "../components/illustrations/services";
 
 // Now, before, and what that means for whoever is reading. Only facts the roles below back up.
 export const bio =
@@ -17,8 +11,6 @@ export const background =
 export const roleLine = "Full-stack and DevOps developer, AI engineering enthusiast";
 
 export const offer = "I also work in DevOps, so I can take a feature from the database schema to production.";
-
-export const enthusiasm = "I’m also an AI engineering enthusiast.";
 
 export const careerStart = { year: 2022, month: 7, day: 1 }; // months count from 0. Only the time since is shown, never the date
 
@@ -64,51 +56,6 @@ export const skillRows = [
     ["Firebase", "leaf"],
   ],
 ].map((row) => row.map(([name, icon]) => ({ name, icon })));
-
-export const services = [
-  {
-    title: "Full-stack development",
-    text: "From the database schema and the API to the screen someone taps.",
-    Art: FullStackArt,
-  },
-  {
-    title: "APIs and data modelling",
-    text: "Clean, indexed schemas and authenticated endpoints that hold up as a business grows.",
-    Art: DataModelArt,
-  },
-  {
-    title: "Interface engineering",
-    text: "React screens that are easy to use, easy to read, and careful with motion.",
-    Art: InterfaceArt,
-  },
-  {
-    title: "DevOps and shipping",
-    text: "Getting a build live and keeping it live, then the fixing and polishing that comes after.",
-    Art: ShippingArt,
-  },
-];
-
-// `from` and `to` are months since January 2022.
-export const roles = [
-  {
-    company: "MapmyIndia",
-    title: "Software Associate",
-    dates: "2022 to 2025",
-    from: 0,
-    to: 37,
-    text: "React micro-frontends: each feature was its own small app that plugged into one host, so it could change without touching the rest. Behind them sat microservices with REST APIs, each doing one job.",
-    stack: ["React", "JavaScript", "Micro-frontends", "Microservices", "REST APIs"],
-  },
-  {
-    company: "Zillout",
-    title: "Software Developer",
-    dates: "2025 to now",
-    from: 37,
-    to: 60,
-    text: "The whole stack: React and TypeScript apps in front, a Spring Boot API and PostgreSQL behind. The web apps share one component library in a monorepo, and database changes ship as versioned migrations. I also built an offline mode, where devices sync with each other over WebRTC.",
-    stack: ["React", "TypeScript", "Chakra UI", "React Query", "Java", "Spring Boot", "PostgreSQL", "Liquibase", "WebRTC"],
-  },
-];
 
 export const road = [
   {

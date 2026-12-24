@@ -209,17 +209,6 @@ input[type="range"]:focus-visible {
   font-size: 18px;
 }
 
-/* Pills that sit on a dark background */
-.on-dark .pill:not([aria-pressed="true"]) {
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
-}
-
-.on-dark .pill[aria-pressed="true"] {
-  background: #fff;
-  color: var(--ink);
-}
-
 /* Colours inside code samples */
 .code-blue {
   color: #8cbbff;
@@ -280,10 +269,6 @@ input[type="range"]:focus-visible {
     background: var(--sand);
   }
 
-  .on-dark .pill:not([aria-pressed="true"]):hover {
-    background: rgba(255, 255, 255, 0.28);
-  }
-
   .text-link:hover {
     text-decoration: underline;
     text-underline-offset: 5px;
@@ -306,19 +291,12 @@ input[type="range"]:focus-visible {
   }
 }
 
-.phone-only {
-  display: none;
-}
-
 @media (max-width: 760px) {
   /* Named twice so that it wins over the element’s own display. */
   .wide-only.wide-only {
     display: none;
   }
 
-  .phone-only {
-    display: revert;
-  }
 }
 
 .form-error {
@@ -362,5 +340,12 @@ input[type="range"]:focus-visible {
   .more-button {
     width: 100%;
     margin-top: 28px;
+  }
+}
+
+/* Draws itself. For a line with pathLength="1" */
+@keyframes sketch {
+  from {
+    stroke-dashoffset: 1.02;
   }
 }

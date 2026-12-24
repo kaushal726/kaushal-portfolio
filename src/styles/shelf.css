@@ -1,0 +1,118 @@
+/* Folders standing side by side. One is open; the others show their backs. */
+.shelf {
+  --shut: 46px;
+  --between: 6px;
+  --open: calc(100cqw - var(--shut-ones) * (var(--shut) + var(--between)));
+  display: flex;
+  gap: var(--between);
+  height: 440px;
+  margin-top: 32px;
+}
+
+.shelf-section {
+  container-type: inline-size;
+}
+
+.shelf li {
+  position: relative;
+  flex: none;
+  width: var(--shut);
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  transition: width 0.55s var(--ease), background 0.35s;
+}
+
+.shelf .is-open {
+  width: var(--open);
+  border-radius: 24px;
+  background: var(--folder);
+}
+
+.shelf button {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: var(--shut);
+  padding: 18px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 700 19px/1 var(--display);
+  white-space: nowrap;
+  transform: rotate(180deg);
+  transition: opacity 0.2s, background 0.2s;
+  writing-mode: vertical-rl;
+}
+
+.shelf .is-open button {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shelf button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -5px;
+}
+
+/* As wide as the open folder all along, so its lines never break anew while it opens */
+.shelf article {
+  display: flex;
+  flex-direction: column;
+  width: var(--open);
+  height: 100%;
+  padding: 20px 22px 22px;
+  opacity: 0;
+  visibility: hidden;
+  font-size: 16px;
+  line-height: 1.4;
+  transition: opacity 0.15s, visibility 0s 0.15s;
+}
+
+.shelf .is-open article {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s 0.2s;
+}
+
+.shelf__art {
+  display: grid;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  min-height: 0;
+  margin-bottom: 14px;
+}
+
+.shelf__art svg {
+  height: 100%;
+}
+
+.shelf h3 {
+  font: 800 30px/1 var(--display);
+  letter-spacing: -0.025em;
+}
+
+.shelf .shelf__tagline {
+  margin: 5px 0 8px;
+  font-weight: 700;
+}
+
+.shelf__stack {
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.shelf .tag {
+  padding: 6px 11px;
+  background: #fff;
+  font-size: 14px;
+}
+
+@media (hover: hover) {
+  .shelf li:not(.is-open):hover button {
+    background: var(--folder);
+  }
+}

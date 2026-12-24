@@ -1,3 +1,5 @@
+import Part from "./Part";
+
 export const MonorepoArt = () => (
   <svg viewBox="0 0 420 330" width="100%" role="img" aria-label="Three websites sitting on one shared package">
     <path
@@ -71,23 +73,31 @@ export const OfflineSyncArt = () => (
 export const MapLayersArt = () => (
   <svg viewBox="0 0 420 330" width="100%" role="img" aria-label="Three stacked map layers with a pin on top">
     <g strokeLinejoin="round">
-      <path d="m210 176 160 62-160 62L50 238z" fill="#0E3C7D" />
-      <path d="m210 136 160 62-160 62L50 198z" fill="#2F7DE1" />
-      <path d="m90 198 80-31 160 62-40 15.500z" fill="#8CBBFF" />
-      <path d="m210 96 160 62-160 62L50 158z" fill="#fff" />
-      <path
-        d="m106 158 208 0M158 138l104 41M158 178l104-41"
-        stroke="#c4d8f5"
-        strokeWidth="5"
-        strokeLinecap="round"
-      />
-      <path d="m70 158 70-27 42 16-70 27z" fill="#BFE8CC" />
+      <Part move="drop">
+        <path d="m210 176 160 62-160 62L50 238z" fill="#0E3C7D" />
+      </Part>
+      <Part move="drop" order={2}>
+        <path d="m210 136 160 62-160 62L50 198z" fill="#2F7DE1" />
+        <path d="m90 198 80-31 160 62-40 15.500z" fill="#8CBBFF" />
+      </Part>
+      <Part move="drop" order={4}>
+        <path d="m210 96 160 62-160 62L50 158z" fill="#fff" />
+        <path
+          d="m106 158 208 0M158 138l104 41M158 178l104-41"
+          stroke="#c4d8f5"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+        <path d="m70 158 70-27 42 16-70 27z" fill="#BFE8CC" />
+      </Part>
     </g>
-    <ellipse cx="226" cy="156" rx="22" ry="8" fill="#0E3C7D" opacity=".3" />
-    <g className="bob">
-      <path d="M226 154c-26-32-38-47-38-65a38 38 0 0 1 76 0c0 18-12 33-38 65z" fill="#0C808D" />
-      <circle cx="226" cy="88" r="14" fill="#fff" />
-    </g>
+    <Part move="drop" order={7}>
+      <ellipse cx="226" cy="156" rx="22" ry="8" fill="#0E3C7D" opacity=".3" />
+      <g className="bob">
+        <path d="M226 154c-26-32-38-47-38-65a38 38 0 0 1 76 0c0 18-12 33-38 65z" fill="#0C808D" />
+        <circle cx="226" cy="88" r="14" fill="#fff" />
+      </g>
+    </Part>
   </svg>
 );
 

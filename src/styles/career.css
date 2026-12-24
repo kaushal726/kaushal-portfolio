@@ -1,0 +1,276 @@
+/* Where I've worked: one company to a screen, each in a single deep colour */
+.poster {
+  display: grid;
+  grid-template: "title title" auto "head head" auto "menu card" auto / 236px minmax(0, 1fr);
+  align-content: center;
+  padding: 28px var(--side) 80px;
+  overflow: clip;
+  border-radius: 36px;
+  background: var(--tone);
+  color: #fff;
+}
+
+.poster + .poster {
+  margin-top: 10px;
+}
+
+.poster > h2 {
+  grid-area: title;
+  margin-bottom: 8px;
+  font-size: 30px;
+  letter-spacing: -0.015em;
+}
+
+/* `tone` fills the poster, `tone-soft` what lies on it, `tone-line` draws on it and `tone-tint` writes on it. */
+.poster--peacock {
+  --tone: #07474f;
+  --tone-soft: #125c66;
+  --tone-line: #4b949c;
+  --tone-tint: #bfe6e8;
+}
+
+.poster--night {
+  --tone: #1d2459;
+  --tone-soft: #303a7a;
+  --tone-line: #7580c9;
+  --tone-tint: #d3d9fb;
+}
+
+.poster--slate {
+  --tone: #2f4358;
+  --tone-soft: #455c74;
+  --tone-line: #8ba2b9;
+  --tone-tint: #d7e3ef;
+}
+
+.poster__head {
+  display: grid;
+  grid-area: head;
+  grid-template-columns: auto minmax(0, 58ch);
+  gap: 40px;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.poster__head h3 {
+  font: 800 clamp(60px, 7.4vw, 116px) / 0.95 var(--display);
+  letter-spacing: -0.045em;
+}
+
+.poster__role {
+  color: var(--sun);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.poster__text {
+  font-size: 17px;
+  text-wrap: pretty;
+}
+
+/* Tabs */
+.poster__menu {
+  position: relative;
+  display: grid;
+  grid-area: menu;
+  align-content: start;
+  padding: 6px 0;
+}
+
+.poster__menu button {
+  position: relative;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 16px 0 0 16px;
+  background: none;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 600;
+  text-align: left;
+  transition: color 0.2s;
+}
+
+.poster__menu button[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.poster button:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: -3px;
+}
+
+.poster__mark {
+  position: absolute;
+  top: 0;
+  right: -30px; /* under the round corner of the card */
+  left: 0;
+  height: var(--height);
+  border-radius: 16px 0 0 16px;
+  background: #fff;
+  transform: translateY(var(--top));
+  transition: transform 0.4s var(--ease);
+}
+
+@media (hover: hover) {
+  .poster__menu button:not([aria-pressed="true"]):hover {
+    color: var(--sun);
+  }
+}
+
+.tap-hand {
+  position: absolute;
+  top: 14px;
+  right: 40px;
+  width: 32px;
+  pointer-events: none;
+  animation: tap 1.5s ease-in-out 5;
+}
+
+@keyframes tap {
+  50% {
+    transform: translateY(-9px) rotate(-7deg);
+  }
+
+  72% {
+    transform: scale(0.88);
+  }
+}
+
+/* The open project: its name and story, and the thing itself */
+.poster__card {
+  position: relative; /* over the end of the mark */
+  display: grid;
+  grid-area: card;
+  grid-template: "title stage" auto "story stage" 1fr / minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 16px 32px;
+  padding: 12px 12px 12px 34px;
+  border-radius: 30px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.poster__card > h4 {
+  grid-area: title;
+  padding-top: 30px;
+  font: 700 clamp(30px, 2.9vw, 42px) / 1.05 var(--display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.poster__stage {
+  display: grid;
+  grid-area: stage;
+  place-items: center;
+  min-height: 516px;
+  border-radius: 20px;
+  background: var(--tone);
+  font-size: clamp(15px, 2.6svh, 21.5px);
+}
+
+.poster__stage .work,
+.poster__card > h4,
+.poster__story {
+  animation: project-in 0.45s var(--ease);
+}
+
+@keyframes project-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.poster__story {
+  display: flex;
+  flex-direction: column;
+  grid-area: story;
+  gap: 16px;
+  justify-content: space-between;
+  padding-bottom: 22px;
+  color: var(--ink-soft);
+  font-size: 20px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.poster__stack {
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+
+.poster__card:not(.poster__menu + .poster__card) {
+  grid-column: 1 / -1;
+}
+
+/* With room for a whole poster, each stays while the next slides over it. */
+@media (min-width: 1000px) and (min-height: 770px) {
+  .poster {
+    position: sticky;
+    top: 10px;
+    min-height: max(calc(100vh - 20px), 794px); /* all the same, or the taller one shows behind the last */
+    transform-origin: 50% 0;
+  }
+}
+
+@media (max-width: 1099px) {
+  .poster {
+    grid-template-columns: 178px minmax(0, 1fr);
+    padding-bottom: 48px;
+  }
+
+  .poster__head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .tap-hand {
+    top: 24px;
+    right: 0;
+  }
+
+  .poster__card {
+    grid-template: "title" "stage" "story" / minmax(0, 1fr);
+    padding: 12px 12px 26px;
+  }
+
+  .poster__card > h4,
+  .poster__story {
+    padding: 14px 14px 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .poster {
+    grid-template: "title" "head" "reel" / minmax(0, 1fr);
+    gap: 0;
+    padding: 28px 0 34px;
+    border-radius: 28px;
+  }
+
+  .poster > h2 {
+    padding: 0 20px;
+    font-size: 24px;
+  }
+
+  .poster__head {
+    gap: 4px;
+    margin-bottom: 0;
+    padding: 0 20px;
+  }
+
+  .poster__head h3 {
+    font-size: clamp(44px, 15.5vw, 76px);
+  }
+
+  .poster__role {
+    color: var(--tone-tint); /* here yellow is only for the open project */
+    font-size: 17px;
+    text-wrap: balance;
+  }
+
+  .poster__text {
+    display: none;
+  }
+}

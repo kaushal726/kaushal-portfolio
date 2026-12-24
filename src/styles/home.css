@@ -14,23 +14,9 @@
 }
 
 .home-hero__signature {
-  position: relative;
-  width: min(620px, 78%);
-  margin-top: -40px;
-}
-
-.home-hero__signature img {
+  display: grid;
+  place-items: center;
   width: 100%;
-  animation: sign 2.6s cubic-bezier(0.5, 0.1, 0.2, 1) 0.3s backwards;
-}
-
-@keyframes sign {
-  from {
-    clip-path: inset(-10% 100% -10% 0);
-  }
-  to {
-    clip-path: inset(-10% 0 -10% 0);
-  }
 }
 
 .home-hero__scroll {
@@ -46,6 +32,13 @@
   font-size: 16px;
   font-weight: 600;
   transform: translateX(-50%);
+  animation: appear 0.9s ease 2.6s backwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
 }
 
 .home-hero__hint {
@@ -170,64 +163,6 @@
   color: var(--accent);
 }
 
-/* The end of the page */
-.ending {
-  padding-bottom: 104px;
-}
-
-.ending__call {
-  display: grid;
-  justify-items: center;
-  gap: 30px;
-  text-align: center;
-}
-
-.ending__call .title {
-  max-width: 15ch;
-}
-
-.ending__call .slide {
-  width: min(400px, 100%);
-}
-
-.ending__links {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 24px 40px;
-  margin: 72px 0 32px;
-}
-
-.ending__links p {
-  max-width: 40ch;
-  color: var(--ink-soft);
-  font-size: 20px;
-}
-
-.ending__name {
-  position: relative;
-  height: clamp(240px, 30vw, 440px);
-  overflow: hidden;
-  border-radius: 28px;
-  background: #0a7480;
-  color: #fff;
-}
-
-.ending__name img {
-  position: absolute;
-  top: 24px;
-  right: 28px;
-  width: clamp(120px, 15vw, 210px);
-}
-
-.ending__name span {
-  position: absolute;
-  bottom: -0.21em;
-  left: 1.2vw;
-  font: 800 clamp(82px, 21.5vw, 330px) / 1 var(--display);
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-}
-
 @media (max-width: 760px) {
   .skills {
     margin-top: 10px;
@@ -241,52 +176,5 @@
   .skills__list li {
     padding: 10px 17px 10px 13px;
     font-size: 19px;
-  }
-
-  .ending {
-    margin: 0 -10px -10px;
-    padding-bottom: 0;
-    border-radius: 28px 28px 0 0;
-  }
-
-  .ending__call .title {
-    font-size: 44px;
-  }
-
-  /* Fills the bottom of the screen, with the name standing just above the menu */
-  .ending__name {
-    height: calc(62vw + var(--dock-room));
-    margin: 0 calc(var(--side) * -1);
-    border-radius: 28px 28px 0 0;
-  }
-
-  .ending__name span {
-    bottom: calc(var(--dock-room) - 0.12em);
-    left: -0.03em; /* evens out the tight letter spacing */
-    width: 100%;
-    font-size: 29vw;
-    text-align: center;
-  }
-
-  .ending__links {
-    display: block;
-    margin: 40px 0;
-  }
-
-  .ending__links p,
-  .ending__links nav:first-of-type {
-    display: none;
-  }
-
-  .ending__links nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0 24px;
-  }
-
-  .ending__links .text-link {
-    justify-content: center;
-    min-width: 44px;
   }
 }

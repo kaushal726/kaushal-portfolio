@@ -1,63 +1,14 @@
-import { toolbox } from "../../content/toolbox";
 import Heading from "../../components/ui/Heading";
-import Icon from "../../components/ui/Icon";
-import PhoneList from "../../components/ui/PhoneList";
-
-const LOGO_SIZE = 30;
-
-const Tool = ({ name, Logo, icon }) => (
-  <li className="tool">
-    {Logo ? <Logo size={LOGO_SIZE} aria-hidden="true" /> : <Icon name={icon} size={LOGO_SIZE} />}
-    {name}
-  </li>
-);
-
-const LOGOS_ON_TILE = 3;
-
-const LogoRow = ({ tools, ink }) => (
-  <span className="tool-logos" style={{ "--drawer-ink": ink }}>
-    {tools.slice(0, LOGOS_ON_TILE).map(({ name, Logo, icon }) =>
-      Logo ? <Logo key={name} size={LOGO_SIZE} aria-hidden="true" /> : <Icon key={name} name={icon} size={LOGO_SIZE} />
-    )}
-  </span>
-);
-
-const tiles = toolbox.map((drawer) => ({ ...drawer, Art: () => <LogoRow {...drawer} /> }));
-
-const ToolSheet = ({ text, ink, tools }) => (
-  <>
-    <p>{text}</p>
-    <ul className="tool-sheet" style={{ "--drawer-ink": ink }}>
-      {tools.map((tool) => (
-        <Tool key={tool.name} {...tool} />
-      ))}
-    </ul>
-  </>
-);
+import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { PHONE } from "../../lib/media";
+import ToolBubbles from "./toolbox/ToolBubbles";
+import ToolFolders from "./toolbox/ToolFolders";
+import "../../styles/toolbox.css";
 
 const Toolbox = () => (
-  <section id="toolbox" className="panel panel--lilac">
+  <section id="toolbox" className="panel panel--lilac kit">
     <Heading>What’s in the toolbox</Heading>
-    <PhoneList items={tiles} look="tiles" renderSheet={(drawer) => <ToolSheet {...drawer} />}>
-      <div className="toolbox">
-      {toolbox.map(({ title, text, size, ink, tools }) => (
-        <div
-          key={title}
-          className={`drawer drawer--${size}`}
-          style={{ "--drawer-ink": ink }}
-          data-reveal
-        >
-          <h3>{title}</h3>
-          <p>{text}</p>
-          <ul>
-            {tools.map((tool) => (
-              <Tool key={tool.name} {...tool} />
-            ))}
-          </ul>
-        </div>
-      ))}
-      </div>
-    </PhoneList>
+    {useMediaQuery(PHONE) ? <ToolFolders /> : <ToolBubbles />}
   </section>
 );
 

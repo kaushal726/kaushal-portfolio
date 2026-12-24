@@ -202,80 +202,8 @@
     min-height: 46vh;
     padding-bottom: 36px;
   }
-
-  .lines__line {
-    display: grid;
-    grid-template-columns: 88px minmax(0, 1fr);
-    align-items: center;
-    min-height: 70px;
-    border-bottom: 1px solid var(--line);
-    transition: border-color 0.15s;
-  }
-
-  .lines__line:first-child {
-    margin-top: -20px;
-  }
-
-  .lines__line:focus-within {
-    border-color: var(--accent);
-  }
-
-  .lines__line > label,
-  .lines__line > span:first-child {
-    color: var(--ink-quiet);
-  }
-
-  .lines input,
-  .lines textarea,
-  .lines .picker__button {
-    width: 100%;
-    min-height: 52px;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    color: var(--ink);
-    font: 600 20px/1.3 var(--body);
-    letter-spacing: 0;
-  }
-
-  .lines input:focus,
-  .lines textarea:focus {
-    outline: 0;
-  }
-
-  .lines ::placeholder {
-    color: #73737f;
-    font-weight: 400;
-    opacity: 1;
-  }
-
-  .lines .picker {
-    display: block;
-  }
-
-  .lines .picker__button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .lines__line--tall {
-    align-items: start;
-    padding: 21px 0 12px;
-  }
-
-  .lines textarea {
-    display: block;
-    resize: none;
-  }
-
-  .lines .contact-send {
-    width: 100%;
-  }
 }
 
-/* With motion off, show the sealed envelope as it ends up. */
 @media (prefers-reduced-motion: reduce) {
   .envelope {
     transform: rotate(-5deg);

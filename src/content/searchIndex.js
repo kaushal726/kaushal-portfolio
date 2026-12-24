@@ -28,7 +28,7 @@ export const searchIndex = [
     icon: "person",
     text: "What I do, where I’ve worked, skills and tools",
     to: routes.about,
-    words: "resume cv experience zillout mapmyindia java react devops ai engineering",
+    words: "resume cv experience zillout mapmyindia mappls bright code internship java react devops ai engineering marketing analytics events pos qr mgis annotation plugins",
   },
   {
     kind: "Page",

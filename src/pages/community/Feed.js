@@ -4,6 +4,7 @@ import MoreButton from "../../components/ui/MoreButton";
 import Notice from "../../components/ui/Notice";
 import ToggleGroup from "../../components/ui/ToggleGroup";
 import { ARTICLE, POST } from "../../content/community";
+import { withFirstPosts } from "../../content/firstPosts";
 import { routes } from "../../content/site";
 import { useFeed } from "../../hooks/useFeed";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
@@ -34,14 +35,16 @@ const Feed = () => {
   const phone = useMediaQuery(PHONE);
   const options = Object.keys(kinds).filter((option) => user || option !== YOURS);
   const tab = options.includes(picked) ? picked : EVERYTHING;
-  const { status, posts, next, retry, loadMore } = useFeed(kinds[tab], Boolean(user));
+  const { status, posts: written, next, retry, loadMore } = useFeed(kinds[tab], Boolean(user));
+  const isPadded = status === "ready" && !next && tab !== YOURS;
+  const posts = isPadded ? withFirstPosts(written, kinds[tab]) : written;
   const columns = inColumns(posts, phone ? 1 : 2);
 
   return (
     <section className="panel feed" aria-label="Posts">
       <div className="feed__top">
-        <ToggleGroup label="Show" options={options} value={tab} onChange={setPicked} />
         <Account />
+        <ToggleGroup label="Show" options={options} value={tab} onChange={setPicked} />
       </div>
       {status === "loading" && <Loading columns={columns} />}
       {status === "error" && (
@@ -52,7 +55,7 @@ const Feed = () => {
         </Notice>
       )}
       {status === "ready" && !posts.length && (
-        <Notice text={tab === YOURS ? "You haven’t written anything yet." : "Nothing here yet. The first page is yours."}>
+        <Notice text="You haven’t written anything yet.">
           <ButtonLink to={routes.communityWrite} icon="pen">
             Write
           </ButtonLink>

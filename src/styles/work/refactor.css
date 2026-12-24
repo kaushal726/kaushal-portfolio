@@ -1,0 +1,62 @@
+/* Cleaning up */
+.refactor__file {
+  display: flex;
+  flex-direction: column;
+  height: 17.4em;
+  padding: 0.9em 1.1em 1.1em;
+  border-radius: 1.2em;
+  background: #24242d;
+}
+
+.refactor__file p {
+  display: flex;
+  gap: 0.8em;
+  height: 1.7em;
+  color: #fff;
+  font: 700 0.95em var(--mono);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.refactor .is-out {
+  color: #ff9db0;
+}
+
+.refactor .is-in {
+  color: #8ff0b8;
+}
+
+.is-clean .refactor__file p {
+  opacity: 1;
+  transition-delay: 0.7s;
+}
+
+.refactor__file i {
+  width: var(--width);
+  height: 0.42em;
+  margin: 0 0 0.36em calc(var(--indent) * 1.3em);
+  border-radius: 1em;
+  background: #6f6f80;
+  transition: height 0.4s 0.3s, margin 0.4s 0.3s, opacity 0.3s, transform 0.35s ease-in, background 0.4s;
+}
+
+.refactor__file .block-a {
+  background: #ffc933;
+}
+
+.refactor__file .block-b {
+  background: var(--tone-tint);
+}
+
+/* The copies fly out, then the rest closes up. */
+.is-clean .is-repeat {
+  height: 0;
+  margin-bottom: 0;
+  opacity: 0;
+  transform: translateX(6em) rotate(6deg);
+}
+
+.is-clean .refactor__file i:not(.is-repeat) {
+  height: 0.62em;
+  margin-bottom: 0.7em;
+}

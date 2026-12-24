@@ -1,0 +1,60 @@
+/* The things to play with in "Where I've worked". Sized in em, so each one grows with its stage. */
+.work {
+  width: 18.5em;
+  color: #fff;
+  text-align: center;
+}
+
+.work__says {
+  display: grid;
+  min-height: 3em;
+  place-items: center;
+  font-size: max(16px, 0.86em);
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.work__button {
+  min-height: 48px;
+  margin-top: 0.4em;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.work__button:active {
+  transform: scale(0.95);
+}
+
+.work__button:disabled {
+  background: var(--tone-soft);
+  color: var(--tone-tint);
+  opacity: 1;
+}
+
+.work [type="range"] {
+  touch-action: pan-y; /* a slider moves itself, not the row it is in */
+}
+
+.work button:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+}
+
+@keyframes count-up {
+  from {
+    transform: translateY(0.25em) scale(0.8);
+  }
+}
+
+@keyframes bar-up {
+  from {
+    transform: scaleY(0);
+  }
+}

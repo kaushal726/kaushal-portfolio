@@ -1,0 +1,143 @@
+/* The end of Home: one field of colour with the name standing in it.
+   Sizes follow the height of the window too, so all of it is on the screen at once. */
+.ending {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100svh;
+  margin: 0 -10px -10px;
+  padding-top: clamp(40px, 9svh, 100px);
+  padding-bottom: 112px; /* room for the menu */
+  overflow: hidden;
+  border-radius: 0; /* it fills the window, and round corners would show the white page behind them */
+  background: #0a7480;
+  color: #fff;
+}
+
+.ending > *:not(.field) {
+  position: relative;
+}
+
+.ending__call {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px 60px;
+}
+
+.ending__call .title {
+  max-width: 16ch;
+  font-size: clamp(38px, min(5.6vw, 9svh), 92px);
+}
+
+.ending__call .slide {
+  flex: 0 1 400px;
+}
+
+.ending__name {
+  display: flex;
+  justify-content: space-between;
+  width: min(100%, 164svh);
+  margin: clamp(16px, 4svh, 60px) 0 clamp(12px, 3svh, 36px);
+  container-type: inline-size;
+  user-select: none;
+}
+
+.ending__name span {
+  margin: -0.12em 0 -0.1em;
+  font: 800 28.2cqw/1 var(--display);
+  cursor: default;
+  opacity: 0;
+  transform-origin: 50% 85%;
+  transition: color 0.3s;
+}
+
+.ending__name.is-seen span {
+  opacity: 1;
+  animation: letter-drop 0.95s calc(var(--order) * 0.075s) backwards;
+}
+
+/* Falls, squashes, bounces once and stands. */
+@keyframes letter-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-130%) rotate(14deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+
+  45% {
+    opacity: 1;
+    transform: scale(1.12, 0.78);
+    animation-timing-function: ease-out;
+  }
+
+  66% {
+    transform: translateY(-13%) rotate(-3deg);
+    animation-timing-function: ease-in;
+  }
+
+  85% {
+    transform: scale(1.04, 0.94);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+.ending__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 48px;
+}
+
+.ending .ending__links .text-link {
+  color: #fff;
+}
+
+.ending__links nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+@media (max-width: 760px) {
+  .ending {
+    display: block;
+    min-height: 0;
+    padding-top: 56px;
+    padding-bottom: calc(var(--dock-room) + 14px);
+    border-radius: 28px 28px 0 0;
+  }
+
+  .ending__call {
+    display: grid;
+    justify-content: stretch;
+  }
+
+  .ending__call .title {
+    max-width: 12ch;
+    font-size: 44px;
+  }
+
+  .ending__call .slide {
+    width: 100%;
+  }
+
+  .ending__name {
+    width: 100%;
+    margin: 40px 0 26px;
+  }
+
+  .ending__links nav:first-child {
+    display: none;
+  }
+
+  .ending__links nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+}

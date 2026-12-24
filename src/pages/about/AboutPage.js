@@ -3,14 +3,12 @@ import PageHero from "../../components/layout/PageHero";
 import SiteFooter from "../../components/layout/SiteFooter";
 import ButtonLink from "../../components/ui/ButtonLink";
 import Heading from "../../components/ui/Heading";
-import PhoneList from "../../components/ui/PhoneList";
-import WideOnly from "../../components/ui/WideOnly";
-import { bio, enthusiasm, offer, services } from "../../content/profile";
+import { bio } from "../../content/profile";
 import { links, routes } from "../../content/site";
 import { usePageTitle } from "../../hooks/usePageTitle";
-import CareerTimeline from "./CareerTimeline";
-import CodeStyle from "./CodeStyle";
+import Jobs from "./Jobs";
 import Toolbox from "./Toolbox";
+import WhatIDo from "./WhatIDo";
 import "../../styles/about.css";
 
 const HERO_COLORS = ["#F6F2EA", "#FFE39A", "#FBF8F2", "#FFEFC4", "#F6F2EA"];
@@ -39,29 +37,8 @@ const AboutPage = () => {
           <img src={photo} alt="Kaushal Raj" width="860" height="937" data-reveal />
         </div>
       </PageHero>
-      <section className="panel panel--sky">
-        <Heading>What I do</Heading>
-        <p className="lead wide-only">
-          {offer} {enthusiasm}
-        </p>
-        <PhoneList items={services}>
-          <div className="services">
-            {services.map(({ title, text, Art }) => (
-              <div key={title} className="card" data-reveal>
-                <div className="services__art">
-                  <Art />
-                </div>
-                <h3 className="subtitle">{title}</h3>
-                <p className="card__text">{text}</p>
-              </div>
-            ))}
-          </div>
-        </PhoneList>
-      </section>
-      <CareerTimeline />
-      <WideOnly>
-        <CodeStyle />
-      </WideOnly>
+      <WhatIDo />
+      <Jobs />
       <Toolbox />
       <SiteFooter />
     </>

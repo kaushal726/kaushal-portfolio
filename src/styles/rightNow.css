@@ -152,6 +152,10 @@
   color: #fff;
 }
 
+.tile--experience {
+  position: relative;
+}
+
 .experience {
   display: grid;
   gap: 16px;

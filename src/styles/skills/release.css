@@ -1,0 +1,114 @@
+/* A release */
+.release {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.release__stages {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 0 10px;
+  list-style: none;
+}
+
+.release__stages li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 700 22px var(--display);
+}
+
+.release__stages span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  color: #fff;
+  transition: background 0.25s;
+}
+
+.release__stages .is-running span {
+  border: 4px solid var(--ink);
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+
+.release__stages .is-done span {
+  background: #187a41;
+}
+
+.release__again {
+  margin-top: 6px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.release__sky {
+  display: grid;
+  place-items: center;
+  height: 330px;
+}
+
+.rocket {
+  width: 112px;
+}
+
+.rocket__flame {
+  opacity: 0;
+}
+
+/* Off the top, then back in from below */
+.is-flying .rocket {
+  animation: lift-off 1.9s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+.is-flying .rocket__flame {
+  animation: flame 0.16s linear 11 alternate;
+}
+
+@keyframes lift-off {
+  12% {
+    transform: translateY(12px);
+  }
+
+  50% {
+    transform: translateY(-380px);
+  }
+
+  50.01% {
+    transform: translateY(380px);
+  }
+}
+
+@keyframes flame {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 760px) {
+  .release__sky {
+    height: 300px;
+  }
+
+  .rocket {
+    width: 90px;
+  }
+
+  .release__stages li {
+    gap: 10px;
+    font-size: 20px;
+  }
+}

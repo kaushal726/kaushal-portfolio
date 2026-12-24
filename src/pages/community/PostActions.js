@@ -39,7 +39,7 @@ const PostActions = ({ post }) => {
       <div className="row">
         {post.status === "live" && (
           <>
-            <LikeButton post={post} />
+            {post.likes !== undefined && <LikeButton post={post} />}
             <button type="button" className="pill" onClick={copyLink} aria-live="polite">
               {copied ? "Link copied" : "Copy link"}
             </button>

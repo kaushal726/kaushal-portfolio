@@ -1,0 +1,71 @@
+/* Marketing automation */
+.reach__groups {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr 1.5fr;
+}
+
+.reach__groups button {
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--tone-soft);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.reach__groups button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--ink);
+}
+
+.reach__people {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7em 0;
+  justify-items: center;
+  margin-top: 1.3em;
+}
+
+.reach__people span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 50%;
+  background: var(--tone-soft);
+  font: 700 1em var(--display);
+  transition: background 0.3s, color 0.3s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.reach__people .is-in {
+  background: var(--sun);
+  color: var(--ink);
+  transform: scale(1.12);
+}
+
+.reach__people i {
+  position: absolute;
+  right: -0.5em;
+  bottom: -0.3em;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--tone);
+  opacity: 0;
+  transform: translateY(6em) scale(0.6);
+}
+
+.is-sent .is-in i {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.2s, transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
+  transition-delay: calc(var(--order) * 0.09s);
+}

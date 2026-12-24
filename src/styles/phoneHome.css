@@ -88,7 +88,19 @@
 }
 
 .phone__experience {
-  margin-top: 40px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 190px;
+  margin-top: 32px;
+  padding: 22px 122px 22px 20px;
+  border-radius: 26px;
+  background: #fff;
+}
+
+.phone__experience .nimbu {
+  right: 6px;
+  width: 118px;
 }
 
 .phone__quote {
