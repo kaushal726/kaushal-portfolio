@@ -20,7 +20,7 @@ const PostCard = ({ post }) => {
           <Link to={postPath(post.id)}>{isArticle ? post.title : post.body}</Link>
         </h3>
         {isArticle && <p className="post-card__excerpt">{post.body}</p>}
-        {post.status === "live" && <LikeButton post={post} />}
+        {post.status === "live" && post.likes !== undefined && <LikeButton post={post} />}
       </div>
     </article>
   );

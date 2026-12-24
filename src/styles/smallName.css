@@ -1,0 +1,50 @@
+/* The signature's shape, cut out of a strip of colour that slides behind it */
+.small-name {
+  --wave: #8fe6df, #ffd84d, #ff9dba, #b9a7ff;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2000 / 916;
+  background: linear-gradient(100deg, currentColor 34%, var(--wave), currentColor 66%) 100% 0 / 400% 100%;
+  -webkit-mask: url("../assets/signature.svg") center / contain no-repeat;
+  mask: url("../assets/signature.svg") center / contain no-repeat;
+}
+
+/* Deeper colours where the ink is dark */
+.topbar--ink .small-name {
+  --wave: #0c9aa8, #3f6df2, #8a4df0, #e23d7d;
+}
+
+.small-name.is-seen {
+  animation:
+    small-name-focus 0.9s var(--ease) backwards,
+    small-name-wave 2.3s cubic-bezier(0.35, 0.3, 0.6, 0.8) 0.1s backwards;
+}
+
+@keyframes small-name-focus {
+  from {
+    opacity: 0;
+    filter: blur(9px);
+    transform: scale(1.12);
+  }
+}
+
+@keyframes small-name-wave {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* Pointing at it sends the wave through, and leaving lets it run back. A transition, so the entrance never starts over. */
+@media (hover: hover) {
+  .small-name {
+    transition: background-position 1.4s cubic-bezier(0.35, 0.3, 0.6, 0.8);
+  }
+
+  .small-name:hover,
+  a:hover > .small-name {
+    background-position: 0 0;
+  }
+}

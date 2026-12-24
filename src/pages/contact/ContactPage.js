@@ -9,31 +9,16 @@ import { glideTo } from "../../lib/scroller";
 import { sendLetter } from "../../lib/sendLetter";
 import ContactForm from "./ContactForm";
 import DirectWays from "./DirectWays";
-import { emptyLetter } from "./letterFields";
+import { emptyLetter, problems } from "./letterFields";
 import LetterSent from "./LetterSent";
-import PhoneContactForm from "./PhoneContactForm";
+import PhoneChat from "./PhoneChat";
 import "../../styles/contact.css";
 
 const HERO_COLORS = ["#F6F2EA", "#BFE4E4", "#FBF8F2", "#DDF0EE", "#F6F2EA"];
-const EMAIL_SHAPE = /^\S+@\S+\.\S+$/;
+const CHAT_COLORS = ["#E4F2F0", "#BFE4E4", "#F6F2EA", "#D9E4FB", "#E4F2F0"];
 
 const sentence = ({ name, subject, time }) =>
   `Hi Kaushal, I’m ${name.trim()}. I’m writing about ${subject}, and I’d like to talk ${time}.`;
-
-const problemWith = ({ name, email }) => {
-  if (!name.trim()) return "I need a name to say hello back to.";
-  if (!EMAIL_SHAPE.test(email.trim())) return "That email doesn’t look complete.";
-  return "";
-};
-
-const PhoneIntro = () => (
-  <>
-    <Heading as="h1" className="display">
-      Say hi.
-    </Heading>
-    <p className="lead">A role, an idea, or just a hello. I read every message.</p>
-  </>
-);
 
 const ContactPage = () => {
   const [letter, setLetter] = useState(emptyLetter);
@@ -49,7 +34,7 @@ const ContactPage = () => {
 
   const submit = async (event) => {
     event.preventDefault();
-    const problem = problemWith(letter);
+    const problem = problems.name(letter) || problems.email(letter);
     setError(problem);
     if (problem) return;
 
@@ -75,15 +60,18 @@ const ContactPage = () => {
 
   return (
     <>
-      <PageHero colors={HERO_COLORS} ink className="contact-hero">
+      <PageHero colors={phone ? CHAT_COLORS : HERO_COLORS} ink className="contact-hero">
         {sent && <LetterSent text={sentence(letter)} email={letter.email.trim()} onAgain={writeAnother} />}
-        {!sent && (phone ? <PhoneIntro /> : <ContactForm {...form} />)}
+        {!sent && !phone && <ContactForm {...form} />}
+        {!sent && phone && (
+          <>
+            <Heading as="h1" className="display">
+              Say hi.
+            </Heading>
+            <PhoneChat {...form} />
+          </>
+        )}
       </PageHero>
-      {!sent && phone && (
-        <section className="panel" aria-label="Write to me" style={{ "--tint": "#FFFFFF" }}>
-          <PhoneContactForm {...form} />
-        </section>
-      )}
       <DirectWays />
       <SiteFooter />
     </>

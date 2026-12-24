@@ -95,15 +95,13 @@
 .topbar__home {
   display: flex;
   align-items: center;
-  min-height: 44px;
-}
-
-.topbar__home img {
   width: 128px;
+  min-height: 44px;
+  color: #fff;
 }
 
-.topbar--ink .topbar__home img {
-  filter: invert(1);
+.topbar--ink .topbar__home {
+  color: var(--ink);
 }
 
 /* Footer */
@@ -228,7 +226,7 @@
     padding-bottom: 32px;
   }
 
-  .topbar__home img {
+  .topbar__home {
     width: 108px;
   }
 

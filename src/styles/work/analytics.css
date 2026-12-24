@@ -1,0 +1,109 @@
+/* Analytics */
+.night__card {
+  color: var(--ink);
+  padding: 1em 0 0;
+  overflow: hidden;
+  border-radius: 1.3em;
+  background: #fff;
+  text-align: left;
+}
+
+.night__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 1em;
+  font-size: 16px;
+}
+
+.night__top b {
+  display: block;
+  font: 800 2em/1.1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.night__top button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.night__top button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.night__chart {
+  position: relative;
+  margin-top: 0.6em;
+}
+
+.night__chart svg {
+  display: block;
+  width: 100%;
+}
+
+.night__under {
+  fill: #d9ecee;
+  animation: under-in 0.6s 0.3s backwards;
+}
+
+.night__line {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: line-in 0.9s var(--ease);
+}
+
+.night__dot {
+  transition: transform 0.25s var(--ease);
+}
+
+.night__dot path {
+  stroke: var(--ink);
+  stroke-dasharray: 3 5;
+  stroke-width: 2;
+}
+
+.night__dot circle {
+  fill: var(--sun);
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+/* The whole chart is the slider */
+.night__chart input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.night__chart:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+@keyframes under-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes line-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

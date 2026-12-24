@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import ArchitectureList from "../../../components/ui/ArchitectureList";
+import ArchitectureDrawer from "../ArchitectureDrawer";
 import PhoneAbout from "./PhoneAbout";
 import PhoneIntro from "./PhoneIntro";
 import PhoneNow from "./PhoneNow";
@@ -9,10 +9,7 @@ import "../../../styles/phoneHome.css";
 const PhoneHome = forwardRef((_, ref) => (
   <>
     <PhoneIntro ref={ref} />
-    <section id="architectures" className="panel panel--dark phone">
-      <h2>Architectures I’ve built with</h2>
-      <ArchitectureList limit={4} />
-    </section>
+    <ArchitectureDrawer />
     <PhoneAbout />
     <PhoneNow />
   </>

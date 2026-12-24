@@ -1,4 +1,4 @@
-/* What the shop needs from it */
+/* Short rules, side by side */
 .rules {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -6,63 +6,8 @@
   margin-top: 38px;
 }
 
-.rule {
-  display: flex;
-  flex-direction: column;
-}
-
-.rule__example {
-  margin-top: auto;
-  padding-top: 22px;
-  font-size: 17px;
-  font-variant-numeric: tabular-nums;
-}
-
-.rule__example div {
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 7px 16px;
-}
-
-.rule__example dd {
-  font-weight: 600;
-  text-align: right;
-  white-space: nowrap;
-}
-
-.rule__example .rule__result {
-  align-items: center;
-  margin-top: 8px;
-  padding: 13px 16px;
-  border-radius: 14px;
-  background: var(--ink);
-  color: #fff;
-  font-weight: 600;
-}
-
-.rule__result dd {
-  font: 700 22px/1.1 var(--display);
-}
-
-.rules__note {
-  margin-top: 14px;
-  font-size: 16px;
-  text-align: right;
-}
-
 @media (max-width: 1100px) {
   .rules {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 760px) {
-  .rule__example div {
-    padding: 6px 4px;
-  }
-
-  .rule__example .rule__result {
-    padding: 13px 16px;
   }
 }

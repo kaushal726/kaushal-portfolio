@@ -75,7 +75,11 @@ const Writer = ({ initial, postId }) => {
           {isSending ? "Sending…" : user?.isOwner ? "Publish" : "Send to Kaushal"}
         </button>
       </div>
-      {!user?.isOwner && <p className="write__hint">I read everything before it goes up.</p>}
+      {!user?.isOwner && (
+        <p className="write__hint">
+          {!user && "You’ll sign in with Google when you send it. "}I read everything before it goes up.
+        </p>
+      )}
       {askSignIn && <SignInSheet title="Sign in to send it" onClose={closeSignIn} />}
     </section>
   );

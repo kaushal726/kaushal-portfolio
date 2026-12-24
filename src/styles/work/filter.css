@@ -1,0 +1,84 @@
+/* Search, filter and sort */
+.sift {
+  --row: 48px;
+  text-align: left;
+}
+
+.sift__search {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.sift__search:focus-within {
+  outline: 3px solid var(--ink);
+}
+
+.sift__search input {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 17px;
+}
+
+.sift__options {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+
+.sift__options button {
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--tone-soft);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sift__options button[aria-pressed="true"] {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.sift__list {
+  position: relative;
+  height: calc(var(--row) * 5);
+}
+
+.sift__list li {
+  color: var(--ink);
+  position: absolute;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(var(--row) - 6px);
+  padding: 0 16px;
+  border-radius: 13px;
+  background: #fff;
+  font-size: 17px;
+  transform: translateY(calc(var(--place, 0) * var(--row)));
+  transition: transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.2s;
+}
+
+.sift__list .is-out {
+  opacity: 0;
+}
+
+.sift__list .sift__none {
+  background: none;
+  color: #fff;
+  font-weight: 600;
+}

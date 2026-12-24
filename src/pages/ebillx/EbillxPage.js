@@ -4,7 +4,6 @@ import ButtonLink from "../../components/ui/ButtonLink";
 import CtaPanel from "../../components/ui/CtaPanel";
 import Heading from "../../components/ui/Heading";
 import WideOnly from "../../components/ui/WideOnly";
-import { headlineNumbers } from "../../content/ebillx";
 import { links, routes } from "../../content/site";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import AttackDemo from "./AttackDemo";
@@ -68,17 +67,6 @@ const EbillxPage = () => {
           <ExampleRequest />
         </div>
       </PageHero>
-      <section className="panel">
-        <div className="numbers">
-          {headlineNumbers.map(({ value, label, short }) => (
-            <div key={label} data-reveal>
-              <b>{value}</b>
-              <p className="wide-only">{label}</p>
-              <p className="phone-only">{short}</p>
-            </div>
-          ))}
-        </div>
-      </section>
       <ShopDay />
       <SystemMap />
       <WideOnly>

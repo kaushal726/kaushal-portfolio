@@ -33,8 +33,6 @@ export const toolbox = [
   {
     title: "Screens",
     text: "What people see and tap",
-    size: "wide",
-    ink: "#0E3C7D",
     tools: [
       { name: "React", Logo: SiReact },
       { name: "TypeScript", Logo: SiTypescript },
@@ -44,13 +42,15 @@ export const toolbox = [
       { name: "React Query", Logo: SiReactquery },
       { name: "Chakra UI", Logo: SiChakraui },
       { name: "Tailwind CSS", Logo: SiTailwindcss },
+      { name: "UI/UX", icon: "brush" },
+      { name: "Wireframing", icon: "pen" },
+      { name: "Micro-frontends", icon: "grid" },
+      { name: "Responsive design", icon: "box" },
     ],
   },
   {
     title: "Servers",
     text: "Where the rules are kept",
-    size: "wide",
-    ink: "#0F5130",
     tools: [
       { name: "Java", Logo: SiOpenjdk },
       { name: "Spring Boot", Logo: SiSpringboot },
@@ -60,13 +60,15 @@ export const toolbox = [
       { name: "WebSocket", icon: "plug" },
       { name: "WebRTC", Logo: SiWebrtc },
       { name: "JWT", Logo: SiJsonwebtokens },
+      { name: "Microservices", icon: "hexagon" },
+      { name: "Middleware", icon: "shield" },
+      { name: "Encryption", icon: "key" },
+      { name: "Rate limiting", icon: "wave" },
     ],
   },
   {
     title: "Data",
     text: "What must never be wrong",
-    size: "small",
-    ink: "#664600",
     tools: [
       { name: "PostgreSQL", Logo: SiPostgresql },
       { name: "MongoDB", Logo: SiMongodb },
@@ -77,10 +79,8 @@ export const toolbox = [
   {
     title: "Shipping",
     text: "From my laptop to everyone else",
-    size: "wide",
-    ink: "#861B40",
     tools: [
-      { name: "Git", Logo: SiGit },
+      { name: "Git and GitHub", Logo: SiGit },
       { name: "Docker", Logo: SiDocker },
       { name: "Linux", Logo: SiLinux },
       { name: "Webpack", Logo: SiWebpack },
@@ -93,8 +93,6 @@ export const toolbox = [
   {
     title: "AI and more",
     text: "What I’m most curious about",
-    size: "small",
-    ink: "#4A2A9E",
     tools: [
       { name: "AI engineering", icon: "atom" },
       { name: "Generative AI", icon: "code" },

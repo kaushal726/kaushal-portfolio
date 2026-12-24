@@ -1,0 +1,261 @@
+/* "What I do" on About: a row of skills, and a screen that runs the one picked */
+.what {
+  margin-top: 30px;
+}
+
+.screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  padding: 12px;
+  border-radius: 36px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.screen__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 520px);
+  place-content: center;
+  height: 400px;
+  overflow: hidden;
+  padding: 0 20px;
+  border-radius: 26px;
+  background: var(--stage);
+  color: var(--ink);
+}
+
+.screen__stage > * {
+  animation: screen-in 0.5s var(--ease) backwards;
+}
+
+.screen__words {
+  padding: 0 clamp(24px, 3.4vw, 56px);
+  animation: screen-in 0.5s var(--ease) 0.08s backwards;
+}
+
+.screen__words h3 {
+  font: 700 clamp(30px, 3vw, 44px) / 1.05 var(--display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.screen__words p {
+  margin-top: 14px;
+  color: #d5d5de;
+  font-size: 19px;
+  text-wrap: pretty;
+}
+
+.screen__words ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-top: 16px;
+  color: var(--stage-ink);
+  font-weight: 700;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.key {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+  transition: transform 0.25s var(--ease), background 0.25s;
+}
+
+.key__icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--key);
+  transition: background 0.25s;
+}
+
+.key[aria-pressed="true"] {
+  background: var(--key);
+}
+
+.key[aria-pressed="true"] .key__icon {
+  background: #fff;
+}
+
+.key:active {
+  transform: scale(0.95);
+}
+
+.key:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* One hop along the row once it is in view, to show that these can be pressed */
+.keys.is-seen .key__icon {
+  animation: key-hop 0.5s ease-in-out calc(0.4s + var(--order) * 0.08s);
+}
+
+@keyframes key-hop {
+  40% {
+    transform: translateY(-9px) scale(1.08);
+  }
+}
+
+.demo__button {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: opacity 0.25s, transform 0.2s;
+}
+
+.demo__button:disabled {
+  opacity: 0.35;
+}
+
+.demo__button:not(:disabled):active {
+  transform: scale(0.95);
+}
+
+.demo__note {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.demo__switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+}
+
+.demo__switch span {
+  width: 52px;
+  height: 30px;
+  padding: 4px;
+  border-radius: 99px;
+  background: #b9b9c4;
+  transition: background 0.25s;
+}
+
+.demo__switch span::before {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.demo__switch[aria-checked="true"] span {
+  background: #187a41;
+}
+
+.demo__switch[aria-checked="true"] span::before {
+  transform: translateX(22px);
+}
+
+@media (hover: hover) {
+  .key[aria-pressed="false"]:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 1000px) {
+  .keys {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .key {
+    height: 104px;
+  }
+}
+
+/* Phones: the words go under the picture. */
+@media (max-width: 760px) {
+  .what {
+    margin-top: 22px;
+  }
+
+  .screen {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px;
+    border-radius: 28px;
+  }
+
+  .screen__stage {
+    height: 312px;
+    padding: 0 12px;
+    border-radius: 21px;
+  }
+
+  .screen__words {
+    padding: 16px 12px 10px;
+  }
+
+  .screen__words h3 {
+    font-size: 26px;
+  }
+
+  .screen__words p {
+    margin-top: 8px;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .screen__words ul {
+    gap: 0 14px;
+    margin-top: 8px;
+    font-size: 15px;
+  }
+
+  .keys {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .key {
+    gap: 6px;
+    height: 84px;
+    border-radius: 20px;
+    font-size: 14px;
+  }
+
+  .key__icon {
+    width: 40px;
+    height: 40px;
+  }
+}

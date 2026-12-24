@@ -1,0 +1,41 @@
+/* Drawing labels on a picture */
+.mark-up__picture {
+  display: block;
+  width: 100%;
+  border-radius: 1.1em;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.mark-up__box rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+}
+
+.mark-up__box path {
+  fill: currentColor;
+}
+
+.mark-up__box text {
+  fill: #fff;
+  font: 700 12px var(--body);
+}
+
+.mark-up__box {
+  animation: mark-in 0.35s var(--ease);
+}
+
+.mark-up__draft {
+  fill: rgba(20, 20, 26, 0.12);
+  stroke: var(--ink);
+  stroke-dasharray: 6 5;
+  stroke-width: 3;
+}
+
+@keyframes mark-in {
+  from {
+    opacity: 0;
+  }
+}

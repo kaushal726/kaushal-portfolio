@@ -1,102 +1,22 @@
-/* e-BillX, in short */
-.project {
+/* Two sections that share a row, once there is room for both */
+.work-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: clamp(24px, 4vw, 60px);
-  align-items: center;
-}
-
-.project__name {
-  font: 800 clamp(58px, 8vw, 124px) / 0.9 var(--display);
-  letter-spacing: -0.05em;
-}
-
-.project__text {
-  max-width: 40ch;
-  margin-top: 18px;
-  font-size: 22px;
-  line-height: 1.4;
-}
-
-.project__numbers {
-  display: grid;
-  grid-template-columns: repeat(4, auto);
-  gap: 22px;
-  justify-content: start;
-  margin: 26px 0;
-}
-
-.project__numbers b {
-  display: block;
-  font: 800 clamp(38px, 4vw, 60px) / 0.95 var(--display);
-  letter-spacing: -0.04em;
-}
-
-.project__numbers span,
-.project__stack {
-  color: var(--ink-soft);
-  font-size: 16px;
-}
-
-.project__stack {
-  margin-top: 24px;
-}
-
-.layers {
-  display: grid;
-  gap: 46px;
-  width: min(520px, 100%);
-  margin: 0 auto;
-  font: 700 clamp(15px, 1.35vw, 19px) var(--display);
-  text-align: center;
-}
-
-.layers__row {
-  position: relative;
-  display: flex;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
-.layers__row + .layers__row::before {
-  content: "";
-  position: absolute;
-  top: -34px;
-  left: calc(50% - 2px);
-  width: 4px;
-  height: 22px;
-  background: repeating-linear-gradient(var(--ink) 0 6px, transparent 6px 11px);
+.work-row .panel {
+  padding: 48px clamp(20px, 3.4vw, 50px);
 }
 
-.layers__row span {
-  display: grid;
-  flex: 1;
-  place-items: center;
-  min-height: 70px;
-  padding: 6px;
-  border-radius: 18px;
+.work-row .title {
+  font-size: clamp(38px, 3.6vw, 56px);
 }
 
-.layers__row--screen span {
-  background: #fff;
-}
-
-.layers__row--guard span {
-  background: var(--sun);
-}
-
-.layers__row--module span {
-  background: var(--ink);
-  color: #fff;
-}
-
-.layers__row--module span:last-child {
-  flex: 0.6;
-}
-
-.layers__row--store span {
-  min-height: 86px;
-  background: #0f5130;
-  color: #fff;
+@media (min-width: 1280px) {
+  .work-row {
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
+  }
 }
 
 /* How I decide */
@@ -120,25 +40,5 @@
 @media (max-width: 1000px) {
   .principles {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 760px) {
-  .project {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .project__numbers {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    justify-content: stretch;
-  }
-
-  .project__numbers b {
-    font-size: 40px;
-  }
-
-  .project__numbers span {
-    font-size: 14px;
   }
 }

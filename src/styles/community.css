@@ -1,7 +1,3 @@
-.community-hero__actions {
-  margin-top: 28px;
-}
-
 /* The feed */
 .feed {
   padding-top: clamp(28px, 3vw, 44px);
@@ -33,6 +29,48 @@
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.account + .row {
+  order: -1;
+}
+
+/* What signing in is for */
+.join {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(24px, 3vw, 48px);
+  align-items: center;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 0 34px;
+  border-radius: 28px;
+  background: #0a6b77;
+  color: #fff;
+}
+
+.join .name-badge {
+  align-self: start;
+  margin-bottom: 26px;
+}
+
+.join h2 {
+  font: 800 clamp(30px, 3vw, 44px) / 1 var(--display);
+  letter-spacing: -0.03em;
+}
+
+.join__text p {
+  max-width: 44ch;
+  margin-top: 10px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.join .button {
+  min-height: 60px;
+  padding: 0 28px;
+  font-size: 18px;
 }
 
 /* A post in the feed */
@@ -183,6 +221,28 @@
   }
 }
 
+/* Tablets: the button goes under the text */
+@media (max-width: 1000px) and (min-width: 761px) {
+  .join {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 18px;
+  }
+
+  .join .name-badge {
+    grid-row: 1 / 3;
+  }
+
+  .join__text {
+    align-self: end;
+    padding-top: 26px;
+  }
+
+  .join .button {
+    place-self: start;
+    margin-bottom: 28px;
+  }
+}
+
 @media (max-width: 760px) {
   .feed__top {
     margin: 0 0 20px;
@@ -193,8 +253,38 @@
   }
 
   .account {
-    order: -1;
     width: 100%;
+  }
+
+  .account + .row {
+    order: 0;
+  }
+
+  .join {
+    display: block;
+    min-height: 262px;
+    padding: 24px 20px 20px;
+    border-radius: 26px;
+  }
+
+  .join .name-badge {
+    float: right;
+    width: 112px;
+    margin: -24px -4px 18px 12px;
+  }
+
+  .join h2 {
+    font-size: 31px;
+  }
+
+  .join__text p {
+    font-size: 17px;
+  }
+
+  .join .button {
+    clear: both;
+    width: 100%;
+    margin-top: 18px;
   }
 
   .account b {

@@ -1,0 +1,23 @@
+/* The name at the top of Home, written by a pen of light */
+.signature {
+  position: relative;
+  width: min(620px, 78%);
+  margin-top: -40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+}
+
+/* The room is dim while the pen writes, and lights up with the last dot */
+.home-hero__night {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(2, 26, 34, 0.5), rgba(2, 18, 26, 0.8));
+  pointer-events: none;
+  transition: opacity 1.4s ease;
+}
+
+.home-hero__night.is-over {
+  opacity: 0;
+}

@@ -12,6 +12,7 @@ import { routes } from "./site";
 export const shopDay = [
   {
     title: "A bill is made",
+    short: "New bill",
     icon: "check",
     text: "The server works out discount, GST and total for every line. It never accepts a total from the browser.",
     example: [
@@ -23,6 +24,7 @@ export const shopDay = [
   },
   {
     title: "Stock comes in",
+    short: "Stock in",
     icon: "box",
     text: "New stock rarely costs the same as the old. The cost price becomes the weighted average of both.",
     example: [
@@ -33,6 +35,7 @@ export const shopDay = [
   },
   {
     title: "A walk-in clears old dues",
+    short: "Old dues",
     icon: "person",
     text: "The oldest bill is settled first and the rest moves to the next one. Paying more than the due is refused.",
     example: [
@@ -43,6 +46,7 @@ export const shopDay = [
   },
   {
     title: "A bill was wrong",
+    short: "Fix a bill",
     icon: "loop",
     text: "An edit first takes back the old stock, history and balance, then applies the new ones. All in one transaction.",
     example: [
@@ -54,6 +58,7 @@ export const shopDay = [
   },
   {
     title: "Salaries are due",
+    short: "Salaries",
     icon: "briefcase",
     text: "Attendance becomes pay. Half days count as half, and each person has their own rule for Sundays.",
     example: [
@@ -65,6 +70,7 @@ export const shopDay = [
   },
   {
     title: "The year turns",
+    short: "New year",
     icon: "arrowRight",
     text: "Bill numbers restart every April. Each shop has its own counter, and it moves inside the bill’s transaction.",
     example: [["31 March", "26‑27/412"]],

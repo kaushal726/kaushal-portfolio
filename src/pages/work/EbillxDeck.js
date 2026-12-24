@@ -1,50 +1,49 @@
+import { memo } from "react";
 import { Link } from "react-router-dom";
 import Heading from "../../components/ui/Heading";
 import SliderArrows from "../../components/ui/SliderArrows";
 import SliderDots from "../../components/ui/SliderDots";
 import { ebillxHighlights } from "../../content/ebillxRules";
-import { useSlider } from "../../hooks/useSlider";
+import { useFan } from "../../hooks/useFan";
 import "../../styles/deck.css";
 
-const START = 2; // opens in the middle, so the fan has cards on both sides
 const titles = ebillxHighlights.map(({ title }) => title);
+
+// Kept out of the renders that follow the fan, so they cost nothing while it moves.
+const Cards = memo(({ pick }) =>
+  ebillxHighlights.map(({ title, text, Art, to }, index) => (
+    <Link
+      key={title}
+      to={to}
+      className="deck__card"
+      draggable={false}
+      onClick={(event) => !pick(index) && event.preventDefault()}
+      onFocus={(event) => event.target.matches(":focus-visible") && pick(index)}
+    >
+      <div className="deck__art">
+        <Art />
+      </div>
+      <h3>{title}</h3>
+      <p>{text}</p>
+      <i className="deck__shade" />
+    </Link>
+  )),
+);
 
 /** What e-BillX does well, held like a hand of cards that turns with the finger. */
 const EbillxDeck = () => {
-  const { ref, current, goTo, previous, next, dragHandlers } = useSlider(ebillxHighlights.length, START);
-
-  const bringForward = (event, index) => {
-    if (index === current) return;
-    event.preventDefault();
-    goTo(index);
-  };
+  const { ref, current, goTo, pick, previous, next, dragHandlers } = useFan(ebillxHighlights.length);
 
   return (
-    <section className="panel panel--dark">
-      <div className="deck__top">
-        <Heading>What holds e‑BillX up</Heading>
+    <section className="panel panel--dark deck-section">
+      <Heading>What holds e‑BillX up</Heading>
+      <div ref={ref} className="deck" role="group" aria-label="What holds e‑BillX up" {...dragHandlers}>
+        <Cards pick={pick} />
+      </div>
+      <div className="deck__turn">
+        <SliderDots names={titles} current={current} onSelect={goTo} />
         <SliderArrows onPrevious={previous} onNext={next} />
       </div>
-      <div ref={ref} className="deck" role="group" aria-label="What holds e‑BillX up" {...dragHandlers}>
-        {ebillxHighlights.map(({ title, text, Art, to }, index) => (
-          <div key={title} className="deck__place" style={{ "--index": index, zIndex: -Math.abs(index - current) }}>
-            <Link
-              to={to}
-              className="deck__card"
-              draggable={false}
-              onClick={(event) => bringForward(event, index)}
-              onFocus={(event) => event.target.matches(":focus-visible") && goTo(index)}
-            >
-              <div className="deck__art">
-                <Art />
-              </div>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </Link>
-          </div>
-        ))}
-      </div>
-      <SliderDots names={titles} current={current} onSelect={goTo} />
     </section>
   );
 };

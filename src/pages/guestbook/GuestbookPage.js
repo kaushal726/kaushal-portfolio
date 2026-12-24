@@ -1,20 +1,19 @@
 import { useRef, useState } from "react";
-import PageHero from "../../components/layout/PageHero";
 import SiteFooter from "../../components/layout/SiteFooter";
 import BottomSheet from "../../components/ui/BottomSheet";
-import Heading from "../../components/ui/Heading";
 import { emptyNote, PAPERS } from "../../content/guestbook";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import { useWall } from "../../hooks/useWall";
 import { leaveNote } from "../../lib/guestbook";
+import { fitToNote } from "../../lib/creature";
 import { PHONE } from "../../lib/media";
 import { glideToElement } from "../../lib/scroller";
+import DrawHero from "./DrawHero";
 import NoteWriter from "./NoteWriter";
 import Wall from "./Wall";
 import "../../styles/guestbook.css";
 
-const HERO_COLORS = ["#F6F2EA", "#FFCBD8", "#FBF8F2", "#FFE2E8", "#F6F2EA"];
 const NOTES_ON_PHONE = 8;
 const NOTES_ON_WIDE = 12;
 
@@ -36,13 +35,20 @@ const GuestbookPage = () => {
   const [sheetOpen, setSheetOpen] = useState(false);
   const phone = useMediaQuery(PHONE);
   const wall = useWall(phone ? NOTES_ON_PHONE : NOTES_ON_WIDE);
-  const writerRef = useRef(null);
   const wallRef = useRef(null);
+  const writerRef = useRef(null);
   usePageTitle("Guestbook");
 
   const change = (part) => {
     setNote((current) => ({ ...current, ...part }));
     setError("");
+  };
+
+  /** Takes what was drawn at the top, if anything, to the place where it gets a name. */
+  const goWrite = (drawn) => {
+    if (drawn) change({ strokes: fitToNote(drawn) });
+    if (phone) setSheetOpen(true);
+    else glideToElement(writerRef.current);
   };
 
   const submit = async (event) => {
@@ -64,28 +70,17 @@ const GuestbookPage = () => {
     }
   };
 
-  const write = () => (phone ? setSheetOpen(true) : glideToElement(writerRef.current));
   const writer = <NoteWriter note={note} onChange={change} onSubmit={submit} sending={sending} error={error} />;
 
   return (
     <>
-      <PageHero colors={HERO_COLORS} ink className="guestbook-hero">
-        <Heading as="h1" className="display">
-          Draw me something.
-        </Heading>
-        <p className="lead">A signature, a cat, or one honest line. Leave it on my wall.</p>
-        {phone && (
-          <button type="button" className="button guestbook-hero__write" onClick={write}>
-            Leave a note
-          </button>
-        )}
-      </PageHero>
+      <DrawHero onWrite={goWrite} />
       {!phone && (
-        <section ref={writerRef} className="panel" aria-label="Leave a note">
+        <section ref={writerRef} className="panel writer-desk" aria-label="Leave a note">
           {writer}
         </section>
       )}
-      <Wall ref={wallRef} wall={wall} onWrite={write} />
+      <Wall ref={wallRef} wall={wall} />
       <SiteFooter />
       {phone && sheetOpen && (
         <BottomSheet title="Your note" tint={PAPERS[note.paper]} onClose={() => setSheetOpen(false)}>

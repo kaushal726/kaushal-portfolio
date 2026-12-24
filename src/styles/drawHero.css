@@ -1,0 +1,318 @@
+/* The top of the Guestbook: a pink wall to draw on, where drawings wake up */
+.draw-hero {
+  min-height: min(calc(100svh - 84px), 860px);
+  padding-bottom: 46px;
+  overflow: hidden;
+  background: #ff9db5;
+}
+
+.draw-hero .display {
+  max-width: 5.6em;
+}
+
+/* One can draw right through the words. */
+.draw-hero__say {
+  pointer-events: none;
+}
+
+.draw-hero .topbar,
+.draw-hero > .draw-hero__send {
+  z-index: 2;
+}
+
+.draw-hero__send {
+  align-self: flex-start;
+  min-height: 58px;
+  margin-top: 26px;
+  padding: 0 28px;
+  font-size: 18px;
+}
+
+/* Where one draws */
+.living__ground {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Over the title, so a drawing made there keeps its face. The buttons stay on top. */
+.draw-hero > .living--wall {
+  position: absolute !important;
+  z-index: 1;
+  inset: 0;
+}
+
+.living--wall.has-pen .living__ground {
+  cursor: none;
+}
+
+.living__lines path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The pen's tip is at the pointer. */
+.living__pen {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.living__pen svg {
+  display: block;
+  width: 46px;
+  margin-left: -23px;
+  transform: rotate(38deg);
+  transform-origin: 50% 3%;
+}
+
+/* Someone's drawing, alive */
+.creature {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: creature-born 0.7s cubic-bezier(0.34, 1.5, 0.64, 1), creature-hop 2.6s ease-in-out 0.9s infinite;
+}
+
+@keyframes creature-born {
+  from {
+    transform: scale(0.55, 1.35);
+  }
+}
+
+@keyframes creature-hop {
+  0%,
+  46%,
+  100% {
+    transform: none;
+  }
+
+  10% {
+    transform: scale(1.07, 0.92);
+  }
+
+  22% {
+    transform: translateY(-20px) rotate(3deg) scale(0.97, 1.05);
+  }
+
+  34% {
+    transform: scale(1.05, 0.95);
+  }
+}
+
+.creature__pupil {
+  transform: translate(var(--look-x, 0), var(--look-y, 0));
+  transition: transform 0.15s ease-out;
+}
+
+.creature__eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: creature-wake 0.35s ease-out 0.45s backwards;
+}
+
+@keyframes creature-wake {
+  from {
+    transform: scaleY(0.05);
+  }
+}
+
+.living__says {
+  position: absolute;
+  padding: 11px 18px;
+  border-radius: 20px 20px 20px 4px;
+  background: var(--ink);
+  color: #fff;
+  font: 700 19px/1.2 var(--display);
+  pointer-events: none;
+  transform: translate(-10%, -100%);
+  transform-origin: 0 100%;
+  animation: says 3.6s 0.5s both;
+  white-space: nowrap;
+}
+
+/* On the right half it grows towards the left */
+.living__says--left {
+  border-radius: 20px 20px 4px;
+  transform: translate(-90%, -100%);
+  transform-origin: 100% 100%;
+}
+
+@keyframes says {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  8%,
+  90% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* Stickers around the title. Each draws itself, and then gets its colour. */
+.doodles {
+  position: absolute !important;
+  inset: 0;
+  pointer-events: none;
+}
+
+.doodle {
+  position: absolute;
+  overflow: visible;
+  animation: doodle-sway 5s ease-in-out calc(var(--turn) * -1.3s) infinite alternate;
+}
+
+.doodle path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The white paper around a sticker, and its colour */
+.doodle__sticker {
+  animation: sticker-in 0.4s ease-out calc(1s + var(--turn) * 0.35s) backwards;
+}
+
+.doodle__sticker path:not(.doodle__fill) {
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 15;
+}
+
+@keyframes sticker-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.doodle__line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-dasharray: 1.02;
+  animation: sketch 1.1s ease-in-out calc(0.3s + var(--turn) * 0.35s + var(--order) * 0.45s) backwards;
+}
+
+.doodle--sun {
+  top: 14%;
+  right: 5%;
+  width: clamp(130px, 13vw, 210px);
+}
+
+/* Looks in from below */
+.doodle--cat {
+  right: 7%;
+  bottom: -46px;
+  width: clamp(190px, 21vw, 330px);
+}
+
+.doodle--rocket {
+  top: 9%;
+  left: 34%;
+  width: clamp(90px, 9.5vw, 150px);
+}
+
+.doodle--star {
+  top: 17%;
+  left: 14%;
+  width: clamp(70px, 7vw, 112px);
+}
+
+.doodle--heart {
+  bottom: 9%;
+  left: 52%;
+  width: clamp(56px, 5.6vw, 92px);
+}
+
+@keyframes doodle-sway {
+  from {
+    transform: rotate(-5deg);
+  }
+
+  to {
+    transform: rotate(6deg) translateY(-8px);
+  }
+}
+
+/* For a finger: a sheet of paper, so the rest of the page still scrolls */
+.draw-hero--paper {
+  --paper: clamp(230px, 100svh - 560px, 420px); /* leaves the button above the menu */
+
+  justify-content: flex-start;
+  min-height: 0;
+  padding-top: 112px;
+  padding-bottom: 28px;
+}
+
+.draw-hero--paper .display {
+  max-width: none;
+}
+
+.living--paper {
+  height: var(--paper);
+  margin-top: 96px;
+  border-radius: 28px;
+  background: #fff;
+}
+
+.living--paper .living__ground {
+  touch-action: none;
+}
+
+.living--paper .living__pen svg {
+  width: 38px;
+  margin-left: -19px;
+}
+
+.draw-hero--paper .draw-hero__send {
+  width: 100%;
+  margin-top: 14px;
+}
+
+/* The stickers stand on the paper's top edge: the button and the gaps under it take 100px. */
+.draw-hero--paper .doodle {
+  top: auto;
+}
+
+.draw-hero--paper .doodle--cat {
+  right: 9%;
+  bottom: calc(var(--paper) + 72px);
+  width: 118px;
+}
+
+.draw-hero--paper .doodle--rocket {
+  bottom: calc(var(--paper) + 108px);
+  left: 9%;
+  width: 74px;
+}
+
+.draw-hero--paper .doodle--heart {
+  bottom: calc(var(--paper) + 116px);
+  left: 38%;
+  width: 50px;
+}
+
+.draw-hero--paper .doodle--sun,
+.draw-hero--paper .doodle--star {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .living__says {
+    font-size: 17px;
+  }
+}

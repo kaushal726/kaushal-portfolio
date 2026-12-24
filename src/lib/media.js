@@ -1,5 +1,7 @@
 export const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 // Phones get layouts of their own. Keep in step with the 760px rules in styles/.
+/** A finger draws here, so the page keeps the rest of the screen for scrolling. */
+export const PHONE_OR_TOUCH = "(max-width: 760px), (hover: none)";
 export const PHONE = "(max-width: 760px)";
 // Wide and tall enough to pin a section, and the visitor is fine with motion.
 export const CAN_PIN =

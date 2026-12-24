@@ -1,25 +1,13 @@
-import PageHero from "../../components/layout/PageHero";
 import SiteFooter from "../../components/layout/SiteFooter";
-import ArchitecturePile from "../../components/ui/ArchitecturePile";
-import ButtonLink from "../../components/ui/ButtonLink";
 import CtaPanel from "../../components/ui/CtaPanel";
 import Heading from "../../components/ui/Heading";
 import WideOnly from "../../components/ui/WideOnly";
-import { headlineNumbers } from "../../content/ebillx";
 import { routes } from "../../content/site";
 import { usePageTitle } from "../../hooks/usePageTitle";
+import ArchitectureShelf from "./ArchitectureShelf";
 import EbillxDeck from "./EbillxDeck";
+import EbillxHero from "./EbillxHero";
 import "../../styles/work.css";
-
-const HERO_COLORS = ["#2F6BE8", "#1741A6", "#6FA4FF", "#0B2A73", "#3F8CFF"];
-
-// e-BillX from top to bottom, one row per layer.
-const layers = [
-  { tone: "screen", parts: ["React 19 client"] },
-  { tone: "guard", parts: ["Rate limit", "Identity", "Plan"] },
-  { tone: "module", parts: ["Sales", "Stock", "Payments", "+ 9"] },
-  { tone: "store", parts: ["MongoDB, 15 collections, 23 indexes"] },
-];
 
 const principles = [
   {
@@ -35,41 +23,6 @@ const principles = [
     text: "I would rather write down what breaks first than promise that nothing will.",
   },
 ];
-
-const EbillxPreview = () => (
-  <section className="panel">
-    <div className="project">
-      <div>
-        <h2 className="project__name">e‑BillX</h2>
-        <p className="project__text">
-          Billing, stock, dues and salaries for many shops at once. It is a modular monolith, so one bill can stay
-          inside one transaction.
-        </p>
-        <div className="project__numbers">
-          {headlineNumbers.map(({ value, short }) => (
-            <div key={short}>
-              <b>{value}</b>
-              <span>{short}</span>
-            </div>
-          ))}
-        </div>
-        <ButtonLink to={routes.ebillx} icon="arrowRight">
-          Open the architecture
-        </ButtonLink>
-        <p className="project__stack wide-only">Node.js, Express, MongoDB, React, TypeScript</p>
-      </div>
-      <div className="layers wide-only">
-        {layers.map(({ tone, parts }) => (
-          <div key={tone} className={`layers__row layers__row--${tone}`} data-reveal>
-            {parts.map((part) => (
-              <span key={part}>{part}</span>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-);
 
 const Principles = () => (
   <section className="panel panel--dark">
@@ -90,18 +43,11 @@ const WorkPage = () => {
 
   return (
     <>
-      <PageHero colors={HERO_COLORS}>
-        <Heading as="h1" className="display">
-          Built to hold up.
-        </Heading>
-        <p className="lead">
-          e‑BillX is the project I’m proudest of, and most of this page. After it come the architectures I’ve built
-          with.
-        </p>
-      </PageHero>
-      <EbillxPreview />
-      <EbillxDeck />
-      <ArchitecturePile />
+      <EbillxHero />
+      <div className="work-row">
+        <EbillxDeck />
+        <ArchitectureShelf />
+      </div>
       <WideOnly>
         <Principles />
       </WideOnly>

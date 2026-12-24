@@ -1,0 +1,48 @@
+/* Bug fixes */
+.bugs__code {
+  display: grid;
+  gap: 8px;
+}
+
+.bugs__code button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0 10px 0 calc(14px + var(--indent) * 1.1em);
+  border: 0;
+  border-radius: 14px;
+  background: var(--tone-soft);
+  color: #fff;
+  text-align: left;
+  transition: background 0.3s, color 0.3s;
+}
+
+.bugs__code code {
+  font: 600 max(15px, 0.78em) var(--mono);
+}
+
+.bugs__code svg {
+  width: 34px;
+  animation: bug-walk 1.8s ease-in-out calc(var(--order) * -0.5s) infinite;
+  transition: opacity 0.3s, translate 0.5s, rotate 0.5s;
+}
+
+.bugs__code .is-fixed {
+  opacity: 1;
+  background: #fff;
+  color: var(--ink);
+}
+
+.bugs__code .is-fixed svg {
+  opacity: 0;
+  rotate: 180deg;
+  translate: 0 30px;
+}
+
+@keyframes bug-walk {
+  50% {
+    transform: translateX(-12px) rotate(-14deg);
+  }
+}

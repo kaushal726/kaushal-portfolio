@@ -3,6 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { navigation, routes } from "../../content/site";
 import { useMagnify } from "../../hooks/useMagnify";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { useOnDark } from "../../hooks/useOnDark";
 import { PHONE } from "../../lib/media";
 import Icon from "../ui/Icon";
 import DockMenu from "./DockMenu";
@@ -10,6 +11,7 @@ import "../../styles/dock.css";
 
 const barPages = navigation.filter(({ inMenu }) => !inMenu);
 const menuPages = navigation.filter(({ inMenu }) => inMenu);
+const MORE = { label: "More", icon: "grid" };
 const MENU_ID = "dock-menu";
 
 /** Keeps the light mark behind the open menu's button or else the current page, and slides it there when that changes. */
@@ -38,6 +40,18 @@ const useMark = (pathname, isMenuOpen) => {
   return { barRef, place };
 };
 
+/** The same bar in light colours, on top of the dark one. A circle uncovers it, so no icon ever has to fade from one colour to the other. */
+const LightCoat = ({ pages, isCurrent }) => (
+  <span className="dock__light" aria-hidden="true">
+    <span className="dock__mark" />
+    {pages.map(({ label, icon, to }) => (
+      <span key={label} className={`dock__item ${isCurrent(to) ? "is-current" : ""}`}>
+        <Icon name={icon} />
+      </span>
+    ))}
+  </span>
+);
+
 const Dock = () => {
   const { pathname, key } = useLocation();
   const phone = useMediaQuery(PHONE);
@@ -45,14 +59,20 @@ const Dock = () => {
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
   const { barRef, place } = useMark(pathname, isMenuOpen);
   const magnify = useMagnify(barRef, place);
+  const onDark = useOnDark(barRef);
+  const look = isMenuOpen ? "dock--open" : onDark ? "dock--light" : "";
   const isMenuPage = menuPages.some(({ to }) => pathname.startsWith(to));
+  const isCurrent = (to) => {
+    if (!to) return isMenuPage;
+    return to === routes.home ? pathname === to : pathname.startsWith(to);
+  };
 
   useEffect(closeMenu, [closeMenu, key, phone]);
 
   return (
     <>
       {isMenuOpen && <div className="dock-scrim" onClick={closeMenu} />}
-      <nav ref={barRef} className={isMenuOpen ? "dock dock--open" : "dock"} aria-label="Main" {...magnify}>
+      <nav ref={barRef} className={`dock ${look}`} aria-label="Main" {...magnify}>
         <span className="dock__mark" />
         {(phone ? barPages : navigation).map(({ label, to, icon }) => (
           <NavLink key={to} className="dock__item" to={to} end={to === routes.home}>
@@ -73,6 +93,7 @@ const Dock = () => {
             <span className="dock__name">{isMenuOpen ? "Close" : "More"}</span>
           </button>
         )}
+        <LightCoat pages={phone ? [...barPages, MORE] : navigation} isCurrent={isCurrent} />
         {phone && isMenuOpen && <DockMenu id={MENU_ID} onClose={closeMenu} />}
       </nav>
     </>

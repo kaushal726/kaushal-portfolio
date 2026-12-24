@@ -5,6 +5,10 @@ import Drawing from "./Drawing";
 
 const SMALLEST_STEP = 3; // shorter moves are skipped, which keeps a drawing small
 
+// One line that turns into a cat, drawn again and again until someone starts
+const EXAMPLE =
+  "M96 176C80 120 86 70 104 40l26 30q34-10 68 0l26-30c16 30 24 80 10 124-20 26-118 28-138 12M140 108v8M188 108v8M156 136h16l-8 8zM164 144q-10 14-24 4M164 144q10 14 24 4M234 164c60 20 110 0 104-48-4-26-34-24-34-4";
+
 const clamp = (value, most) => Math.round(Math.min(most, Math.max(0, value)));
 
 /** Draws with a finger, a pen or the mouse. The line being drawn skips React, so it never lags behind. */
@@ -63,7 +67,14 @@ const DrawingPad = ({ strokes, ink, onStroke, disabled }) => {
       onPointerUp={finish}
       onPointerCancel={finish}
     >
-      {!strokes.length && <span className="pad__hint">Draw here</span>}
+      {!strokes.length && (
+        <span className="pad__hint">
+          <svg viewBox="0 0 440 220" aria-hidden="true">
+            <path d={EXAMPLE} pathLength="1" />
+          </svg>
+          Draw here
+        </span>
+      )}
       <Drawing strokes={strokes} ink={ink}>
         <path ref={lineRef} />
       </Drawing>

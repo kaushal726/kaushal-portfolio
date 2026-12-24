@@ -3,8 +3,23 @@
   min-height: 44px;
 }
 
-.sheet .sign-in {
-  margin-top: 22px;
+.sign-in-card {
+  display: grid;
+  justify-items: center;
+  margin-bottom: 18px;
+  padding: 0 16px 26px;
+  border-radius: 24px;
+  background: #0a6b77;
+  color: #fff;
+}
+
+.sign-in-card .sign-in {
+  margin-top: 24px;
+}
+
+.sign-in-card .form-error {
+  color: #ffd9d2;
+  text-align: center;
 }
 
 .sheet .text-link {

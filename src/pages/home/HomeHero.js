@@ -1,8 +1,9 @@
-import { useEffect, useRef } from "react";
-import signature from "../../assets/signature.svg";
+import { useEffect, useRef, useState } from "react";
+import { useScrollHint } from "../../hooks/useScrollHint";
 import { onScroll, glideToElement } from "../../lib/scroller";
 import { prefersReducedMotion } from "../../lib/media";
 import SignatureField from "../../components/ui/SignatureField";
+import Signature from "./Signature";
 
 const SHRINK = 0.07;
 const CORNER = 56;
@@ -11,6 +12,9 @@ const SIGNATURE_DRIFT = 0.22;
 const HomeHero = ({ nextRef }) => {
   const heroRef = useRef(null);
   const signatureRef = useRef(null);
+  const fieldRef = useRef(null);
+  const [written, setWritten] = useState(false);
+  useScrollHint(written);
 
   // The hero settles back like a card as the page slides over it.
   useEffect(
@@ -27,9 +31,10 @@ const HomeHero = ({ nextRef }) => {
 
   return (
     <section ref={heroRef} className="home-hero" aria-label="Kaushal Raj">
-      <SignatureField />
+      <SignatureField ref={fieldRef} />
+      <div className={`home-hero__night ${written ? "is-over" : ""}`} />
       <div ref={signatureRef} className="home-hero__signature">
-        <img src={signature} alt="Kaushal Raj, signed" width="2000" height="916" />
+        <Signature onWritten={setWritten} onPenMove={(x, y) => fieldRef.current.shineAt(x, y)} />
       </div>
       <button type="button" className="home-hero__scroll" onClick={() => glideToElement(nextRef.current)}>
         <span className="home-hero__hint">Scroll down</span>

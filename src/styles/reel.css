@@ -1,0 +1,113 @@
+/* The projects of one company on a phone. The names slide like the modes of a camera, the slides turn like a drum. */
+.reel {
+  --slide: 18.5em;
+
+  grid-area: reel;
+  min-width: 0;
+  font-size: clamp(14px, 4.3vw, 19px);
+}
+
+.reel__strip {
+  overflow: hidden;
+  touch-action: pan-y;
+  mask: linear-gradient(90deg, transparent, #000 22% 78%, transparent);
+}
+
+.reel__names {
+  position: relative;
+  left: 50%;
+  display: flex;
+  width: max-content;
+}
+
+.reel__names button {
+  min-height: 56px;
+  padding: 0 13px;
+  border: 0;
+  background: none;
+  --far: max(var(--away, 0), -1 * var(--away, 0));
+
+  color: color-mix(in srgb, var(--tone-tint) calc(var(--far) * 100%), var(--sun));
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.reel__names button:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: -6px;
+}
+
+.reel__slides {
+  display: flex;
+  gap: 0.7em;
+  padding: 0 calc((100% - var(--slide)) / 2);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.reel__slides:first-child {
+  margin-top: 20px;
+}
+
+.reel__slides::-webkit-scrollbar {
+  display: none;
+}
+
+.reel__slides li {
+  flex: 0 0 var(--slide);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.reel__slides article {
+  --far: max(var(--away, 0), -1 * var(--away, 0));
+
+  opacity: calc(1 - var(--far) * 0.55);
+  transform: perspective(700px) rotateY(calc(var(--away, 0) * -30deg));
+  transform-origin: calc(50% - var(--away, 0) * 50%) 38%; /* turns on the edge next to the open one */
+}
+
+.reel__stage {
+  display: grid;
+  min-height: 23.6em;
+  margin-bottom: 14px;
+  place-items: center;
+}
+
+.reel article > h4 {
+  font: 700 27px / 1.08 var(--display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.reel article > h4 ~ p {
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.reel article > h4 ~ .reel__stack {
+  color: var(--tone-tint);
+  font-weight: 600;
+}
+
+/* Once, to show that there is more to the side */
+.is-hinting article {
+  animation: nudge 1.3s 1s ease-in-out;
+}
+
+@keyframes nudge {
+  40% {
+    translate: -52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel__slides article {
+    transform: none;
+  }
+}

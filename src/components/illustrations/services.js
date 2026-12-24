@@ -44,22 +44,3 @@ export const InterfaceArt = () => (
     <rect x="48" y="114" width="60" height="16" rx="8" fill="#14141a" />
   </svg>
 );
-
-export const ShippingArt = () => (
-  <svg viewBox="0 0 240 150" width="100%" aria-hidden="true">
-    <path
-      d="M20 142c40-4 60-30 78-62"
-      stroke="#7BD69C"
-      strokeWidth="7"
-      strokeDasharray="2 15"
-      strokeLinecap="round"
-      fill="none"
-    />
-    <g transform="rotate(38 140 62)">
-      <path d="M140 4c22 16 28 42 24 76h-48c-4-34 2-60 24-76z" fill="#fff" />
-      <path d="M116 58 98 86l18-2zM164 58l18 28-18-2z" fill="#0F5130" />
-      <circle cx="140" cy="44" r="11" fill="#2F6BE8" />
-      <path d="M128 84h24l-12 30z" fill="#0C808D" />
-    </g>
-  </svg>
-);

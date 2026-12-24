@@ -1,0 +1,22 @@
+.rolling {
+  display: inline-flex;
+  line-height: 1;
+}
+
+.rolling__digit {
+  height: 1em;
+  overflow: hidden;
+}
+
+.rolling__digit > span {
+  display: block;
+  transform: translateY(calc(var(--digit) * -1em));
+  transition: transform 0.6s cubic-bezier(0.3, 1.15, 0.5, 1);
+}
+
+.rolling i {
+  display: block;
+  height: 1em;
+  font-style: normal;
+  text-align: center;
+}

@@ -1,4 +1,5 @@
 import { careerStart } from "../../content/profile";
+import NimbuMirchi from "../../components/illustrations/NimbuMirchi";
 import { useNow } from "../../hooks/useNow";
 import { elapsedSince, plural } from "../../lib/time";
 import Heading from "../../components/ui/Heading";
@@ -28,6 +29,7 @@ const ExperienceTile = () => {
         <h3 className="tile__title">of experience</h3>
         <p className="tile__text">And counting.</p>
       </div>
+      <NimbuMirchi />
     </div>
   );
 };

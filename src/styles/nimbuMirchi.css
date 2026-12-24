@@ -1,0 +1,26 @@
+/* Hangs by its thread from the top edge of the card it is in */
+.nimbu {
+  position: absolute;
+  top: 0;
+  right: 18px;
+  width: 136px;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  animation: nimbu-sway 2.8s ease-in-out infinite alternate;
+}
+
+.nimbu__lemon {
+  transform-origin: 76px 104px;
+  animation: nimbu-sway 2.8s ease-in-out -2.3s infinite alternate;
+}
+
+@keyframes nimbu-sway {
+  from {
+    transform: rotate(4.5deg);
+  }
+
+  to {
+    transform: rotate(-4.5deg);
+  }
+}
