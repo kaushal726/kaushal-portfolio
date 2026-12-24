@@ -1,0 +1,41 @@
+/* Arrows and dots shared by the sliders */
+.slider-arrows {
+  flex: none;
+}
+
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.slider-dots button {
+  display: grid;
+  flex: 0 1 44px;
+  place-items: center;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.slider-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background: #a89c86;
+  transition: width 0.28s var(--ease), background 0.28s;
+}
+
+.slider-dots [aria-current="true"] span {
+  width: 30px;
+  background: var(--ink);
+}
+
+.panel--dark .slider-dots span {
+  background: #6a6a78;
+}
+
+.panel--dark .slider-dots [aria-current="true"] span {
+  background: #fff;
+}

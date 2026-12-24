@@ -1,51 +1,99 @@
-/* The menu that floats at the bottom of every page */
+/* The menu that floats at the bottom of every page: icons only. With a mouse, they rise like a wave and show their name. */
 .dock {
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   position: fixed;
   z-index: 9;
   left: 50%;
   bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   display: flex;
-  gap: 2px;
-  padding: 6px;
+  gap: 4px;
+  padding: 7px;
   border-radius: 99px;
   background: var(--ink);
   color: #fff;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 14px 34px rgba(20, 20, 26, 0.28);
   transform: translateX(-50%);
+  animation: dock-arrive 0.7s var(--ease) 0.2s backwards;
 }
 
+@keyframes dock-arrive {
+  from {
+    opacity: 0;
+    translate: 0 90px;
+  }
+}
+
+/* Slides to the current page. Its circle rises together with the icon on it. */
 .dock__mark {
   position: absolute;
-  top: 6px;
-  bottom: 6px;
+  top: 7px;
+  bottom: 7px;
   left: 0;
   width: var(--mark-width, 0);
-  border-radius: 99px;
-  background: #fff;
   opacity: var(--mark-shown, 0);
   transform: translateX(var(--mark-left, 0));
-  transition: transform 0.45s var(--ease), width 0.45s var(--ease), opacity 0.2s;
+  transition: transform 0.5s var(--spring), width 0.45s var(--ease), opacity 0.2s;
+}
+
+.dock__mark::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: #fff;
+  content: "";
+  translate: 0 calc(var(--mark-near, 0) * -12px);
+  scale: calc(1 + var(--mark-near, 0) * 0.22);
+  transition: translate 0.4s var(--spring), scale 0.4s var(--spring);
 }
 
 .dock__item {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 46px;
-  padding: 0 18px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
   border: 0;
   border-radius: 99px;
   background: none;
   color: inherit;
-  font: 600 16px var(--body);
+  font: 600 15px/1 var(--body);
   text-decoration: none;
   transition: color 0.2s;
+}
+
+.dock__item .icon {
+  width: 24px;
+  height: 24px;
+  translate: 0 calc(var(--near, 0) * -12px);
+  scale: calc(1 + var(--near, 0) * 0.5);
+  transition: translate 0.4s var(--spring), scale 0.4s var(--spring);
+}
+
+/* Follows the mouse closely, then springs back once it leaves. */
+.dock.is-magnified .icon,
+.dock.is-magnified .dock__mark::before {
+  transition-duration: 0.12s;
+  transition-timing-function: ease-out;
 }
 
 .dock__item[aria-current],
 .dock__item[aria-expanded="true"] {
   color: var(--ink);
+}
+
+.dock__item[aria-current] .icon {
+  animation: dock-pop 0.55s var(--ease);
+}
+
+@keyframes dock-pop {
+  40% {
+    transform: scale(0.72) rotate(-10deg);
+  }
+
+  70% {
+    transform: scale(1.14) rotate(5deg);
+  }
 }
 
 /* The mark has moved to the menu's button. */
@@ -58,22 +106,39 @@
   outline-offset: -3px;
 }
 
-/* Wide screens have room for the names, which say more than pictures. */
-@media (min-width: 761px) {
-  .dock__item .icon {
-    display: none;
-  }
+.dock__name {
+  position: absolute;
+  bottom: calc(100% + 34px);
+  left: 50%;
+  padding: 9px 14px;
+  border-radius: 99px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  scale: 0.7;
+  translate: -50% 14px;
+  transform-origin: 50% 100%;
+  transition: opacity 0.15s, scale 0.3s var(--spring), translate 0.3s var(--spring);
+  white-space: nowrap;
+}
+
+.dock__item:focus-visible .dock__name {
+  opacity: 1;
+  scale: 1;
+  translate: -50% 0;
 }
 
 @media (hover: hover) {
   .dock__item:not([aria-current]):hover {
     color: var(--sun);
   }
-}
 
-@media (max-width: 860px) {
-  .dock__item {
-    padding: 0 14px;
+  .dock__item:hover .dock__name {
+    opacity: 1;
+    scale: 1;
+    translate: -50% 0;
   }
 }
 
@@ -86,25 +151,33 @@
     max-width: 440px;
     margin: 0 auto;
     padding: 5px;
-    border-radius: 26px;
+    border-radius: 99px;
     transform: none;
   }
 
   .dock__mark {
     top: 5px;
     bottom: 5px;
-    border-radius: 21px;
   }
 
   .dock__item {
-    flex: 1 1 auto;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 50px;
-    min-height: 56px;
-    padding: 0 4px;
-    border-radius: 21px;
-    font-size: 12px;
-    line-height: 1;
+    flex: 1;
+    width: auto;
+    height: 54px;
+  }
+
+  .dock__item .icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .dock__item:active .icon {
+    scale: 0.82;
+  }
+
+  /* Read aloud, not shown: there is no mouse to bring it up. */
+  .dock__item .dock__name {
+    bottom: 0;
+    opacity: 0;
   }
 }

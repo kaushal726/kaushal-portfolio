@@ -6,7 +6,7 @@ import ButtonLink from "../../../components/ui/ButtonLink";
 import SkillRows from "../SkillRows";
 
 const PhoneIntro = forwardRef((_, ref) => (
-  <section ref={ref} id="about" className="panel phone" style={{ "--tint": "#F4F3F6" }}>
+  <section ref={ref} id="about" className="panel phone">
     <p className="phone__hello">Namaste, I’m</p>
     <h1 className="phone__name">Kaushal Raj</h1>
     <img className="phone__photo" src={photo} alt="Kaushal Raj" width="860" height="937" data-reveal />

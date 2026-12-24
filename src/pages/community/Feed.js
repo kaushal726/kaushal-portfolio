@@ -38,7 +38,7 @@ const Feed = () => {
   const columns = inColumns(posts, phone ? 1 : 2);
 
   return (
-    <section className="panel feed" aria-label="Posts" style={{ "--tint": "#F4F3F6" }}>
+    <section className="panel feed" aria-label="Posts">
       <div className="feed__top">
         <ToggleGroup label="Show" options={options} value={tab} onChange={setPicked} />
         <Account />

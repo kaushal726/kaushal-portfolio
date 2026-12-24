@@ -27,7 +27,7 @@ const Wall = forwardRef(({ wall, onWrite }, ref) => {
   const isEmpty = !notes.length && !ownNote;
 
   return (
-    <section ref={ref} className="panel wall" style={{ "--tint": "#FFE3EA" }}>
+    <section ref={ref} className="panel wall">
       <Heading>The wall</Heading>
       <p className="lead wall__drag-hint">Drag the notes around. Nobody else will see the mess.</p>
       {status === "loading" && !ownNote && <LoadingNotes />}

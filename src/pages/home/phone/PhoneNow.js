@@ -12,7 +12,7 @@ const PhoneClock = () => {
   const { years, months, days } = elapsedSince(careerStart, now);
 
   return (
-    <section id="now" className="panel phone" style={{ "--tint": "#DCE9FF" }}>
+    <section id="now" className="panel phone">
       <h2>Right now</h2>
       <p className="phone__clock" role="timer" aria-label="The time where you are">
         {twoDigits(now.getHours())}:{twoDigits(now.getMinutes())}
@@ -20,8 +20,8 @@ const PhoneClock = () => {
       </p>
       <p className="phone__quiet">{greeting(now)}</p>
       <p className="phone__statement phone__experience">
-        {years} {plural(years, "year")}, {months} {plural(months, "month")} and {days} {plural(days, "day")} of building
-        for the web, full-time.
+        {years} {plural(years, "year")}, {months} {plural(months, "month")} and {days} {plural(days, "day")} of
+        experience.
       </p>
     </section>
   );
@@ -32,7 +32,7 @@ const PhoneQuote = () => {
   const textRef = useFitText(quote.text, QUOTE_SIZE);
 
   return (
-    <figure className="panel phone phone__quote" style={{ "--tint": "#FFD65C" }}>
+    <figure className="panel phone phone__quote" style={{ "--tint": "#FFE9A6" }}>
       <h2>Quote of the day</h2>
       <div className="phone__quote-box" aria-live="polite">
         <blockquote ref={textRef} key={quote.text} className="swap">

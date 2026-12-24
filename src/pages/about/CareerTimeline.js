@@ -8,22 +8,19 @@ const YEARS = 5;
 const MONTHS = YEARS * 12;
 const percent = (months) => `${(months / MONTHS) * 100}%`;
 
-const jobs = roles.map(({ company, title, dates, text, stack, tint }) => ({
+const jobs = roles.map(({ company, title, dates, text, stack }) => ({
   title: company,
   note: title,
   dates,
   icon: "briefcase",
   text,
   stack,
-  tint,
 }));
 
-const Stack = ({ stack, tint }) => (
+const Stack = ({ stack }) => (
   <ul className="job__stack" aria-label="Built with">
     {stack.map((name) => (
-      <li key={name} style={{ background: tint }}>
-        {name}
-      </li>
+      <li key={name}>{name}</li>
     ))}
   </ul>
 );
@@ -43,18 +40,18 @@ const CareerTimeline = () => {
   const role = roles[selected];
 
   return (
-    <section id="jobs" className="panel" style={{ "--tint": "#DCE9FF" }}>
+    <section id="jobs" className="panel">
       <Heading>Where I’ve worked</Heading>
       <PhoneList items={jobs} renderSheet={(job) => <JobSheet {...job} />}>
         <div className="timeline">
           <div className="timeline__bars">
-            {roles.map(({ company, from, to, color, tint }, index) => (
+            {roles.map(({ company, from, to }, index) => (
               <button
                 key={company}
                 type="button"
                 aria-pressed={index === selected}
                 onClick={() => setSelected(index)}
-                style={{ left: percent(from), width: percent(to - from), "--color": color, "--tint": tint }}
+                style={{ left: percent(from), width: percent(to - from) }}
                 className="timeline__bar"
               >
                 {company}

@@ -48,7 +48,7 @@ export const TogetherArt = () => (
         </text>
       </g>
     ))}
-    <circle cx="180" cy="110" r="40" fill="#FFC933" stroke="#A9CBFF" strokeWidth="9" />
+    <circle cx="180" cy="110" r="40" fill="#FFC933" strokeWidth="9" style={{ stroke: "var(--sand)" }} />
     <path d="m162 111 13 13 24-27" fill="none" stroke="#14141a" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );

@@ -1,13 +1,13 @@
 import GradientField from "../ui/GradientField";
 import TopBar from "./TopBar";
 
-/** The coloured top of a page. `ink` is true when the text on it is dark. */
-const PageHero = ({ colors, ink = false, className = "", children }) => (
+/** The top of a page: plain beige, or drifting `colors`. `ink` is true when the text on it is dark. */
+const PageHero = ({ colors, ink = !colors, className = "", children }) => (
   <section
     className={`panel hero ${ink ? "hero--ink" : ""} ${className}`}
-    style={{ background: colors[0] }}
+    style={colors && { background: colors[0] }}
   >
-    <GradientField colors={colors} />
+    {colors && <GradientField colors={colors} />}
     <TopBar ink={ink} />
     {children}
   </section>

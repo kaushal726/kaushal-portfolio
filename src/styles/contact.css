@@ -52,7 +52,7 @@
   max-width: 760px;
   margin-top: 8px;
   padding: 13px 17px;
-  border: 2px solid #d6d6de;
+  border: 2px solid var(--edge);
   border-radius: 16px;
   background: #fff;
   color: var(--ink);
@@ -182,6 +182,7 @@
   padding: 0 28px;
   border: 0;
   border-radius: 26px;
+  background: #fff;
   color: var(--ink);
   font: 700 clamp(24px, 2.5vw, 34px) var(--display);
   text-align: left;
@@ -207,7 +208,7 @@
     grid-template-columns: 88px minmax(0, 1fr);
     align-items: center;
     min-height: 70px;
-    border-bottom: 1px solid #dcdce4;
+    border-bottom: 1px solid var(--line);
     transition: border-color 0.15s;
   }
 

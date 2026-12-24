@@ -24,7 +24,7 @@ export const searchIndex = [
   { kind: "Page", title: "Home", Art: SignatureArt, tint: "#0A7480", ink: "#fff", icon: "home", text: "The front door", to: routes.home, words: "clock quote" },
   {
     kind: "Page",
-    title: "About Kaushal", Art: PhotoArt, tint: "#FFD65C",
+    title: "About Kaushal", Art: PhotoArt,
     icon: "person",
     text: "What I do, where I’ve worked, skills and tools",
     to: routes.about,
@@ -32,18 +32,18 @@ export const searchIndex = [
   },
   {
     kind: "Page",
-    title: "Work", Art: FullStackArt, tint: "#CDEDEE",
+    title: "Work", Art: FullStackArt,
     icon: "briefcase",
     text: "e‑BillX and the architectures I’ve built with",
     to: routes.work,
     words: "projects portfolio",
   },
-  { kind: "Page", title: "Community", tint: "#BDE7C8", icon: "chat", text: "Read an article, or publish your own", to: routes.community, words: "blog post write publish feed" },
-  { kind: "Page", title: "Guestbook", tint: "#FFC3D3", icon: "note", text: "Draw a note for my wall", to: routes.guestbook, words: "sign message drawing visitor" },
-  { kind: "Page", title: "Contact", tint: "#93D9DB", icon: "mail", text: "Write to me", to: routes.contact, words: "email hire linkedin github" },
+  { kind: "Page", title: "Community", icon: "chat", text: "Read an article, or publish your own", to: routes.community, words: "blog post write publish feed" },
+  { kind: "Page", title: "Guestbook", icon: "note", text: "Draw a note for my wall", to: routes.guestbook, words: "sign message drawing visitor" },
+  { kind: "Page", title: "Contact", icon: "mail", text: "Write to me", to: routes.contact, words: "email hire linkedin github" },
   {
     kind: "Project",
-    title: "e‑BillX", Art: ShopsArt, tint: "#C9BBFF",
+    title: "e‑BillX", Art: ShopsArt,
     icon: "box",
     text: "Architecture of a multi-tenant billing platform",
     to: routes.ebillx,
@@ -51,7 +51,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Shop rules", Art: BillArt, tint: "#FFD65C",
+    title: "Shop rules", Art: BillArt,
     icon: "check",
     text: "GST, average cost, dues and salaries in e‑BillX",
     to: `${routes.ebillx}#shop`,
@@ -59,7 +59,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Transactions", Art: TogetherArt, tint: "#A9CBFF",
+    title: "Transactions", Art: TogetherArt,
     icon: "loop",
     text: "Try to break one and watch it roll back",
     to: `${routes.ebillx}#transaction`,
@@ -67,7 +67,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Security", Art: ShieldArt, tint: "#FFB0C6",
+    title: "Security", Art: ShieldArt,
     icon: "shield",
     text: "What keeps e‑BillX and its shops safe",
     to: `${routes.ebillx}#security`,
@@ -75,7 +75,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Database safety", tint: "#A9E6DC",
+    title: "Database safety",
     icon: "key",
     text: "How e‑BillX protects its data",
     to: `${routes.ebillx}#database-safety`,
@@ -83,7 +83,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Database and indexes", Art: DataModelArt, tint: "#D8E8FF",
+    title: "Database and indexes", Art: DataModelArt,
     icon: "database",
     text: "15 collections, 23 indexes, shop id first",
     wideOnly: true,
@@ -92,7 +92,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "API endpoints", Art: ModularMonolithArt, tint: "#BDE7C8",
+    title: "API endpoints", Art: ModularMonolithArt,
     icon: "code",
     text: "All 90, grouped by module",
     wideOnly: true,
@@ -101,7 +101,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Scaling plan", Art: GrowthArt, tint: "#A5DFB6",
+    title: "Scaling plan", Art: GrowthArt,
     icon: "flow",
     text: "What breaks first and what I would change",
     to: `${routes.ebillx}#scaling`,
@@ -109,7 +109,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Monorepo", Art: MonorepoArt, tint: "#93D9DB",
+    title: "Monorepo", Art: MonorepoArt,
     icon: "git",
     text: "Many apps, one set of parts",
     to: `${routes.work}#architectures`,
@@ -117,7 +117,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Micro-frontends", Art: MicroFrontendsArt, tint: "#A9CBFF",
+    title: "Micro-frontends", Art: MicroFrontendsArt,
     icon: "plug",
     text: "One screen, many small apps",
     to: `${routes.work}#architectures`,
@@ -125,7 +125,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Microservices", Art: MicroservicesArt, tint: "#FFB0C6",
+    title: "Microservices", Art: MicroservicesArt,
     icon: "hexagon",
     text: "Small jobs, small services",
     to: `${routes.work}#architectures`,
@@ -133,7 +133,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Local-first", Art: LocalFirstArt, tint: "#BCD6FF",
+    title: "Local-first", Art: LocalFirstArt,
     icon: "box",
     text: "The phone is the database",
     to: `${routes.work}#architectures`,
@@ -141,7 +141,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Serverless at the edge", Art: EdgeArt, tint: "#B9F0E4",
+    title: "Serverless at the edge", Art: EdgeArt,
     icon: "flow",
     text: "No server to look after",
     to: `${routes.work}#architectures`,
@@ -149,23 +149,23 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Multi-tenant", Art: MultiTenantArt, tint: "#D3C8FF",
+    title: "Multi-tenant", Art: MultiTenantArt,
     icon: "person",
     text: "Many customers, one system",
     to: `${routes.work}#architectures`,
     words: "tenant saas isolation jwt",
   },
-  { kind: "Skill", title: "Java and Spring Boot", Art: OneBoxArt, tint: "#FFE07A", icon: "cup", text: "Used at Zillout", to: `${routes.about}#jobs` },
+  { kind: "Skill", title: "Java and Spring Boot", Art: OneBoxArt, icon: "cup", text: "Used at Zillout", to: `${routes.about}#jobs` },
   {
     kind: "Skill",
-    title: "React and TypeScript", Art: InterfaceArt, tint: "#D8E8FF",
+    title: "React and TypeScript", Art: InterfaceArt,
     icon: "atom",
     text: "Used in almost everything",
     to: `${routes.about}#toolbox`,
   },
   {
     kind: "Skill",
-    title: "WebRTC and WebSocket", Art: OfflineSyncArt, tint: "#FFE07A",
+    title: "WebRTC and WebSocket", Art: OfflineSyncArt,
     icon: "wave",
     text: "Devices that sync without internet",
     to: `${routes.work}#architectures`,

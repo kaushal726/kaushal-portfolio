@@ -31,7 +31,7 @@
 }
 
 .method--POST {
-  background: #1f8f4e;
+  background: #187a41;
   color: #fff;
 }
 
@@ -270,7 +270,7 @@
   margin-top: 7px;
   overflow: hidden;
   border-radius: 9px;
-  background: #ececf0;
+  background: var(--line);
 }
 
 .cost__track div {

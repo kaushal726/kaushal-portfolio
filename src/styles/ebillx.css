@@ -120,7 +120,7 @@
   width: var(--side-panel);
   padding: clamp(24px, 2.6vw, 38px);
   border-radius: 26px;
-  background: var(--sun);
+  background: var(--beige);
   color: var(--ink);
 }
 
@@ -183,7 +183,7 @@
 .choice__art {
   padding: clamp(16px, 2.5vw, 36px);
   border-radius: 30px;
-  background: #ffdd73;
+  background: var(--sand);
 }
 
 .choice__note {
@@ -211,7 +211,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 13px 0;
-  border-top: 1px solid #ececf0;
+  border-top: 1px solid var(--line);
 }
 
 .bill__items li b {
@@ -248,7 +248,7 @@
   height: 44px;
   border: 0;
   border-radius: 13px;
-  background: #ececf1;
+  background: var(--soft);
 }
 
 .bill__gst,
@@ -259,7 +259,7 @@
 
 .bill__gst {
   padding-top: 14px;
-  border-top: 1px solid #ececf0;
+  border-top: 1px solid var(--line);
   color: var(--ink-quiet);
 }
 
@@ -269,7 +269,7 @@
 }
 
 .pill.bill__crash {
-  background: #ececf1;
+  background: var(--soft);
   color: var(--ink);
 }
 
@@ -310,7 +310,7 @@
 }
 
 .bill-step--done::before {
-  background: #1f8f4e;
+  background: #187a41;
 }
 
 .bill-step--running::before {
@@ -419,7 +419,7 @@
   align-items: center;
   gap: 13px;
   min-height: 52px;
-  border-top: 1px solid #e2e2e8;
+  border-top: 1px solid var(--line);
 }
 
 .scaling__text li::before {
@@ -428,7 +428,7 @@
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #1f8f4e;
+  background: #187a41;
 }
 
 .parts {
@@ -467,7 +467,7 @@
   }
 
   .bill__quantity button:hover {
-    background: #dcdce3;
+    background: var(--sand);
   }
 }
 

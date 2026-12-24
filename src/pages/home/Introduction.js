@@ -6,7 +6,7 @@ import ButtonLink from "../../components/ui/ButtonLink";
 import SkillRows from "./SkillRows";
 
 const Introduction = forwardRef((_, ref) => (
-  <section ref={ref} id="about" className="panel" style={{ "--tint": "#F4F3F6" }}>
+  <section ref={ref} id="about" className="panel">
     <div className="intro">
       <img className="intro__photo" src={photo} alt="Kaushal Raj" width="860" height="937" data-reveal />
       <div data-reveal>

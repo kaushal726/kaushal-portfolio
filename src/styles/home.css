@@ -51,7 +51,7 @@
 .home-hero__hint {
   padding: 6px 15px;
   border-radius: 99px;
-  background: #06343c;
+  background: var(--ink);
 }
 
 .home-hero__mouse {
@@ -160,14 +160,18 @@
   gap: 12px;
   padding: 13px 24px 13px 18px;
   border-radius: 16px;
+  background: #fff;
   font-size: 23px;
   font-weight: 600;
   white-space: nowrap;
 }
 
+.skills__list .icon {
+  color: var(--accent);
+}
+
 /* The end of the page */
 .ending {
-  --tint: #f4f3f6;
   padding-bottom: 104px;
 }
 

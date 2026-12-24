@@ -6,7 +6,7 @@ const Endpoints = () => {
   const [group, setGroup] = useState(endpointGroups[0]);
 
   return (
-    <section id="endpoints" className="panel" style={{ "--tint": "#DFF4F4" }}>
+    <section id="endpoints" className="panel">
       <Heading>Ninety endpoints</Heading>
       <div className="methods" role="img" aria-label="47 GET, 26 POST, 9 PUT or PATCH and 8 DELETE">
         {methodCounts.map(({ method, count }) => (

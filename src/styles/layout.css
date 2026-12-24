@@ -10,7 +10,29 @@
   overflow: clip;
   padding: clamp(56px, 7vw, 108px) var(--side);
   border-radius: 36px;
-  background: var(--tint);
+  background: var(--tint, var(--beige));
+}
+
+/* Light washes, so a long page isn't one flat beige. Each fades into beige.
+   What sits on them is white, with beige behind the drawings: never a darker shade of the panel itself. */
+.panel--mist {
+  background: linear-gradient(150deg, #e0f2f2, #f0f6f3 55%, #f7f3ea);
+}
+
+.panel--sky {
+  background: linear-gradient(150deg, #e1ebfb, #eff3fa 55%, #f7f3ec);
+}
+
+.panel--lilac {
+  background: linear-gradient(150deg, #ebe6fa, #f3f0f9 55%, #f7f3ec);
+}
+
+.panel--blush {
+  background: linear-gradient(150deg, #fbe5ea, #faf0ef 55%, #f7f3ea);
+}
+
+.panel--butter {
+  background: linear-gradient(150deg, #fdf0c8, #faf4e1 55%, #f6f2ea);
 }
 
 .panel--dark {
@@ -128,6 +150,8 @@
   flex: none;
   width: 76px;
   height: 76px;
+  background: var(--ink);
+  color: #fff;
 }
 
 /* Slide-to-email link */
@@ -185,11 +209,6 @@
 @media (max-width: 760px) {
   .page {
     --dock-room: calc(94px + env(safe-area-inset-bottom, 0px)); /* what the menu covers, and a little air */
-  }
-
-  /* Colours are softer on a phone, where one panel fills the whole screen. */
-  .panel:not(.panel--dark, .hero, .footer) {
-    background: color-mix(in srgb, var(--tint) var(--tint-strength, 45%), #fff);
   }
 
   .panel {

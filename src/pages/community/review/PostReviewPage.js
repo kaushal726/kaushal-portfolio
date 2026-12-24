@@ -51,12 +51,12 @@ const WaitingPosts = () => {
     <>
       {error && <ReviewProblem text={error} onRetry={retry} />}
       {!posts && !error && (
-        <section className="panel" style={{ "--tint": "#F4F3F6" }}>
+        <section className="panel">
           <div className="review-post review-post--loading" role="status" aria-label="Loading the posts" />
         </section>
       )}
       {posts && (
-        <section className="panel" style={{ "--tint": "#F4F3F6" }}>
+        <section className="panel">
           <div className="review-post__top">
             <h2 className="subtitle">
               {post ? `${posts.length} waiting` : "Nothing to review. New posts show up here first."}

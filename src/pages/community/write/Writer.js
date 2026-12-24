@@ -54,7 +54,7 @@ const Writer = ({ initial, postId }) => {
   };
 
   return (
-    <section className="panel write" style={{ "--tint": "#F4F3F6" }}>
+    <section className="panel write">
       {!postId && (
         <ToggleGroup
           label="Kind"

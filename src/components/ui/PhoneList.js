@@ -6,7 +6,6 @@ import BottomSheet from "./BottomSheet";
 import Icon from "./Icon";
 import "../../styles/phoneList.css";
 
-const TILE_COLORS = ["#FFC933", "#5FC4C9", "#FF9DB8", "#8CBBFF", "#8FDDAE", "#B9A6FF"];
 const ICON_SIZE = { rows: 26, tiles: 32 };
 
 const plainText = ({ text }) => <p>{text}</p>;
@@ -26,8 +25,7 @@ const rowIcon = ({ to, href, onSelect }) => {
 };
 
 const Entry = ({ item, look, onOpen }) => {
-  const { title, note, to, href, onSelect, color } = item;
-  const style = { "--color": color };
+  const { title, note, to, href, onSelect } = item;
   const content = (
     <>
       <Picture {...item} look={look} />
@@ -41,28 +39,27 @@ const Entry = ({ item, look, onOpen }) => {
 
   if (to) {
     return (
-      <Link to={to} style={style}>
+      <Link to={to}>
         {content}
       </Link>
     );
   }
   if (href) {
     return (
-      <a href={href} target="_blank" rel="noreferrer" style={style}>
+      <a href={href} target="_blank" rel="noreferrer">
         {content}
       </a>
     );
   }
   return (
-    <button type="button" aria-haspopup={onSelect ? undefined : "dialog"} style={style} onClick={onSelect ?? onOpen}>
+    <button type="button" aria-haspopup={onSelect ? undefined : "dialog"} onClick={onSelect ?? onOpen}>
       {content}
     </button>
   );
 };
 
 /**
- * Phones only; larger screens show `children` instead. Each item opens in a sheet of its own colour,
- * unless it has its own `to` (a page), `href` (another site) or `onSelect`. `look` is "rows" or "tiles" (two across). Past `limit`, the rest wait behind a button.
+ * Phones only; larger screens show `children` instead. Each item opens in a sheet, unless it has its own `to` (a page), `href` (another site) or `onSelect`. `look` is "rows" or "tiles" (two across). Past `limit`, the rest wait behind a button.
  */
 const PhoneList = ({ items, look = "rows", limit = Infinity, renderSheet = plainText, children = null }) => {
   const phone = useMediaQuery(PHONE);
@@ -70,9 +67,7 @@ const PhoneList = ({ items, look = "rows", limit = Infinity, renderSheet = plain
   const [showAll, setShowAll] = useState(false);
   if (!phone) return children;
 
-  const entries = items.map((item, index) => ({ color: TILE_COLORS[index % TILE_COLORS.length], ...item }));
-
-  const shown = showAll ? entries : entries.slice(0, limit);
+  const shown = showAll ? items : items.slice(0, limit);
 
   return (
     <>
@@ -83,14 +78,14 @@ const PhoneList = ({ items, look = "rows", limit = Infinity, renderSheet = plain
           </li>
         ))}
       </ul>
-      {shown.length < entries.length && (
+      {shown.length < items.length && (
         <button type="button" className="phone-list__more" onClick={() => setShowAll(true)}>
-          Show all {entries.length}
+          Show all {items.length}
           <Icon name="chevronDown" />
         </button>
       )}
       {open && (
-        <BottomSheet title={open.title} tint={open.color} onClose={() => setOpen(null)}>
+        <BottomSheet title={open.title} onClose={() => setOpen(null)}>
           {renderSheet(open)}
         </BottomSheet>
       )}

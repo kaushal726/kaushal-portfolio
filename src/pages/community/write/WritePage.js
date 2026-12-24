@@ -12,14 +12,12 @@ import Writer from "./Writer";
 import "../../../styles/article.css";
 import "../../../styles/write.css";
 
-const HERO_COLORS = ["#FFE48A", "#FFD65C", "#A9DDE0", "#FFF0BF", "#FFC3D3"];
-
 /** Loads one's own post before it can be changed. */
 const EditWriter = ({ id }) => {
   const { status, post, retry } = usePost(id);
   if (post?.mine) return <Writer key={id} initial={post} postId={id} />;
   return (
-    <section className="panel" style={{ "--tint": "#F4F3F6" }}>
+    <section className="panel">
       {status === "loading" && <div className="write__loading" role="status" aria-label="Loading your post" />}
       {status === "error" && (
         <Notice text="Your post didn’t load.">
@@ -45,7 +43,7 @@ const WritePage = () => {
 
   return (
     <>
-      <PageHero colors={HERO_COLORS} ink className="hero--short">
+      <PageHero className="hero--short">
         <Heading as="h1" className="title">
           {title}
         </Heading>

@@ -103,7 +103,7 @@
 }
 
 .editor__tools .pill:not([aria-pressed="true"]) {
-  background: #f0f0f4;
+  background: var(--soft);
 }
 
 .mark-bar {
@@ -218,7 +218,7 @@
 
   .write .pill[aria-pressed="false"],
   .write__loading {
-    background: #f0f0f4;
+    background: var(--soft);
   }
 
   .mark-bar {

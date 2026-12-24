@@ -48,7 +48,7 @@
   width: 42px;
   height: 5px;
   border-radius: 3px;
-  background: #c9c9d2;
+  background: var(--edge);
 }
 
 .sheet__top h2 {
@@ -64,7 +64,7 @@
   height: 44px;
   border: 0;
   border-radius: 50%;
-  background: #f0f0f4;
+  background: var(--soft);
 }
 
 .sheet__content {

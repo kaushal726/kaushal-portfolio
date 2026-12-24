@@ -25,7 +25,7 @@ const RuleSheet = ({ text, ...rule }) => (
 );
 
 const ShopDay = () => (
-  <section id="shop" className="panel" style={{ "--tint": "#E9E4FF" }}>
+  <section id="shop" className="panel panel--butter">
     <Heading>What the shop needs from it</Heading>
     <p className="lead wide-only">
       Billing, stock, dues and salaries sound simple until the numbers have to agree. These are the rules I wrote.

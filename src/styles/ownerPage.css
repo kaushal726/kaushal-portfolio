@@ -13,6 +13,7 @@
 }
 
 .review-problem {
+  --tint: #ffd0dc;
   display: grid;
   gap: 18px;
   justify-items: start;

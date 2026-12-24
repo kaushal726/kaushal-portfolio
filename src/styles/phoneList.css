@@ -1,6 +1,5 @@
 /* Lists on phones. Every item opens a sheet, or another page. */
 .phone-list {
-  --strength: 60%;
   margin-top: 24px;
 }
 
@@ -44,7 +43,7 @@
   color: var(--ink);
 }
 
-/* Rows: a coloured picture, a name, and nothing else */
+/* Rows: a picture, a name, and nothing else */
 .phone-list--rows li + li {
   border-top: 1px solid rgba(20, 20, 26, 0.14);
 }
@@ -64,7 +63,7 @@
 }
 
 .phone-list--rows .phone-list__picture {
-  background: color-mix(in srgb, var(--color) var(--strength), #fff);
+  background: var(--sand);
   width: 58px;
   height: 58px;
   padding: 5px;
@@ -76,9 +75,12 @@
   height: 48px;
 }
 
+.phone-list--rows .phone-list__picture--icon {
+  background: #fff;
+}
+
 /* Tiles: two across, like apps */
 .phone-list--tiles {
-  --strength: 50%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
@@ -95,7 +97,7 @@
   justify-content: space-between;
   padding: 12px 12px 14px;
   border-radius: 24px;
-  background: color-mix(in srgb, var(--color) var(--strength), #fff);
+  background: #fff;
   color: var(--ink);
 }
 
@@ -139,7 +141,7 @@
   margin-top: 16px;
   border: 0;
   border-radius: 99px;
-  background: rgba(20, 20, 26, 0.07);
+  background: #fff;
   color: inherit;
   font-weight: 600;
 }

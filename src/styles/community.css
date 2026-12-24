@@ -102,19 +102,6 @@
   white-space: pre-line;
 }
 
-/* Short posts have no picture, so they get a colour. */
-.post-card--post {
-  background: #d8e8ff;
-}
-
-.post-card--post:nth-child(3n + 1) {
-  background: #ffe9a6;
-}
-
-.post-card--post:nth-child(3n + 2) {
-  background: #cdeedd;
-}
-
 .post-card--loading {
   min-height: 420px;
   animation: post-wait 1.2s ease-in-out infinite alternate;

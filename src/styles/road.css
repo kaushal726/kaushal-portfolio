@@ -36,7 +36,7 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: 28px;
-  background: var(--stop);
+  background: #fff;
 }
 
 .stop:nth-child(even) {
@@ -46,8 +46,11 @@
 .stop__art {
   display: grid;
   place-items: center;
-  min-height: 210px;
-  padding: 22px 18px 6px;
+  min-height: 200px;
+  margin: 10px 10px 0;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--sand);
 }
 
 .stop__text {
@@ -79,7 +82,13 @@
 }
 
 .stop--dark {
+  background: #2a2350;
   color: #fff;
+}
+
+/* A night scene, drawn for the card itself */
+.stop--dark .stop__art {
+  background: none;
 }
 
 .stop--dark .stop__when {

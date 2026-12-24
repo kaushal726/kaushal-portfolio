@@ -9,7 +9,6 @@ const AboutMeStage = ({ steps, active }) => (
           key={step.title}
           className={`me__pane ${index === active ? "me__pane--on" : ""}`}
           aria-hidden={index !== active}
-          style={{ background: step.stage }}
         >
           <AboutMeCard step={step} />
         </div>

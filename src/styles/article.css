@@ -59,7 +59,7 @@
 
 .article-body .pill,
 .article-body .button--light {
-  background: #f0f0f4;
+  background: var(--soft);
 }
 
 /* A short post, large, on its own page */
@@ -145,7 +145,7 @@
 .prose code {
   padding: 2px 7px;
   border-radius: 7px;
-  background: #ececf1;
+  background: var(--soft);
   font: 0.85em var(--mono);
 }
 

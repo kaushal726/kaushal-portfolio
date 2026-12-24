@@ -14,20 +14,20 @@ const Tool = ({ name, Logo, icon }) => (
 
 const LOGOS_ON_TILE = 3;
 
-const LogoRow = ({ tools }) => (
-  <span className="tool-logos">
+const LogoRow = ({ tools, ink }) => (
+  <span className="tool-logos" style={{ "--drawer-ink": ink }}>
     {tools.slice(0, LOGOS_ON_TILE).map(({ name, Logo, icon }) =>
       Logo ? <Logo key={name} size={LOGO_SIZE} aria-hidden="true" /> : <Icon key={name} name={icon} size={LOGO_SIZE} />
     )}
   </span>
 );
 
-const tiles = toolbox.map((drawer) => ({ ...drawer, Art: () => <LogoRow tools={drawer.tools} /> }));
+const tiles = toolbox.map((drawer) => ({ ...drawer, Art: () => <LogoRow {...drawer} /> }));
 
 const ToolSheet = ({ text, ink, tools }) => (
   <>
     <p>{text}</p>
-    <ul className="tool-sheet" style={{ color: ink }}>
+    <ul className="tool-sheet" style={{ "--drawer-ink": ink }}>
       {tools.map((tool) => (
         <Tool key={tool.name} {...tool} />
       ))}
@@ -36,15 +36,15 @@ const ToolSheet = ({ text, ink, tools }) => (
 );
 
 const Toolbox = () => (
-  <section id="toolbox" className="panel" style={{ "--tint": "#F4F3F6" }}>
+  <section id="toolbox" className="panel panel--lilac">
     <Heading>What’s in the toolbox</Heading>
     <PhoneList items={tiles} look="tiles" renderSheet={(drawer) => <ToolSheet {...drawer} />}>
       <div className="toolbox">
-      {toolbox.map(({ title, text, size, color, ink, tools }) => (
+      {toolbox.map(({ title, text, size, ink, tools }) => (
         <div
           key={title}
           className={`drawer drawer--${size}`}
-          style={{ background: color, "--drawer-ink": ink }}
+          style={{ "--drawer-ink": ink }}
           data-reveal
         >
           <h3>{title}</h3>
