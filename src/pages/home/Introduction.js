@@ -8,7 +8,7 @@ import SkillRows from "./SkillRows";
 const Introduction = forwardRef((_, ref) => (
   <section ref={ref} id="about" className="panel">
     <div className="intro">
-      <Portrait className="intro__photo" />
+      <Portrait className="intro__photo" sizes="320px" />
       <div data-reveal>
         <p className="intro__hello">Namaste, I’m</p>
         <h1 className="intro__name">Kaushal Raj</h1>

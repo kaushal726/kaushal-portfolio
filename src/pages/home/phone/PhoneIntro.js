@@ -9,7 +9,7 @@ const PhoneIntro = forwardRef((_, ref) => (
   <section ref={ref} id="about" className="panel phone">
     <p className="phone__hello">Namaste, I’m</p>
     <h1 className="phone__name">Kaushal Raj</h1>
-    <Portrait className="phone__photo" />
+    <Portrait className="phone__photo" sizes="(max-width: 440px) 80vw, 360px" />
     <p className="phone__statement">Offline sync, dynamic QR, microservices and a modular monolith.</p>
     <p className="phone__quiet">{roleLine}.</p>
     <ButtonLink href={links.resume} icon="arrowOut">

@@ -34,7 +34,7 @@ const AboutPage = () => {
               </ButtonLink>
             </div>
           </div>
-          <Portrait className="about-hero__photo" />
+          <Portrait className="about-hero__photo" sizes="(max-width: 760px) 320px, (max-width: 1200px) 36vw, 500px" />
         </div>
       </PageHero>
       <WhatIDo />

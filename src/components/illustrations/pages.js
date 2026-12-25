@@ -1,4 +1,4 @@
-import photo from "../../assets/kaushal-cutout.webp";
+import photo from "../../assets/portrait/500.webp";
 import SmallName from "../ui/SmallName";
 
 export const SignatureArt = () => <SmallName />;
