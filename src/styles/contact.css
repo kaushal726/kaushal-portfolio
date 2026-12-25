@@ -165,37 +165,6 @@
   }
 }
 
-/* Or go direct */
-.ways {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 34px;
-}
-
-.way {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 104px;
-  padding: 0 28px;
-  border: 0;
-  border-radius: 26px;
-  background: #fff;
-  color: var(--ink);
-  font: 700 clamp(24px, 2.5vw, 34px) var(--display);
-  text-align: left;
-  text-decoration: none;
-  transition: transform 0.28s var(--ease);
-}
-
-@media (hover: hover) {
-  .way:hover {
-    transform: translateY(-5px);
-  }
-}
-
 /* Phones: one field per line, on a white page */
 @media (max-width: 760px) {
   .contact-hero {

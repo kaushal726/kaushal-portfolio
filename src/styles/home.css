@@ -1,15 +1,36 @@
-/* Signature hero */
+/* Signature hero. It stays put for one more screen, while the rest of the page slides over it like a sheet of paper. */
+.home-top {
+  --hero-height: max(100vh, 540px);
+
+  height: calc(var(--hero-height) * 2);
+  margin: 0 -10px calc(var(--hero-height) * -1);
+}
+
+@supports (height: 100svh) {
+  .home-top {
+    --hero-height: max(100svh, 540px);
+  }
+}
+
+.home-sheet {
+  position: relative; /* above the hero, without a z-index: that would trap the sheets that open from inside it */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: -10px -10px 0;
+  padding: 10px 10px 0;
+  border-radius: 46px 46px 0 0;
+  background: #fff;
+}
+
 .home-hero {
-  position: relative;
+  position: sticky;
+  top: 0;
   display: grid;
   place-items: center;
-  height: 100vh;
-  height: 100svh;
-  min-height: 540px;
-  margin: 0 -10px;
+  height: var(--hero-height);
   overflow: hidden;
   background: #075a66;
-  transform-origin: 50% 100%;
   will-change: transform;
 }
 
@@ -39,6 +60,10 @@
   from {
     opacity: 0;
   }
+}
+
+.home-hero--known .home-hero__scroll {
+  animation: none;
 }
 
 .home-hero__hint {

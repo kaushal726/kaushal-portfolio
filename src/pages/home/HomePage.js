@@ -24,18 +24,20 @@ const HomePage = () => {
   return (
     <>
       <HomeHero nextRef={introductionRef} />
-      {phone ? (
-        <PhoneHome ref={introductionRef} />
-      ) : (
-        <>
-          <Introduction ref={introductionRef} />
-          <AboutMe />
-          <ArchitectureDrawer />
-          <Road />
-          <RightNow />
-        </>
-      )}
-      <HomeFooter />
+      <div className="home-sheet">
+        {phone ? (
+          <PhoneHome ref={introductionRef} />
+        ) : (
+          <>
+            <Introduction ref={introductionRef} />
+            <AboutMe />
+            <ArchitectureDrawer />
+            <Road />
+            <RightNow />
+          </>
+        )}
+        <HomeFooter />
+      </div>
     </>
   );
 };

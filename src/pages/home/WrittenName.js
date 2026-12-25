@@ -17,11 +17,13 @@ const GLOW = 120; // the size of the light at the pen
 
 /**
  * The signature, written once by a pen of light when it comes into view. Change `run` to have it written again.
+ * With `skip` it is there from the start, without the pen.
  * `onPenMove(x, y)` gets the pen's place on the screen, `onWritten(isWritten)` comes when a run starts and ends.
  */
-const WrittenName = ({ run, onPenMove, onWritten }) => {
+const WrittenName = ({ run, skip = false, onPenMove, onWritten }) => {
   const id = useId().replace(/:/g, "");
-  const still = useMediaQuery(REDUCED_MOTION);
+  const reduced = useMediaQuery(REDUCED_MOTION);
+  const still = reduced || skip;
   const [written, setWritten] = useState(still);
   const svgRef = useRef(null);
   const piecesRef = useRef(null);
@@ -70,7 +72,7 @@ const WrittenName = ({ run, onPenMove, onWritten }) => {
   return (
     <svg
       ref={svgRef}
-      className={`written-name ${written ? "is-written" : ""}`}
+      className={`written-name ${written ? "is-written" : ""} ${still ? "is-still" : ""}`}
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       fill="none"
       strokeLinecap="round"

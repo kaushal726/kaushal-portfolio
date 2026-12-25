@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { useReveal } from "../../hooks/useReveal";
+import { endFreshLoad } from "../../lib/freshLoad";
 import { glideToElement, jumpTo, startScroller } from "../../lib/scroller";
 import Dock from "./Dock";
 
@@ -33,6 +34,7 @@ const Layout = () => {
   const mainRef = useRef(null);
   const { pathname } = useLocation();
 
+  useEffect(endFreshLoad, []);
   useEffect(startScroller, []);
   useScrollOnNavigation();
   useReveal(mainRef, pathname);

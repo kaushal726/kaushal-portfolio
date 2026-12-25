@@ -10,22 +10,15 @@ const ICON_SIZE = { rows: 26, tiles: 32 };
 
 const plainText = ({ text }) => <p>{text}</p>;
 
-const Picture = ({ photo, Logo, icon, look }) => (
+const Picture = ({ photo, icon, look }) => (
   <span className={`phone-list__picture ${photo ? "phone-list__picture--photo" : "phone-list__picture--icon"}`}>
     {photo && <img src={photo} alt="" loading="lazy" />}
-    {Logo && <Logo className="icon" size={ICON_SIZE[look]} aria-hidden="true" />}
     {icon && <Icon name={icon} size={ICON_SIZE[look]} />}
   </span>
 );
 
-const rowIcon = ({ to, href, onSelect }) => {
-  if (to) return "arrowRight";
-  if (href) return "arrowOut";
-  return onSelect ? "copy" : "plus";
-};
-
 const Entry = ({ item, look, onOpen }) => {
-  const { title, note, to, href, onSelect } = item;
+  const { title, note, to } = item;
   const content = (
     <>
       <Picture {...item} look={look} />
@@ -33,7 +26,7 @@ const Entry = ({ item, look, onOpen }) => {
         <b>{title}</b>
         {note && <span>{note}</span>}
       </span>
-      {look === "rows" && <Icon name={rowIcon(item)} />}
+      {look === "rows" && <Icon name={to ? "arrowRight" : "plus"} />}
     </>
   );
 
@@ -44,22 +37,15 @@ const Entry = ({ item, look, onOpen }) => {
       </Link>
     );
   }
-  if (href) {
-    return (
-      <a href={href} target="_blank" rel="noreferrer">
-        {content}
-      </a>
-    );
-  }
   return (
-    <button type="button" aria-haspopup={onSelect ? undefined : "dialog"} onClick={onSelect ?? onOpen}>
+    <button type="button" aria-haspopup="dialog" onClick={onOpen}>
       {content}
     </button>
   );
 };
 
 /**
- * Phones only; larger screens show `children` instead. Each item opens in a sheet, unless it has its own `to` (a page), `href` (another site) or `onSelect`. `look` is "rows" or "tiles" (two across). Past `limit`, the rest wait behind a button.
+ * Phones only; larger screens show `children` instead. Each item opens in a sheet, unless it has its own `to` (a page). `look` is "rows" or "tiles" (two across). Past `limit`, the rest wait behind a button.
  */
 const PhoneList = ({ items, look = "rows", limit = Infinity, renderSheet = plainText, children = null }) => {
   const phone = useMediaQuery(PHONE);

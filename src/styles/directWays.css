@@ -1,0 +1,368 @@
+/* Or go direct: an envelope with the email address, and a tile for each other place */
+.ways {
+  display: grid;
+  grid-template: repeat(2, 212px) / minmax(0, 1.5fr) repeat(2, minmax(0, 0.5fr));
+  gap: 14px;
+  margin-top: 40px;
+}
+
+/* The envelope */
+.mail {
+  grid-row: span 2;
+  padding: 12px;
+  border: 0;
+  border-radius: 28px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--accent) 0 18px,
+    #fff 18px 32px,
+    var(--sun) 32px 50px,
+    #fff 50px 64px
+  );
+  color: var(--ink);
+  text-align: left;
+  container-type: inline-size;
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s;
+}
+
+.mail__paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 26px;
+  height: 100%;
+  padding: 34px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.mail__address small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 20px;
+}
+
+.mail__address b {
+  font: 700 clamp(22px, 6.6cqi, 48px) / 1.15 var(--display);
+  letter-spacing: -0.03em;
+}
+
+/* The stamp. The mask bites small holes out of its white edge; its sides are whole numbers of holes. */
+.mail__stamp {
+  position: absolute;
+  top: 26px;
+  right: 28px;
+  filter: drop-shadow(0 3px 7px rgba(20, 30, 60, 0.32));
+  transform: rotate(3deg);
+}
+
+.mail__stamp > span {
+  --holes:
+    linear-gradient(#000 0 0) center / calc(100% - 12px) calc(100% - 12px) no-repeat,
+    radial-gradient(circle, transparent 3.6px, #000 4.1px) -6px -6px / 12px 12px;
+
+  position: relative;
+  display: block;
+  width: 132px;
+  height: 156px;
+  overflow: hidden;
+  border: 12px solid #fff;
+  background: var(--sun);
+  -webkit-mask: var(--holes);
+  mask: var(--holes);
+}
+
+.mail__stamp img {
+  position: absolute;
+  top: 10px;
+  left: -32%;
+  width: 164%;
+  max-width: none;
+}
+
+/* The postmark */
+.mail__mark {
+  position: absolute;
+  top: 78px;
+  right: 116px;
+  display: grid;
+  place-content: center;
+  width: 108px;
+  height: 108px;
+  border: 3px solid var(--accent-deep);
+  border-radius: 50%;
+  color: var(--accent-deep);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  outline: 1.5px solid var(--accent-deep);
+  outline-offset: -9px;
+  transform: rotate(-14deg);
+}
+
+.mail__mark b {
+  font: 800 19px/1.1 var(--display);
+}
+
+/* Pressing the envelope stamps it once more */
+.mail.is-copied .mail__mark {
+  animation: postmark 0.45s var(--ease);
+}
+
+@keyframes postmark {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg) scale(1.9);
+  }
+}
+
+/* The other places */
+.way {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 20px 22px;
+  border-radius: 28px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.way--linkedin {
+  background: #0a66c2;
+}
+
+.way--github {
+  background: var(--ink);
+}
+
+.way--resume {
+  grid-column: 2 / span 2;
+  background: #bfe6e8;
+  color: var(--ink);
+}
+
+.way__name {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font: 700 25px/1.1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.way__art {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  transition: transform 0.45s var(--ease);
+}
+
+.way__art svg {
+  display: block;
+  width: 68px;
+  height: 68px;
+}
+
+.way--resume .way__art {
+  top: 26px;
+  right: 76px;
+  left: auto;
+  width: min(210px, 52%);
+}
+
+.way__page {
+  display: grid;
+  gap: 11px;
+  height: 230px;
+  align-content: start;
+  padding: 20px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 14px 30px rgba(7, 71, 79, 0.25);
+  transform: rotate(4deg);
+}
+
+.way__page b {
+  font: 700 19px/1 var(--display);
+}
+
+.way__page i {
+  height: 7px;
+  border-radius: 7px;
+  background: #d9e2e4;
+}
+
+.way__page i:nth-of-type(1) {
+  width: 55%;
+  background: var(--accent);
+}
+
+.way__page i:last-child {
+  width: 76%;
+}
+
+@media (hover: hover) {
+  .mail:hover {
+    box-shadow: 0 22px 44px rgba(20, 40, 90, 0.2);
+    transform: translateY(-5px) rotate(-0.6deg);
+  }
+
+  .way:hover .way__art {
+    transform: scale(1.12) rotate(-5deg);
+  }
+
+  .way--resume:hover .way__art {
+    transform: translateY(-14px);
+  }
+}
+
+@media (max-width: 1099px) {
+  .ways {
+    grid-template: 330px 170px / repeat(3, minmax(0, 1fr));
+  }
+
+  .mail {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+
+  .way--resume {
+    grid-column: auto;
+  }
+
+  .way--resume .way__art {
+    top: 20px;
+    right: 20px;
+    width: 54%;
+  }
+
+  .way__page {
+    gap: 8px;
+    height: 94px;
+    padding: 13px;
+  }
+
+  .way__page b {
+    font-size: 14px;
+  }
+
+  .way__page i {
+    height: 5px;
+  }
+}
+
+/* Phones: the envelope, then three tiles like apps */
+@media (max-width: 760px) {
+  .ways {
+    grid-template: 268px 124px / repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  .mail {
+    padding: 9px;
+    border-radius: 24px;
+  }
+
+  .mail__paper {
+    gap: 16px;
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .mail__address small {
+    font-size: 17px;
+  }
+
+  .mail__address b {
+    font-size: clamp(20px, 8cqi, 34px);
+  }
+
+  .mail__stamp {
+    top: 16px;
+    right: 18px;
+  }
+
+  .mail__stamp > span {
+    width: 96px;
+    height: 108px;
+    border-width: 9px;
+  }
+
+  .mail__mark {
+    top: 40px;
+    right: 88px;
+    width: 86px;
+    height: 86px;
+    font-size: 12px;
+    outline-offset: -8px;
+  }
+
+  .mail__mark b {
+    font-size: 15px;
+  }
+
+  .way {
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  .way__name {
+    font-size: clamp(16px, 4.7vw, 19px);
+  }
+
+  .way__name .icon {
+    display: none;
+  }
+
+  .way__art {
+    top: 16px;
+    left: 14px;
+  }
+
+  .way__art svg {
+    width: 42px;
+    height: 42px;
+  }
+
+  .way--resume .way__art {
+    top: 14px;
+    right: 14px;
+    width: 62%;
+  }
+
+  .way__page {
+    gap: 6px;
+    height: 74px;
+    padding: 9px;
+    border-radius: 7px;
+  }
+
+  .way__page b {
+    font-size: 10px;
+  }
+
+  .way__page i {
+    height: 4px;
+  }
+}
+
+@media (max-width: 350px) {
+  .ways {
+    grid-template-rows: 304px 124px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mail.is-copied .mail__mark {
+    animation: none;
+  }
+}
