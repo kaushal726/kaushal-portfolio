@@ -33,7 +33,7 @@ const Film = ({ film }) => {
           </button>
         </div>
       </div>
-      <ol className="film__parts">
+      <ol className="film__parts" style={{ "--parts": parts.length }}>
         {parts.map(({ at, title }, index) => (
           <li key={at}>
             <button type="button" aria-current={index === part ? "step" : undefined} onClick={() => goTo(index)}>

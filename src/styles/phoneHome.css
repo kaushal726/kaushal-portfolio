@@ -44,6 +44,11 @@
   margin: 38px calc(var(--side) * -1) 0;
 }
 
+.phone .main-work {
+  height: auto;
+  margin-top: 24px;
+}
+
 .phone__facts {
   display: grid;
   gap: 26px;
@@ -78,7 +83,7 @@
 
 .phone__clock span {
   color: var(--accent-deep);
-  font-size: 8.500vw;
+  font-size: 8.5vw;
   line-height: 0.9;
   letter-spacing: -0.03em;
 }

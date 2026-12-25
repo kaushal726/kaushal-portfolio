@@ -1,0 +1,72 @@
+/* Database migrations */
+.migration .work__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.migration__change {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-bottom: 0.6em;
+  font-weight: 600;
+}
+
+.migration__change svg {
+  color: var(--sun);
+}
+
+.migration code {
+  font-size: max(15px, 0.85em);
+}
+
+.migration table {
+  width: 100%;
+  border-radius: 1.2em;
+  border-spacing: 0;
+  background: var(--tone-soft);
+  overflow: hidden;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.migration :is(th, td) {
+  height: 2.4em;
+  padding: 0 1em;
+  border-top: 1px solid var(--tone-line);
+}
+
+.migration th {
+  border-top: 0;
+  color: var(--tone-tint);
+  font-size: max(14px, 0.8em);
+  font-weight: 600;
+}
+
+.migration :is(th, td):last-child {
+  opacity: 0;
+  transform: translateX(1.4em);
+  transition:
+    opacity 0.35s,
+    transform 0.45s var(--ease),
+    background 0.35s;
+}
+
+.migration .has-column :is(th, td):last-child {
+  background: var(--sun);
+  color: var(--ink);
+  opacity: 1;
+  transform: none;
+}
+
+.migration b {
+  animation: migration-fill 0.35s var(--ease);
+}
+
+@keyframes migration-fill {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+}

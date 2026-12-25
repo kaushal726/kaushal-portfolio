@@ -15,14 +15,14 @@ const middle = ({ offsetLeft, offsetWidth }) => offsetLeft + offsetWidth / 2;
 /**
  * A row of slides to swipe, and a strip of their names that moves along with it.
  * Each slide and name gets `--away`: 0 in the middle, 1 when it is one place to the right. The strip can be dragged too.
- * `open` changes only once the slides rest: a render in between makes the browser stop them halfway.
+ * It begins at `start`. `open` changes only once the slides rest: a render in between makes the browser stop them halfway.
  */
-export function useReel(count) {
+export function useReel(count, start = 0) {
   const slidesRef = useRef(null);
   const namesRef = useRef(null);
   const settlingRef = useRef(null); // where the slides go after the strip is let go
   const goalRef = useRef(null); // the slide that was asked for, until it is there
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(start);
 
   const slideWidth = () => {
     const [first, second] = slidesRef.current.children;
@@ -76,6 +76,7 @@ export function useReel(count) {
     };
     const observer = new ResizeObserver(place);
 
+    slides.scrollTo({ left: start * slideWidth(), behavior: "instant" });
     observer.observe(slides);
     slides.addEventListener("scroll", onScroll, { passive: true });
     slides.addEventListener("pointerdown", snap);
@@ -88,7 +89,7 @@ export function useReel(count) {
       slides.removeEventListener("pointerdown", snap);
       TOUCHES.forEach((type) => slides.removeEventListener(type, onTouch));
     };
-  }, [count]);
+  }, [count, start]);
 
   const onPointerDown = (event) => {
     const strip = event.currentTarget;

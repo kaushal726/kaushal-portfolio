@@ -126,7 +126,13 @@
   padding: 24px;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.28s var(--ease), visibility 0.28s;
+  transition:
+    opacity 0.28s var(--ease),
+    visibility 0.28s;
+}
+
+.me__pane--work {
+  padding: 10px;
 }
 
 .me__pane--on {
@@ -236,7 +242,7 @@
 /* Keep in step with CAN_PIN in lib/media.js */
 @media (min-width: 1001px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   .me {
-    height: 400vh;
+    height: 460vh;
     padding: 0;
   }
 
@@ -255,11 +261,11 @@
   }
 
   .me__stage {
-    height: min(560px, 62vh);
+    height: min(600px, 64vh);
   }
 
   .me__step button {
-    min-height: 54px;
+    min-height: clamp(44px, 6vh, 54px);
   }
 }
 

@@ -1,0 +1,225 @@
+/* The end of the Projects page: the companies and a hello, side by side */
+.work-ending {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.work-ending .panel {
+  min-height: 460px;
+  padding: 52px;
+}
+
+.work-ending .title {
+  font-size: clamp(34px, 3.4vw, 50px);
+}
+
+/* The companies */
+.past {
+  --tint: #dfeafd;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: 36px;
+}
+
+.past__words {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  justify-content: space-between;
+}
+
+.past ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.past li + li {
+  border-top: 1.5px solid rgba(20, 20, 26, 0.14);
+}
+
+.past a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 13px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.past b {
+  font: 700 27px/1.15 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.past a span {
+  grid-row: 2;
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
+.past .icon {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  transition: transform 0.3s var(--ease);
+}
+
+/* Screens of the real products, running off the edge of the panel */
+.past__screens {
+  position: relative;
+}
+
+.past__screens img {
+  position: absolute;
+  display: block;
+  border: solid #17171d;
+  background: #17171d;
+  box-shadow: 0 22px 44px rgba(16, 32, 70, 0.3);
+  transition: transform 0.6s var(--ease);
+}
+
+.past__laptop {
+  top: 8px;
+  left: 6%;
+  width: 560px;
+  max-width: none;
+  border-width: 11px;
+  border-radius: 18px;
+  transform: rotate(-5deg);
+}
+
+.past__phone {
+  top: 96px;
+  left: 0;
+  width: 196px;
+  border-width: 7px;
+  border-radius: 30px;
+  transform: rotate(6deg);
+}
+
+/* The hello */
+.hello {
+  --tint: var(--sun);
+
+  display: flex;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.hello__words {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 58%;
+}
+
+.hello__photo {
+  position: absolute;
+  right: 0;
+  bottom: -46px;
+  width: min(56%, 340px);
+  transition: transform 0.6s var(--ease);
+}
+
+.hello__photo img {
+  width: 100%;
+}
+
+@media (hover: hover) {
+  .past a:hover .icon {
+    transform: translateX(6px);
+  }
+
+  .past:hover .past__laptop {
+    transform: translate(12px, -10px) rotate(-3deg);
+  }
+
+  .past:hover .past__phone {
+    transform: translate(-12px, -14px) rotate(3deg);
+  }
+
+  .hello:hover .hello__photo {
+    transform: translateY(-14px);
+  }
+}
+
+/* Tablets: the hello turns into a strip under the companies */
+@media (max-width: 1099px) {
+  .work-ending {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work-ending .panel {
+    padding: 44px var(--side);
+  }
+
+  .work-ending .hello {
+    min-height: 300px;
+  }
+
+  .hello__photo {
+    right: var(--side);
+    width: 250px;
+  }
+}
+
+/* Phones */
+@media (max-width: 760px) {
+  .work-ending .panel {
+    min-height: 0;
+    padding: 40px var(--side) 0;
+  }
+
+  .past {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .past__words {
+    gap: 14px;
+  }
+
+  .past__screens {
+    height: 190px;
+  }
+
+  .past__laptop {
+    left: 16%;
+    width: 330px;
+    border-width: 7px;
+    border-radius: 13px;
+  }
+
+  .past__phone {
+    top: 26px;
+    left: 4%;
+    width: 116px;
+    border-width: 5px;
+    border-radius: 20px;
+  }
+
+  .work-ending .hello {
+    min-height: 250px;
+    padding: 30px var(--side);
+  }
+
+  .hello__words {
+    width: 62%;
+  }
+
+  .work-ending .hello .title {
+    font-size: 30px;
+  }
+
+  .hello__photo {
+    right: 0;
+    bottom: -30px;
+    width: 47%;
+    max-width: 210px;
+  }
+}

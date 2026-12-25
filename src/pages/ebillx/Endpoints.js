@@ -7,8 +7,8 @@ const Endpoints = () => {
 
   return (
     <section id="endpoints" className="panel">
-      <Heading>Ninety endpoints</Heading>
-      <div className="methods" role="img" aria-label="47 GET, 26 POST, 9 PUT or PATCH and 8 DELETE">
+      <Heading>Ninety-two endpoints</Heading>
+      <div className="methods" role="img" aria-label="48 GET, 26 POST, 9 PUT or PATCH and 9 DELETE">
         {methodCounts.map(({ method, count }) => (
           <span key={method} className={`methods__part method--${method}`} style={{ flexGrow: count }}>
             <b>{count}</b>

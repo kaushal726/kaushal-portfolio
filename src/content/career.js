@@ -1,3 +1,48 @@
+// `*words*` get a highlighter mark, for people who only skim. `story` is for the work that goes deepest.
+const offlineCheckIn = {
+  title: "Check-in that works without internet",
+  short: "Offline",
+  photo: "offline",
+  story: {
+    problem: "When a venue’s *internet goes down*, guests are still waiting at the gate.",
+    decision:
+      "One staff device keeps the list and the others talk to it directly over *WebRTC*. On their own, two phones could let the same guest in twice.",
+    failure:
+      "A lost connection is tried again every few seconds. A booking waits in a queue until *the server has saved it*.",
+  },
+  stack: ["WebRTC", "WebSocket", "IndexedDB", "Service worker"],
+};
+
+const changingQr = {
+  title: "A ticket that a screenshot can’t copy",
+  short: "Dynamic QR",
+  demo: "qr",
+  story: {
+    problem: "A normal entry QR is only a picture. *One screenshot*, and a friend can use the same ticket.",
+    decision:
+      "The phone makes a new code by itself every few seconds. Asking the server for each one would need signal, and this *works without it*.",
+    failure: "An *old code is refused* at the gate. Bookings from before the change still open with the code they had.",
+  },
+  stack: ["Java", "Spring Boot", "React", "TypeScript"],
+};
+
+const peakHours = {
+  title: "Hundreds of queries, now one",
+  short: "High load",
+  demo: "queries",
+  story: {
+    problem:
+      "At *peak hours* the bookings list asked the database for every guest separately, and two people could change one bill together.",
+    decision:
+      "*One query* reads all the guests. A row lock holds only the bill being changed, so every other table keeps working.",
+    failure: "If two people save at once, the second one waits. *No two bills* get the same number.",
+  },
+  stack: ["Java", "Spring Boot", "PostgreSQL"],
+};
+
+// Home shows these with a moving picture (pages/home/MainWork.js), and they come first in the work at Zillout.
+export const mainWork = [offlineCheckIn, changingQr, peakHours];
+
 // Where Kaushal has worked and what he built there. Each has one of: a `clip`, a film of the real thing (content/clips.js),
 // a `photo` that explains it (content/photos.js), or a `demo` to play with (pages/about/work).
 // Newest first. `tone` is the colour of the company's poster (styles/career.css).
@@ -7,119 +52,65 @@ export const jobs = [
     tone: "peacock",
     title: "Software Engineer",
     dates: "2025 to now",
-    text: "Zillout runs event and pub bookings, tables and bills for venues. The work covers the front end and the back end of all five apps: customer, admin, merchant, partner and marketing.",
+    text: "Events, tables, entry and billing for pubs and venues. Front end and back end, across all five apps.",
+    // Whole parts of the product, never one feature of a part: moving a table or splitting a bill belongs to the POS.
     builds: [
+      ...mainWork,
       {
-        title: "Running an event from start to end",
+        title: "Event management",
         short: "Events",
         clip: "event",
-        text: "Event setup, passes, tables, entry, billing and the final report, all in one flow.",
+        text: "An event with its passes, tables, prices and terms, created new or copied from an earlier one. A festival runs on *one pass that is scanned every night*.",
         stack: ["React", "TypeScript", "Java", "Spring Boot"],
       },
       {
-        title: "POS, billing and reports",
-        short: "POS and billing",
-        clip: "pos",
-        text: "Orders, bills, payments, printing and the day’s reports. React at the counter, Spring Boot and SQL behind it.",
-        stack: ["React", "TypeScript", "Spring Boot", "SQL"],
-      },
-      {
-        title: "Guests change seats, the bill follows",
-        short: "Seat move",
-        clip: "move",
-        text: "A whole party moves to another table, or only some of its items. The running order and the bill move with them.",
-        stack: ["React", "TypeScript", "Java", "Spring Boot"],
-      },
-      {
-        title: "One bill, many people paying",
-        short: "Split bills",
-        clip: "split",
-        text: "Split by item or by price. Each share has its own bill and its own payment, and the table closes after the last one.",
-        stack: ["React", "TypeScript", "Spring Boot"],
-      },
-      {
-        title: "Tickets for the kitchen and the bar",
-        short: "Kitchen tickets",
-        clip: "kitchen",
-        text: "One order, separate tickets. The food prints in the kitchen and the drinks print at the bar.",
-        stack: ["Java", "Spring Boot", "React"],
-      },
-      {
-        title: "Entry money you can spend inside",
-        short: "Cover",
-        demo: "cover",
-        text: "The cover paid at the door turns into credit for food and drinks. Orders come out of it first, and the guest pays only what is over.",
-        stack: ["React", "Spring Boot", "SQL"],
-      },
-      {
-        title: "Entry QR that keeps changing",
-        short: "Dynamic QR",
-        demo: "qr",
-        text: "A dynamic QR. The phone makes each new code by itself, even without signal, and the server checks it at the gate. An old screenshot fails.",
-        stack: ["Java", "Spring Boot", "React", "TypeScript"],
-      },
-      {
-        title: "Check-in without internet",
-        short: "No internet",
-        photo: "offline",
-        text: "Staff devices find each other over WebSocket and talk over WebRTC. Bookings wait in IndexedDB and go to the server later.",
-        stack: ["WebRTC", "WebSocket", "IndexedDB", "React"],
-      },
-      {
-        title: "Numbers a venue can act on",
-        short: "Analytics",
-        clip: "analytics",
-        text: "Who came, when it got busy and what sold. Chakra UI screens over SQL reports, plus work on how quickly they load.",
-        stack: ["React", "Chakra UI", "SQL"],
-      },
-      {
-        title: "Marketing that runs by itself",
-        short: "Marketing",
-        demo: "marketing",
-        text: "A venue picks who should hear from it and the message goes out to them. The work here was the screens and their speed.",
-        stack: ["React", "Chakra UI", "Spring Boot"],
-      },
-      {
-        title: "Picking a table on the floor plan",
+        title: "Table management",
         short: "Tables",
         clip: "booking",
-        text: "Guests see the venue’s real layout and tap the table they want. It also suggests one for the size of the group.",
-        stack: ["SVG", "React", "Spring Boot"],
+        text: "Each venue has its own floor plan, with sections, time slots and prices by table or by guest. Guests and staff use *the same plan*.",
+        stack: ["React", "SVG", "Spring Boot", "PostgreSQL"],
       },
       {
-        title: "Bills in their own design",
-        short: "Bill designs",
-        demo: "bill",
-        text: "A venue sends the bill it already likes. We mark where the numbers go, and the printer uses that one from then on.",
-        stack: ["Java", "Spring Boot", "React"],
+        title: "POS and billing",
+        short: "POS",
+        clip: "pos",
+        text: "*Everything that happens at a table*: orders, kitchen and bar tickets, changing tables, cover money, split bills, payments and the day’s report.",
+        stack: ["React", "TypeScript", "Spring Boot", "PostgreSQL"],
       },
       {
-        title: "One query instead of hundreds",
-        short: "One query",
-        demo: "queries",
-        text: "The staff list was asking the database about every guest separately, so a busy night meant hundreds of trips. Now it asks once for everyone.",
-        stack: ["Java", "Spring Boot", "SQL"],
+        title: "Database migrations",
+        short: "Migrations",
+        demo: "migration",
+        text: "*Around fifty database changes* so far: new tables, columns and indexes, each one a Liquibase changeset that runs the same way on every server. Old data sometimes has to move to the new design too.",
+        stack: ["Liquibase", "PostgreSQL", "Spring Boot"],
+      },
+      {
+        title: "Files, caching and background jobs",
+        short: "Infra",
+        photo: "edge",
+        text: "Photos and videos sit on S3 and reach people through CloudFront. When a venue changes a picture, *the old copy is cleared from the cache*. Video thumbnails are made in the background.",
+        stack: ["AWS S3", "CloudFront", "Spring Boot"],
       },
       {
         title: "Many web apps, one shared library",
         short: "Micro-frontends",
         photo: "monorepo",
-        text: "The website became separate apps in one repository, with one shared library. My part was moving screens across and many of the shared components.",
+        text: "The website became separate apps in one repository, with *one shared library*. My part was moving screens across and many of the shared components.",
         stack: ["Micro-frontends", "Monorepo", "React"],
       },
       {
-        title: "Cleaning up old code",
-        short: "Refactoring",
-        demo: "refactor",
-        text: "One cleanup took out 1,061 lines and put back 723, and the screens still did the same job.",
-        stack: ["Refactoring", "React", "TypeScript"],
+        title: "Reports and analytics",
+        short: "Analytics",
+        clip: "analytics",
+        text: "*Who came, when it got busy and what sold*. Chakra UI screens over SQL reports, plus work on how quickly they load.",
+        stack: ["React", "Chakra UI", "SQL"],
       },
       {
-        title: "One pass for a whole festival",
-        short: "Festival pass",
-        demo: "pass",
-        text: "Buy it once and get scanned in every night. The same night can’t be used twice.",
-        stack: ["React", "TypeScript", "Spring Boot"],
+        title: "Marketing campaigns",
+        short: "Marketing",
+        demo: "marketing",
+        text: "A venue picks who should hear from it and the message goes out to them. The work here was the screens and their speed.",
+        stack: ["React", "Chakra UI", "Spring Boot"],
       },
     ],
   },
@@ -167,14 +158,14 @@ export const jobs = [
       },
       {
         title: "Big screens, split into small apps",
-        short: "Small apps",
+        short: "Micro-frontends",
         demo: "screen",
         text: "Each feature is its own React app that plugs into the main one.",
         stack: ["Micro-frontends", "React", "JavaScript"],
       },
       {
-        title: "The services behind them",
-        short: "Services",
+        title: "Microservices behind the maps",
+        short: "Microservices",
         demo: "services",
         text: "Small services with REST APIs, and each one has a single job.",
         stack: ["Microservices", "REST APIs"],

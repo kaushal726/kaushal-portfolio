@@ -1,12 +1,11 @@
 import SiteFooter from "../../components/layout/SiteFooter";
-import CtaPanel from "../../components/ui/CtaPanel";
 import Heading from "../../components/ui/Heading";
 import WideOnly from "../../components/ui/WideOnly";
-import { jobsPath, routes } from "../../content/site";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import ArchitectureShelf from "./ArchitectureShelf";
 import EbillxDeck from "./EbillxDeck";
 import EbillxHero from "./EbillxHero";
+import WorkEnding from "./WorkEnding";
 import "../../styles/work.css";
 
 const principles = [
@@ -49,10 +48,7 @@ const WorkPage = () => {
       <WideOnly>
         <Principles />
       </WideOnly>
-      <CtaPanel to={jobsPath}>Where I’ve worked</CtaPanel>
-      <CtaPanel to={routes.contact} wash="blush">
-        Need someone who thinks like this?
-      </CtaPanel>
+      <WorkEnding />
       <SiteFooter />
     </>
   );

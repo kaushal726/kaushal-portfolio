@@ -1,5 +1,6 @@
 import ButtonLink from "../../../components/ui/ButtonLink";
 import { links } from "../../../content/site";
+import MainWork from "../MainWork";
 
 const facts = [
   { label: "Enthusiast", text: "AI engineering, my main focus after work." },
@@ -10,6 +11,7 @@ const facts = [
 const PhoneAbout = () => (
   <section id="about-me" className="panel panel--mist phone">
     <h2>A little about me</h2>
+    <MainWork />
     <dl className="phone__facts">
       {facts.map(({ label, text }) => (
         <div key={label}>

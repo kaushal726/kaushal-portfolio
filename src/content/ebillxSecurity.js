@@ -4,9 +4,9 @@ export const attacks = [
     name: "Password guessing",
     icon: "key",
     request: "POST /api/auth/login\n{ password: \"eleventh guess\" }",
-    answer: "Too many attempts. Please try again later.",
+    answer: "Too many tries. Please wait 15 minutes.",
     defence: [
-      "10 tries in 15 minutes for each address",
+      "Ten wrong tries in 15 minutes for each email and address",
       "Passwords are stored as bcrypt hashes, never as text",
       "A wrong email and a wrong password get the same reply",
     ],
@@ -15,7 +15,7 @@ export const attacks = [
     name: "Code guessing",
     icon: "lookup",
     request: "POST /api/auth/forgot-password/reset\n{ otp: \"123456\" }",
-    answer: "Too many incorrect attempts. Please request a new code.",
+    answer: "This code is wrong or has expired. Check it, or ask for a new one.",
     defence: [
       "Six digits from a cryptographic random source",
       "Five tries, ten minutes, then the code is dead",
@@ -29,15 +29,15 @@ export const attacks = [
     answer: "\"\"",
     defence: [
       "The token sits in an httpOnly cookie, so scripts can’t read it",
-      "It only travels over HTTPS",
       "It is signed, so changing one character makes it invalid",
+      "A new password signs out every device at once",
     ],
   },
   {
     name: "An unknown website",
     icon: "plug",
     request: "POST /api/sale/create\nOrigin: https://not-ebillx.com",
-    answer: "Origin https://not-ebillx.com not allowed by CORS",
+    answer: "Origin not allowed",
     defence: [
       "Only listed websites may call the API from a browser",
       "Others are refused before any route runs",
@@ -69,11 +69,11 @@ export const attacks = [
   {
     name: "Too many requests",
     icon: "wave",
-    request: "GET /api/products/search\n// request 251 in one minute",
-    answer: "Too many requests, please try again later.",
+    request: "GET /api/products/search\n// request 301 in one minute",
+    answer: "Too many tries. Please wait 40 seconds.",
     defence: [
-      "250 requests a minute for each address",
-      "The limit runs first, before sign-in or the database",
+      "300 requests a minute for each login, because many shops can share one address",
+      "The limit runs before sign-in or the database",
       "JSON bodies over 100 KB are refused",
     ],
   },
@@ -83,8 +83,8 @@ export const attacks = [
     request: "POST /api/products/import\nfile: invoice.exe",
     answer: "Only Excel files (.xlsx, .xls) are allowed",
     defence: [
-      "Excel only, up to 5 MB",
-      "The file stays in memory and is never written to the disk",
+      "Excel only, up to 2 MB and 2,000 rows",
+      "It is read in its own thread, with a time and a memory limit",
       "Rows are validated before the first one is saved",
     ],
   },
@@ -92,9 +92,9 @@ export const attacks = [
 
 export const databaseGuards = [
   {
-    title: "One way in",
-    icon: "key",
-    text: "The browser never talks to the database. Only the API does, and its connection string stays out of the code.",
+    title: "No bill saved twice",
+    icon: "loop",
+    text: "If the internet drops after a bill is saved, the screen sends the same request again and gets the first bill back.",
   },
   {
     title: "Every shop in its own lane",
@@ -104,7 +104,7 @@ export const databaseGuards = [
   {
     title: "No half-saved money",
     icon: "database",
-    text: "Seven write paths run in transactions. If any step fails, MongoDB puts everything back.",
+    text: "Every write that touches money or stock runs in a transaction. If any step fails, MongoDB puts everything back.",
   },
   {
     title: "Rules the code can’t skip",
@@ -126,8 +126,8 @@ export const databaseGuards = [
 // Missing features only. Never list an exact weakness here: the demo is live.
 export const notBuiltYet = [
   { title: "Two-step sign-in", text: "Today it is an email and a strong password." },
-  { title: "Sign out everywhere", text: "A login lasts five days. It can’t be ended early on another device." },
+  { title: "A list of devices", text: "A new password signs out every device. Signing out just one of them isn’t there yet." },
   { title: "Staff logins and roles", text: "One shop has one login. A cashier should see less than the owner." },
   { title: "A record of who did what", text: "Stock movements are logged. Sign-ins and edits are not." },
-  { title: "Automated tests", text: "The money rules should be tested on every push, along with package updates." },
+  { title: "Tests on every push", text: "138 tests check the bills, the dues and the limits. I start them by hand today." },
 ];

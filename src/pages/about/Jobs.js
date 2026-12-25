@@ -1,42 +1,52 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import Heading from "../../components/ui/Heading";
 import { jobs } from "../../content/career";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
-import { useStack } from "../../hooks/useStack";
 import { PHONE } from "../../lib/media";
 import ProjectCard from "./ProjectCard";
 import ProjectReel from "./ProjectReel";
 import "../../styles/career.css";
 
-/** One company on a whole screen, in one colour. */
-const Poster = ({ company, tone, title, dates, text, children }) => (
-  <article className={`poster poster--${tone}`}>
-    <header className="poster__head">
-      <h3>{company}</h3>
-      <div>
-        <p className="poster__role">
-          {title}, {dates}
-        </p>
-        <p className="poster__text">{text}</p>
-      </div>
-    </header>
-    {children}
-  </article>
-);
-
+/**
+ * Every company in one poster. Press a name: its work opens in the same place, and the poster takes its colour.
+ * A link can bring `state.project`, the short name of the project to open first.
+ */
 const Jobs = () => {
   const Projects = useMediaQuery(PHONE) ? ProjectReel : ProjectCard;
-  const [touched, setTouched] = useState(false);
-  const stackRef = useStack();
+  const asked = useLocation().state?.project;
+  const placeOf = (builds) => builds.findIndex(({ short }) => short === asked);
+  const [open, setOpen] = useState(() =>
+    Math.max(
+      0,
+      jobs.findIndex(({ builds }) => placeOf(builds) >= 0)
+    )
+  );
+  const [touched, setTouched] = useState(Boolean(asked));
+  const { company, tone, title, text, builds } = jobs[open];
 
   return (
-    <section ref={stackRef} id="jobs" className="posters">
-      {jobs.map(({ builds, ...job }, index) => (
-        <Poster key={job.company} {...job}>
-          {index === 0 && <Heading>Where I’ve worked</Heading>}
-          <Projects builds={builds} hinting={index === 0 && !touched} onTouch={() => setTouched(true)} />
-        </Poster>
-      ))}
+    <section id="jobs" className={`poster poster--${tone}`}>
+      <Heading>Where I’ve worked</Heading>
+      <div className="poster__companies" role="group" aria-label="Companies">
+        {jobs.map((job, index) => (
+          <button key={job.company} type="button" aria-pressed={index === open} onClick={() => setOpen(index)}>
+            <b>{job.company}</b>
+            <span>{job.dates}</span>
+          </button>
+        ))}
+      </div>
+      <div key={company} className="poster__about" aria-live="polite">
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </div>
+      <Projects
+        key={`${company} work`}
+        builds={builds}
+        start={Math.max(0, placeOf(builds))}
+        hinting={open === 0 && !touched}
+        onTouch={() => setTouched(true)}
+      />
     </section>
   );
 };

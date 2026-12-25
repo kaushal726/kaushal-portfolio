@@ -15,7 +15,7 @@ const Collections = () => {
 
   return (
     <section id="database" className="panel panel--lilac">
-      <Heading>Fifteen collections</Heading>
+      <Heading>Seventeen collections</Heading>
       <p className="lead">Pick one. Blue is what it points to, yellow is what points back at it.</p>
       <div className="collections">
         <div className="collections__grid">
@@ -44,7 +44,6 @@ const Collections = () => {
               </li>
             ))}
           </ul>
-          {!selected.indexes.length && <p>None yet. Shop and date is the next one to add.</p>}
         </div>
       </div>
       <IndexCost />

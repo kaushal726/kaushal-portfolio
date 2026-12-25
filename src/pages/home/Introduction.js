@@ -2,6 +2,7 @@ import { forwardRef } from "react";
 import { bio, roleLine, work } from "../../content/profile";
 import { jobsPath, links } from "../../content/site";
 import ButtonLink from "../../components/ui/ButtonLink";
+import Marked from "../../components/ui/Marked";
 import Portrait from "../../components/ui/Portrait";
 import SkillRows from "./SkillRows";
 
@@ -16,8 +17,12 @@ const Introduction = forwardRef((_, ref) => (
       </div>
     </div>
     <div className="intro__text">
-      <p>{bio}</p>
-      <p>{work}</p>
+      <p>
+        <Marked>{bio}</Marked>
+      </p>
+      <p>
+        <Marked>{work}</Marked>
+      </p>
     </div>
     <div className="row intro__actions">
       <ButtonLink href={links.resume} icon="arrowOut">

@@ -204,3 +204,12 @@
     height: 40px;
   }
 }
+
+/* The smallest phones: a name of two words stays on one line. */
+@media (max-width: 350px) {
+  .key {
+    font-size: 13px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+}

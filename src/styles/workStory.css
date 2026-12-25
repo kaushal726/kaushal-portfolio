@@ -1,0 +1,29 @@
+/* Problem, decision, and what happens when it fails */
+.work-story {
+  display: grid;
+  gap: 14px;
+}
+
+.poster__story .work-story {
+  font-size: 17px;
+  line-height: 1.42;
+}
+
+.work-story dt {
+  margin-bottom: 2px;
+  color: var(--accent-deep);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.work-story dd {
+  margin: 0;
+}
+
+.reel .work-story {
+  margin-top: 10px;
+}
+
+.on-dark .work-story dt {
+  color: var(--tone-tint);
+}

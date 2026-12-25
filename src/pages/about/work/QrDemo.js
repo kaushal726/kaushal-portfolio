@@ -1,18 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
-import { QR_SIZE, qrPath } from "./fakeQr";
+import { useEffect, useState } from "react";
+import Qr from "./Qr";
 import "../../../styles/work/qr.css";
 
 const LIFE = 5000; // how long one code lasts here
-const viewBox = `0 0 ${QR_SIZE} ${QR_SIZE}`;
-
-const Qr = ({ code }) => {
-  const path = useMemo(() => qrPath(code), [code]);
-  return (
-    <svg viewBox={viewBox} shapeRendering="crispEdges" aria-hidden="true">
-      <path d={path} />
-    </svg>
-  );
-};
 
 const READY = "ready";
 const SAVED = "saved";
@@ -51,7 +41,7 @@ const QrDemo = () => {
       <div className="qr__table">
         <div className="qr__ticket">
           <p>
-            <b>Saturday night</b>
+            <b>Event pass</b>
             Entry for 2
           </p>
           <div className="qr__code">

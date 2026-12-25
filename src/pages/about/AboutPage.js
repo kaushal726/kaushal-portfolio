@@ -2,6 +2,7 @@ import PageHero from "../../components/layout/PageHero";
 import SiteFooter from "../../components/layout/SiteFooter";
 import ButtonLink from "../../components/ui/ButtonLink";
 import Heading from "../../components/ui/Heading";
+import Marked from "../../components/ui/Marked";
 import Portrait from "../../components/ui/Portrait";
 import { bio } from "../../content/profile";
 import { jobsPath, links } from "../../content/site";
@@ -22,9 +23,11 @@ const AboutPage = () => {
         <div className="about-hero">
           <div>
             <Heading as="h1" className="display">
-              I like owning the whole thing.
+              I like owning the whole system.
             </Heading>
-            <p className="lead">{bio}</p>
+            <p className="lead">
+              <Marked>{bio}</Marked>
+            </p>
             <div className="row about-hero__actions">
               <ButtonLink href={links.resume} icon="arrowOut">
                 Read my resume

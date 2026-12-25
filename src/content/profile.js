@@ -3,12 +3,16 @@ import map from "../assets/road/map.jpg";
 import night from "../assets/road/night.jpg";
 import venue from "../assets/road/venue.jpg";
 
-// The systems come first. Never “I built…”, and never when he moved from one company to the next.
+// First who he is, then the work, in plain words: no scenes and no stories. Never “I built…”, and never when he moved from one company to the next.
 export const bio =
-  "Offline check-in over WebRTC. Entry QRs that keep changing. Micro-frontends, microservices and a modular monolith. This is the kind of work I like most.";
+  "I’m a full-stack engineer, working since 2022 across the front end, the back end and the database. Most of my work is on systems that have to *stay fast and correct at peak hours*, so offline sync, heavy load, migrations and clean architecture are a big part of it. I like to stay with a feature *from the first idea to the release*, and the fixes after it.";
 
 export const work =
-  "At Zillout it is React, Java and Spring Boot across five apps, from POS and split billing to seat maps. At MapmyIndia it was React and Angular, for maps and an AI vision app. After hours it is Cloudflare Workers, local-first apps and AI.";
+  "At Zillout I work on event and table management, POS, *offline check-in and dynamic QR*, on the front end and the back end. At MapmyIndia it was maps, microservices and an AI vision app. Outside work I’m *learning AI engineering*, and I keep public notes of what I learn.";
+
+// The same thing in one breath, for phones.
+export const shortBio =
+  "I work on systems that have to *stay fast and correct at peak hours*, from the screen to the database.";
 
 export const roleLine = "Full-stack and DevOps engineer, AI engineering enthusiast";
 
@@ -75,7 +79,7 @@ export const road = [
   {
     when: "2025 to now",
     title: "Front end and back end at Zillout",
-    text: "Offline check-in, dynamic QR, split billing and seat maps, in React and Spring Boot.",
+    text: "Event and table management, POS, offline check-in and dynamic QR, in React and Spring Boot.",
     photo: venue,
     alt: "A venue's floor plan in the Zillout booking page",
   },

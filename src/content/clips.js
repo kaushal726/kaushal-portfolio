@@ -6,24 +6,12 @@ import bookingPoster from "../assets/clips/booking.jpg";
 import booking from "../assets/clips/booking.mp4";
 import eventPoster from "../assets/clips/event.jpg";
 import event from "../assets/clips/event.mp4";
-import kitchenPhonePoster from "../assets/clips/kitchen-phone.jpg";
-import kitchenPhone from "../assets/clips/kitchen-phone.mp4";
-import kitchenPoster from "../assets/clips/kitchen.jpg";
-import kitchen from "../assets/clips/kitchen.mp4";
 import mapPoster from "../assets/clips/map.jpg";
 import map from "../assets/clips/map.mp4";
-import movePhonePoster from "../assets/clips/move-phone.jpg";
-import movePhone from "../assets/clips/move-phone.mp4";
-import movePoster from "../assets/clips/move.jpg";
-import move from "../assets/clips/move.mp4";
 import posPhonePoster from "../assets/clips/pos-phone.jpg";
 import posPhone from "../assets/clips/pos-phone.mp4";
 import posPoster from "../assets/clips/pos.jpg";
 import pos from "../assets/clips/pos.mp4";
-import splitPhonePoster from "../assets/clips/split-phone.jpg";
-import splitPhone from "../assets/clips/split-phone.mp4";
-import splitPoster from "../assets/clips/split.jpg";
-import split from "../assets/clips/split.mp4";
 import visionPoster from "../assets/clips/vision.jpg";
 import vision from "../assets/clips/vision.mp4";
 
@@ -70,29 +58,13 @@ export const clips = {
       { at: 10.5, title: "Which table", focus: { x: 40, y: 42, zoom: 1.3 } },
     ],
   },
+  // Everything that happens at a table is one film.
   pos: staffApp({
-    label: "Taking an order at a table, placing it, and finding it in the day’s report",
-    titles: ["Take the order", "It joins the bill", "The report adds up"],
-    laptop: { src: pos, poster: posPoster, starts: [0, 10.9, 14] },
-    phone: { src: posPhone, poster: posPhonePoster, starts: [0, 13.3, 16.5] },
-  }),
-  move: staffApp({
-    label: "Moving an order from table D1 to table T17",
-    titles: ["Pick the order", "Pick the new table", "Say why"],
-    laptop: { src: move, poster: movePoster, starts: [0, 1.9, 7.9] },
-    phone: { src: movePhone, poster: movePhonePoster, starts: [0, 3.5, 9.6] },
-  }),
-  split: staffApp({
-    label: "Splitting one bill between two people, item by item",
-    titles: ["One bill", "Tick what each had", "Each gets a bill"],
-    laptop: { src: split, poster: splitPoster, starts: [0, 2.1, 13.8] },
-    phone: { src: splitPhone, poster: splitPhonePoster, starts: [0, 2.1, 14.9] },
-  }),
-  kitchen: staffApp({
-    label: "The printers of a venue: one for the kitchen, one for the bar, one for the bills",
-    titles: ["Food to the kitchen", "Drinks to the bar", "Bills at the counter"],
-    laptop: { src: kitchen, poster: kitchenPoster, starts: [0, 3, 6.6] },
-    phone: { src: kitchenPhone, poster: kitchenPhonePoster, starts: [0, 2.7, 6.2] },
+    label:
+      "One table’s evening in the POS: the order, the kitchen printer, a move to another table, a split bill and the day’s report",
+    titles: ["Take the order", "Tell the kitchen", "Change the table", "Split the bill", "Close the day"],
+    laptop: { src: pos, poster: posPoster, starts: [0, 14, 20.6, 40, 61.8] },
+    phone: { src: posPhone, poster: posPhonePoster, starts: [0, 16.5, 22.7, 43.7, 64.4] },
   }),
   analytics: staffApp({
     label: "A venue’s sales for the week, what sold, and when it was busy",

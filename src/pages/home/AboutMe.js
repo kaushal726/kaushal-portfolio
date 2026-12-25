@@ -85,7 +85,7 @@ const AboutMe = () => {
         <div className="me__columns">
           <div>
             <p className="me__lead">
-              What I’m into, what I share, and how I work.
+              My work, what I’m into, and how I think.
             </p>
             {steps.map((step, index) => (
               <div key={step.title} className={`me__step ${index === active ? "me__step--on" : ""}`}>

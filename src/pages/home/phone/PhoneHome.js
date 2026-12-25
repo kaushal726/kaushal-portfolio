@@ -9,8 +9,8 @@ import "../../../styles/phoneHome.css";
 const PhoneHome = forwardRef((_, ref) => (
   <>
     <PhoneIntro ref={ref} />
-    <ArchitectureDrawer />
     <PhoneAbout />
+    <ArchitectureDrawer />
     <PhoneNow />
   </>
 ));

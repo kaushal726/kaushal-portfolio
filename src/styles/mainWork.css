@@ -1,0 +1,347 @@
+/* The main pieces of work: coloured tiles whose pictures move once.
+   Every animation ends in the plain state, so it also looks right standing still. */
+.main-work {
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+}
+
+.main-work__tiles {
+  display: grid;
+  gap: 10px;
+  height: 100%;
+}
+
+.work-tile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44%;
+  min-height: 156px;
+  overflow: hidden;
+  border-radius: 24px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.work-tile--ticket {
+  background: #07474f;
+  color: #fff;
+}
+
+.work-tile--devices {
+  background: #feeef3; /* the ground of its photo */
+}
+
+.work-tile--queries {
+  background: var(--sun);
+}
+
+.work-tile__words {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  order: -1;
+  justify-content: space-between;
+  padding: 16px 0 16px 18px;
+}
+
+.work-tile__words small {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.work-tile__words b {
+  display: block;
+  font: 700 21px/1.12 var(--display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.work-tile__go {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--accent-deep);
+  transition: transform 0.3s var(--ease);
+}
+
+.work-tile__art {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  font-size: clamp(8px, 2.95cqi, 11px);
+  transition: transform 0.5s var(--ease);
+}
+
+@media (hover: hover) {
+  .work-tile:hover .work-tile__go {
+    transform: translateX(5px);
+  }
+
+  .work-tile:hover .work-tile__art {
+    transform: scale(1.05);
+  }
+}
+
+/* The ticket and its screenshot */
+.art-ticket {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.art-ticket svg {
+  display: block;
+  width: 100%;
+}
+
+.art-ticket__pass {
+  position: relative;
+  width: 9.6em;
+  padding: 0.8em;
+  border-radius: 1em;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 0.6em 2em rgba(0, 0, 0, 0.35);
+  transform: translateX(-2.6em) rotate(-4deg);
+}
+
+.art-ticket__pass p {
+  margin-bottom: 0.4em;
+  font: 700 1.25em/1.1 var(--display);
+}
+
+.art-ticket__code {
+  position: relative;
+}
+
+.art-ticket__new {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+}
+
+.art-ticket__copy {
+  position: absolute;
+  top: calc(50% - 3em);
+  left: calc(50% + 0.9em);
+  width: 7em;
+  padding: 0.6em 0.6em 1.6em;
+  background: #fff;
+  color: var(--ink);
+  transform: rotate(9deg);
+}
+
+.art-ticket__copy svg {
+  opacity: 0.22;
+}
+
+.art-ticket__copy b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #c21f4e;
+  font: 800 2.1em var(--display);
+}
+
+.is-playing .art-ticket__pass {
+  animation: tile-rise 0.7s var(--ease) backwards;
+}
+
+.is-playing .art-ticket__copy {
+  animation: tile-copy 0.7s 0.8s var(--ease) backwards;
+}
+
+.is-playing .art-ticket__new {
+  animation: tile-wipe 0.8s 1.7s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+}
+
+.is-playing .art-ticket__copy svg {
+  animation: tile-fresh 0.4s 2.4s backwards;
+}
+
+.is-playing .art-ticket__copy b {
+  animation: tile-stamp 0.4s 2.4s var(--ease) backwards;
+}
+
+/* The devices. The photo's left edge melts into the tile. */
+.work-tile--devices .work-tile__art {
+  overflow: hidden;
+  -webkit-mask: linear-gradient(to right, transparent, #000 16%);
+  mask: linear-gradient(to right, transparent, #000 16%);
+}
+
+.art-devices {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.is-playing .art-devices {
+  animation: tile-near 1.8s var(--ease) backwards;
+}
+
+/* Many queries, then one */
+.art-queries {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+}
+
+.art-queries > svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.art-queries > svg path {
+  stroke: var(--ink);
+  stroke-dasharray: 1;
+  stroke-width: 2.5;
+  opacity: 0.55;
+}
+
+.art-queries > svg .art-queries__one {
+  stroke-linecap: round;
+  stroke-width: 11;
+  opacity: 1;
+}
+
+.art-queries span {
+  position: absolute;
+  top: calc(50% - 24px);
+  right: 8%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--sun);
+}
+
+.is-playing .art-queries > svg path {
+  animation: tile-draw 0.9s calc(var(--order, 0) * 0.05s) ease-in-out backwards;
+}
+
+.is-playing .art-queries > svg .art-queries__one {
+  animation: tile-draw 0.5s 1.35s ease-in backwards;
+}
+
+.is-playing .art-queries span {
+  animation: tile-pop 0.5s 1.75s cubic-bezier(0.34, 1.6, 0.64, 1) backwards;
+}
+
+/* With room: the first tile tall, the other two beside it, pictures above the words */
+@container (min-width: 560px) {
+  .main-work__tiles {
+    grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 0.9fr) minmax(0, 1fr);
+  }
+
+  .work-tile {
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .work-tile--ticket {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+
+  .work-tile__words {
+    flex-direction: row;
+    align-items: flex-end;
+    order: 0;
+    padding: 12px 18px 16px;
+  }
+
+  .work-tile__go {
+    width: 44px;
+    height: 44px;
+  }
+
+  .work-tile--ticket .work-tile__art {
+    font-size: clamp(15px, 2.5cqi, 20px);
+  }
+
+  .work-tile--devices .work-tile__art {
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .art-devices {
+    height: 108%;
+    object-fit: contain;
+  }
+}
+
+@keyframes tile-rise {
+  from {
+    transform: translate(-2.6em, 14em) rotate(8deg);
+  }
+}
+
+@keyframes tile-copy {
+  from {
+    transform: translateX(-4em);
+  }
+}
+
+@keyframes tile-wipe {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes tile-fresh {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes tile-stamp {
+  from {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes tile-near {
+  from {
+    transform: scale(1.7);
+  }
+}
+
+@keyframes tile-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes tile-pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-tile * {
+    animation: none !important;
+  }
+}

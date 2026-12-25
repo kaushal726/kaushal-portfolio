@@ -10,7 +10,6 @@ import monolith from "../assets/photos/monolith.jpg";
 import monorepo from "../assets/photos/monorepo.jpg";
 import offline from "../assets/photos/offline.jpg";
 import pipeline from "../assets/photos/pipeline.jpg";
-import screens from "../assets/photos/screens.jpg";
 import security from "../assets/photos/security.jpg";
 import services from "../assets/photos/services.jpg";
 import shops from "../assets/photos/shops.jpg";
@@ -35,7 +34,6 @@ export const photos = {
   monorepo,
   offline,
   pipeline,
-  screens,
   security,
   services,
   shops,

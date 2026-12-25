@@ -108,7 +108,7 @@
 }
 
 .film--laptop .film__parts {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--parts), minmax(0, 1fr));
   gap: 14px;
 }
 

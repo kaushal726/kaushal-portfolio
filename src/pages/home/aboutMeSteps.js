@@ -16,7 +16,12 @@ const Lines = ({ items, icon = "check" }) =>
     </div>
   ));
 
+// A step without a `card` shows the main pieces of work.
 export const aboutMeSteps = [
+  {
+    title: "What I’ve worked on",
+    text: "Three things to look at first. Pick one, and it opens with the problem and how I solved it.",
+  },
   {
     title: "What I’m into",
     text: "I’m an AI engineering enthusiast. I’m still learning it, so I don’t call it expertise yet.",

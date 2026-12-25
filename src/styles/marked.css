@@ -1,0 +1,28 @@
+/* A highlighter pen, drawn over the words once as they come into view */
+.marked {
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  border-radius: 0.2em;
+  background: linear-gradient(#ffdf85, #ffdf85) 0 72% / 0 78% no-repeat;
+  color: var(--ink);
+  font-weight: 700;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.6s 0.35s var(--ease);
+}
+
+.marked.is-seen {
+  background-size: 100% 78%;
+}
+
+/* On a deep colour the words themselves are yellow. */
+.on-dark .marked {
+  background: none;
+  color: var(--sun);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marked {
+    transition: none;
+  }
+}

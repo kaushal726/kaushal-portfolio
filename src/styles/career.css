@@ -1,17 +1,18 @@
-/* Where I've worked: one company to a screen, each in a single deep colour */
+/* Where I've worked: one poster for every company. It takes the deep colour of the one that is open. */
 .poster {
   display: grid;
-  grid-template: "title title" auto "head head" auto "menu card" auto / 236px minmax(0, 1fr);
+  grid-template: "title title" auto "companies companies" auto "about about" auto "menu card" auto / 236px minmax(
+      0,
+      1fr
+    );
   align-content: center;
+  min-height: max(calc(100vh - 20px), 794px); /* the same for every company, so nothing below moves */
   padding: 28px var(--side) 80px;
   overflow: clip;
   border-radius: 36px;
   background: var(--tone);
   color: #fff;
-}
-
-.poster + .poster {
-  margin-top: 10px;
+  transition: background 0.45s;
 }
 
 .poster > h2 {
@@ -43,30 +44,82 @@
   --tone-tint: #d7e3ef;
 }
 
-.poster__head {
+/* The companies. The open one is white with a yellow line under it. */
+.poster__companies {
+  display: flex;
+  grid-area: companies;
+  gap: clamp(26px, 3.6vw, 60px);
+  margin-bottom: 14px;
+}
+
+.poster__companies button {
+  position: relative;
   display: grid;
-  grid-area: head;
-  grid-template-columns: auto minmax(0, 58ch);
-  gap: 40px;
-  align-items: end;
-  justify-content: space-between;
+  gap: 2px;
+  padding: 4px 0 14px;
+  border: 0;
+  background: none;
+  color: color-mix(in srgb, var(--tone-tint) 62%, var(--tone));
+  text-align: left;
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+
+.poster__companies b {
+  font: 800 clamp(38px, 4.7vw, 68px) / 1 var(--display);
+  letter-spacing: -0.04em;
+}
+
+.poster__companies span {
+  color: var(--tone-tint);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.poster__companies button::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  border-radius: 5px;
+  background: var(--sun);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+  content: "";
+}
+
+.poster__companies [aria-pressed="true"] {
+  color: #fff;
+}
+
+.poster__companies [aria-pressed="true"]::after {
+  transform: none;
+}
+
+@media (hover: hover) {
+  .poster__companies [aria-pressed="false"]:hover {
+    color: var(--sun);
+  }
+}
+
+.poster__about {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: about;
+  gap: 2px 14px;
+  align-items: baseline;
   margin-bottom: 18px;
+  font-size: 17px;
+  text-wrap: pretty;
+  animation: project-in 0.45s var(--ease);
 }
 
-.poster__head h3 {
-  font: 800 clamp(60px, 7.4vw, 116px) / 0.95 var(--display);
-  letter-spacing: -0.045em;
-}
-
-.poster__role {
+.poster__about h3 {
   color: var(--sun);
   font-size: 19px;
   font-weight: 700;
-}
-
-.poster__text {
-  font-size: 17px;
-  text-wrap: pretty;
 }
 
 /* Tabs */
@@ -158,6 +211,13 @@
   color: var(--ink);
 }
 
+/* The three big ones have more to say. */
+@media (min-width: 1100px) {
+  .poster__card--story {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  }
+}
+
 .poster__card > h4 {
   grid-area: title;
   padding-top: 30px;
@@ -224,25 +284,10 @@
   grid-column: 1 / -1;
 }
 
-/* With room for a whole poster, each stays while the next slides over it. */
-@media (min-width: 1000px) and (min-height: 770px) {
-  .poster {
-    position: sticky;
-    top: 10px;
-    min-height: max(calc(100vh - 20px), 794px); /* all the same, or the taller one shows behind the last */
-    transform-origin: 50% 0;
-  }
-}
-
 @media (max-width: 1099px) {
   .poster {
     grid-template-columns: 178px minmax(0, 1fr);
     padding-bottom: 48px;
-  }
-
-  .poster__head {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
   }
 
   .tap-hand {
@@ -261,10 +306,19 @@
   }
 }
 
+/* A picture needs less room than a film. */
+@media (min-width: 761px) and (max-width: 1099px) {
+  .poster__stage:has(.stage-photo) {
+    min-height: 0;
+    padding: 22px 0;
+  }
+}
+
 @media (max-width: 760px) {
   .poster {
-    grid-template: "title" "head" "reel" / minmax(0, 1fr);
+    grid-template: "title" "companies" "about" "reel" / minmax(0, 1fr);
     gap: 0;
+    min-height: 0;
     padding: 28px 0 34px;
     border-radius: 28px;
   }
@@ -274,23 +328,33 @@
     font-size: 24px;
   }
 
-  .poster__head {
-    gap: 4px;
-    margin-bottom: 0;
+  .poster__companies {
+    gap: 0;
+    justify-content: space-between;
+    margin: 8px 0 0;
     padding: 0 20px;
   }
 
-  .poster__head h3 {
-    font-size: clamp(44px, 15.5vw, 76px);
+  .poster__companies b {
+    font-size: clamp(17px, 5.3vw, 38px);
+    letter-spacing: -0.03em;
   }
 
-  .poster__role {
-    color: var(--tone-tint); /* here yellow is only for the open project */
+  .poster__companies span {
+    font-size: clamp(13px, 3.6vw, 17px);
+  }
+
+  .poster__about {
+    margin: 14px 0 0;
+    padding: 0 20px;
+  }
+
+  .poster__about h3 {
+    color: var(--tone-tint); /* here yellow is only for what is open */
     font-size: 17px;
-    text-wrap: balance;
   }
 
-  .poster__text {
+  .poster__about p {
     display: none;
   }
 }
