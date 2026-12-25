@@ -10,13 +10,13 @@ const wordsIn = (text) => text.split(/\s+/).length;
 const firstPosts = [
   {
     kind: POST,
-    name: "Rahul Kumar",
+    name: "Rahul",
     liveAt: day(23),
     body: "Kaushal told me to write something nice here. Nice website, bhai. Now give me my charger back.",
   },
   {
     kind: ARTICLE,
-    name: "Anshuman Kesari",
+    name: "Ansuman",
     liveAt: day(21),
     cover: "index",
     title: "Two hours, wrong folder",
@@ -32,7 +32,7 @@ Close your old windows. That’s it, that’s the whole lesson.`,
   },
   {
     kind: POST,
-    name: "Mohit Kumar",
+    name: "Mohit",
     liveAt: day(18),
     body: "I said I’ll go to the gym after this one last bug. It’s been three weeks. The bug is doing great.",
   },
