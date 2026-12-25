@@ -114,6 +114,4 @@ export const peek = (distance) => {
   glide = { from, to: clamp(from + distance), start: performance.now(), duration: PEEK_TIME, ease: thereAndBack };
 };
 
-export const isPeeking = () => glide?.ease === thereAndBack;
-
 export const glideToElement = (element) => glideTo(element.getBoundingClientRect().top + window.scrollY);
