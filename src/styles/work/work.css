@@ -46,15 +46,3 @@
   outline: 3px solid var(--sun);
   outline-offset: 3px;
 }
-
-@keyframes count-up {
-  from {
-    transform: translateY(0.25em) scale(0.8);
-  }
-}
-
-@keyframes bar-up {
-  from {
-    transform: scaleY(0);
-  }
-}

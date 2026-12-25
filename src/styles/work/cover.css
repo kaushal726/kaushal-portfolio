@@ -1,0 +1,61 @@
+/* Cover money */
+.cover__card {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  padding: 1.5em 1.4em;
+  border-radius: 1.5em;
+  background: var(--tone-tint);
+  color: var(--ink);
+  font-weight: 600;
+  text-align: left;
+}
+
+.cover__card > :not(i) {
+  position: relative;
+}
+
+.cover__card i {
+  position: absolute;
+  inset: 0;
+  background: var(--sun);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease);
+}
+
+.cover__card b {
+  font: 800 3em/1.1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.cover__card small {
+  font-size: max(14px, 0.8em);
+}
+
+.cover__menu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6em;
+  margin-bottom: 0.6em;
+}
+
+.cover__menu button {
+  min-height: 4.4em;
+  border: 0;
+  border-radius: 1em;
+  background: #fff;
+  color: var(--ink);
+  font: 700 1.02em/1.25 var(--display);
+  transition:
+    transform 0.15s,
+    opacity 0.2s;
+}
+
+.cover__menu button:active {
+  transform: scale(0.95);
+}
+
+.cover__menu span {
+  display: block;
+  font: 600 max(14px, 0.76em) var(--body);
+}

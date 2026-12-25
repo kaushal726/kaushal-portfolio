@@ -9,9 +9,10 @@
 
 .dock-menu {
   position: absolute;
-  right: 0;
   bottom: calc(100% + 10px);
-  left: 0;
+  left: 50%;
+  width: min(100vw - 24px, 400px);
+  translate: -50% 0;
   display: grid;
   grid-template: 92px 104px 56px / repeat(2, minmax(0, 1fr));
   gap: 8px;
@@ -19,7 +20,7 @@
   border-radius: 32px;
   background: #fff;
   color: var(--ink);
-  transform-origin: calc(100% - 36px) 100%;
+  transform-origin: 78% 100%;
   animation: dock-menu 0.32s var(--ease);
 }
 

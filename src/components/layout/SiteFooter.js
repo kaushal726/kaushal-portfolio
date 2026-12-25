@@ -12,6 +12,27 @@ const elsewhere = [
   ["Knowledge bank", links.knowledgeBank],
 ];
 
+// By day of the week, from Sunday
+const GREETINGS = [
+  "Happy Sunday! Enjoy your day off!",
+  "Happy Monday! Have a good week!",
+  "Happy Tuesday! Enjoy your day!",
+  "Happy Wednesday! You’re halfway there!",
+  "Happy Thursday! Almost the weekend!",
+  "Happy Friyay! Enjoy your Friday!",
+  "Happy Saturday! Enjoy your weekend!",
+];
+
+const SignOff = () => {
+  const today = new Date();
+  return (
+    <div className="footer__end">
+      <b>{GREETINGS[today.getDay()]}</b>
+      <span>© {today.getFullYear()} Designed &amp; Developed by Kaushal Raj. All rights reserved.</span>
+    </div>
+  );
+};
+
 const SiteFooter = () => (
   <footer className="panel footer">
     <SignatureField offset={FIELD_OFFSET} lightness={FOOTER_LIGHTNESS} />
@@ -38,6 +59,7 @@ const SiteFooter = () => (
         Privacy
       </Link>
     </nav>
+    <SignOff />
   </footer>
 );
 

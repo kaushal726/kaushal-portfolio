@@ -1,9 +1,13 @@
-// "What I do" on About: one key for each. `demo` picks what runs on the screen (pages/about/skills).
+import { photos } from "./photos";
+
+// "What I do" on About: one key for each. `color` is what its key and its words take.
 export const skillKeys = [
   {
     key: "Full stack",
     icon: "flow",
-    demo: "order",
+    photo: photos.layers,
+    alt: "A screen, an API and a database, one on top of the other",
+    color: "#86d6d8",
     title: "Full-stack development",
     text: "I take a feature from the first sketch to the day it goes live, and look after it from there.",
     stack: ["React", "Java", "Spring Boot", "SQL"],
@@ -11,7 +15,9 @@ export const skillKeys = [
   {
     key: "Screens",
     icon: "brush",
-    demo: "button",
+    photo: photos.screens,
+    alt: "A map on a laptop and a venue floor plan on a phone",
+    color: "#ffd35c",
     title: "Screens people enjoy using",
     text: "Billing counters, floor plans, maps and booking pages, on a phone or a big monitor.",
     stack: ["React", "TypeScript", "JavaScript"],
@@ -19,7 +25,9 @@ export const skillKeys = [
   {
     key: "APIs",
     icon: "code",
-    demo: "request",
+    photo: photos.gate,
+    alt: "A request without a key is stopped at a gate, one with a key reaches the server",
+    color: "#c9b8f8",
     title: "APIs that check who’s asking",
     text: "Clear endpoints with sign-in, checks and encryption built in, so people only get what they’re allowed to see.",
     stack: ["Spring Boot", "Node.js", "REST APIs", "JWT"],
@@ -27,7 +35,9 @@ export const skillKeys = [
   {
     key: "Data",
     icon: "database",
-    demo: "index",
+    photo: photos.index,
+    alt: "An index leading straight to one row of a large table",
+    color: "#8fdcab",
     title: "Databases that stay fast",
     text: "Tables, indexes and queries that hold up as the data grows. I took one busy list from hundreds of queries down to one.",
     stack: ["PostgreSQL", "MongoDB", "MySQL"],
@@ -35,7 +45,9 @@ export const skillKeys = [
   {
     key: "Real time",
     icon: "wave",
-    demo: "sync",
+    photo: photos.sync,
+    alt: "The same floor plan on a laptop, a tablet and a phone",
+    color: "#ffa9bf",
     title: "Devices that stay in step",
     text: "Change something on one and the others follow. I’ve kept this going even when a venue’s internet goes down.",
     stack: ["WebSocket", "WebRTC", "IndexedDB"],
@@ -43,7 +55,9 @@ export const skillKeys = [
   {
     key: "Systems",
     icon: "grid",
-    demo: "split",
+    photo: photos.split,
+    alt: "A tangled server before, four tidy apps on one base after",
+    color: "#a9c4ff",
     title: "Architecture and big cleanups",
     text: "I’ve split large apps into small ones, moved shared parts into one library, and cleaned up old code along the way.",
     stack: ["Micro-frontends", "Microservices", "Monorepo"],
@@ -51,7 +65,9 @@ export const skillKeys = [
   {
     key: "DevOps",
     icon: "loop",
-    demo: "release",
+    photo: photos.pipeline,
+    alt: "A release moving through build, test, deploy and live",
+    color: "#8fd3f2",
     title: "Getting it live",
     text: "Building it, testing it with the QA team, shipping it, then fixing whatever comes up after.",
     stack: ["Docker", "Linux", "Git"],
@@ -59,7 +75,9 @@ export const skillKeys = [
   {
     key: "AI",
     icon: "atom",
-    demo: "guess",
+    photo: photos.vision,
+    alt: "A car, a tree and a building marked in a street picture",
+    color: "#e0b3f2",
     title: "AI engineering",
     text: "At MapmyIndia I worked on an AI vision app and a platform for labelling pictures. AI is what I’m most curious about now.",
     stack: ["Computer vision", "Generative AI"],

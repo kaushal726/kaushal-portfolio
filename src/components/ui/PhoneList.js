@@ -10,9 +10,9 @@ const ICON_SIZE = { rows: 26, tiles: 32 };
 
 const plainText = ({ text }) => <p>{text}</p>;
 
-const Picture = ({ Art, Logo, icon, look }) => (
-  <span className={`phone-list__picture ${Art ? "" : "phone-list__picture--icon"}`}>
-    {Art && <Art />}
+const Picture = ({ photo, Logo, icon, look }) => (
+  <span className={`phone-list__picture ${photo ? "phone-list__picture--photo" : "phone-list__picture--icon"}`}>
+    {photo && <img src={photo} alt="" loading="lazy" />}
     {Logo && <Logo className="icon" size={ICON_SIZE[look]} aria-hidden="true" />}
     {icon && <Icon name={icon} size={ICON_SIZE[look]} />}
   </span>

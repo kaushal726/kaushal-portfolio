@@ -24,10 +24,10 @@ const Road = () => {
           <Car />
         </div>
         <ol className="road__stops">
-          {road.map(({ when, title, text, dark, Art }, index) => (
+          {road.map(({ when, title, text, dark, photo, alt }, index) => (
             <li key={when} className={dark ? "stop stop--dark" : "stop"} onPointerEnter={() => visit(index)}>
-              <div className="stop__art">
-                <Art />
+              <div className="stop__photo">
+                <img src={photo} alt={alt} />
               </div>
               <div className="stop__text">
                 <span className="stop__when">{when}</span>

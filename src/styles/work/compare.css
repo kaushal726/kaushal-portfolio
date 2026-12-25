@@ -5,14 +5,15 @@
   border-radius: 1.1em;
 }
 
-.versus__pictures svg {
+.versus__pictures img {
   display: block;
   width: 100%;
 }
 
-.versus__before {
+.versus__pictures .versus__first {
   position: absolute;
   inset: 0;
+  height: 100%;
   clip-path: inset(0 calc(100% - var(--at)) 0 0);
 }
 
@@ -48,7 +49,7 @@
   font-size: 15px;
 }
 
-.versus__label--after {
+.versus__label--second {
   right: 12px;
   left: auto;
 }

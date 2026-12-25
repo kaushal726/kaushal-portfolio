@@ -5,8 +5,11 @@ import "../../styles/sheet.css";
 
 const CLOSE_DISTANCE = 90; // how far down the handle must be pulled to close
 
-/** A panel that slides up over the page on phones. Render it only while it is open. */
-const BottomSheet = ({ title, tint, onClose, children }) => {
+/**
+ * A panel that slides up over the page on phones, and sits in the middle of larger screens. Render it only while it is open.
+ * `cover` fills its top on a phone and its left side on a larger screen.
+ */
+const BottomSheet = ({ title, tint, cover, onClose, children }) => {
   const ref = useRef(null);
   const pullStart = useRef(null);
 
@@ -34,10 +37,21 @@ const BottomSheet = ({ title, tint, onClose, children }) => {
     else ref.current.style.translate = "";
   };
 
+  const pullable = {
+    onPointerDown: (event) => {
+      if (event.target.closest("button")) return;
+      pullStart.current = event.clientY;
+      event.currentTarget.setPointerCapture(event.pointerId);
+    },
+    onPointerMove: pull,
+    onPointerUp: release,
+    onPointerCancel: release,
+  };
+
   return createPortal(
     <dialog
       ref={ref}
-      className={tint ? "sheet sheet--tinted" : "sheet"}
+      className={`sheet ${tint ? "sheet--tinted" : ""} ${cover ? "sheet--covered" : ""}`}
       style={{ "--sheet-tint": tint }}
       aria-label={title}
       onCancel={(event) => {
@@ -46,18 +60,13 @@ const BottomSheet = ({ title, tint, onClose, children }) => {
       }}
       onClick={(event) => event.target === ref.current && onClose()}
     >
+      {cover && (
+        <div className="sheet__cover" {...pullable}>
+          {cover}
+        </div>
+      )}
       <div className="sheet__body">
-        <div
-          className="sheet__top"
-          onPointerDown={(event) => {
-            if (event.target.closest("button")) return;
-            pullStart.current = event.clientY;
-            event.currentTarget.setPointerCapture(event.pointerId);
-          }}
-          onPointerMove={pull}
-          onPointerUp={release}
-          onPointerCancel={release}
-        >
+        <div className="sheet__top" {...pullable}>
           <h2>{title}</h2>
           <button type="button" className="sheet__close" onClick={onClose} aria-label="Close">
             <Icon name="close" size={20} />

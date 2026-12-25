@@ -7,10 +7,11 @@
   border-radius: 1.1em;
 }
 
-.mgis__screen svg {
+.mgis__screen img {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
 .mgis__screen i {

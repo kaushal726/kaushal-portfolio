@@ -1,11 +1,12 @@
 /* Folders standing side by side. One is open; the others show their backs. */
 .shelf {
-  --shut: 46px;
+  --shut: 44px;
   --between: 6px;
   --open: calc(100cqw - var(--shut-ones) * (var(--shut) + var(--between)));
   display: flex;
   gap: var(--between);
-  height: 440px;
+  --photo: calc(var(--open) * 0.6);
+  height: calc(var(--photo) / 1.5 + 28px);
   margin-top: 32px;
 }
 
@@ -59,15 +60,17 @@
 
 /* As wide as the open folder all along, so its lines never break anew while it opens */
 .shelf article {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: var(--photo) minmax(0, 1fr);
+  gap: 26px;
+  align-items: center;
   width: var(--open);
   height: 100%;
-  padding: 20px 22px 22px;
+  padding: 14px 24px 14px 14px;
   opacity: 0;
   visibility: hidden;
-  font-size: 16px;
-  line-height: 1.4;
+  font-size: 17px;
+  line-height: 1.42;
   transition: opacity 0.15s, visibility 0s 0.15s;
 }
 
@@ -77,17 +80,21 @@
   transition: opacity 0.35s 0.2s;
 }
 
-.shelf__art {
-  display: grid;
-  flex: 1;
-  grid-template-rows: minmax(0, 1fr);
-  place-items: center;
-  min-height: 0;
-  margin-bottom: 14px;
+.shelf__photo {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 14px;
+  object-fit: cover;
 }
 
-.shelf__art svg {
-  height: 100%;
+/* On phones the photo is shown large in the sheet. */
+.shelf__sheet-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 16px;
+  border-radius: 18px;
+  object-fit: cover;
 }
 
 .shelf h3 {
@@ -109,6 +116,21 @@
   padding: 6px 11px;
   background: #fff;
   font-size: 14px;
+}
+
+/* Tablets: the words go under the photo. */
+@media (max-width: 1100px) {
+  .shelf {
+    --photo: calc(var(--open) - 28px);
+    height: calc(var(--photo) / 1.5 + 330px);
+  }
+
+  .shelf article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-content: start;
+    padding-right: 14px;
+  }
 }
 
 @media (hover: hover) {

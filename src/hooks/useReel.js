@@ -21,6 +21,7 @@ export function useReel(count) {
   const slidesRef = useRef(null);
   const namesRef = useRef(null);
   const settlingRef = useRef(null); // where the slides go after the strip is let go
+  const goalRef = useRef(null); // the slide that was asked for, until it is there
   const [open, setOpen] = useState(0);
 
   const slideWidth = () => {
@@ -29,6 +30,7 @@ export function useReel(count) {
   };
 
   const goTo = (index) => {
+    goalRef.current = index;
     flushSync(() => setOpen(index));
     slidesRef.current.scrollTo({ left: index * slideWidth(), behavior: prefersReducedMotion() ? "instant" : "smooth" });
   };
@@ -53,11 +55,12 @@ export function useReel(count) {
       if (!held) rest = setTimeout(() => settle(at), AT_REST);
       if (settlingRef.current !== null && Math.abs(slides.scrollLeft - settlingRef.current) < 2) snap();
     };
-    // Some browsers leave the slides halfway when a finger stops before letting go.
+    // Some browsers leave the slides halfway when a finger stops before letting go, or when a film starts to load.
     const settle = (at) => {
-      const nearest = Math.round(at);
-      setOpen(nearest);
-      if (Math.abs(at - nearest) > 0.02) slides.scrollTo({ left: nearest * slideWidth(), behavior: "smooth" });
+      const goal = goalRef.current ?? Math.round(at);
+      setOpen(goal);
+      if (Math.abs(at - goal) > 0.02) slides.scrollTo({ left: goal * slideWidth(), behavior: "smooth" });
+      else goalRef.current = null;
     };
     const snap = () => {
       settlingRef.current = null;
@@ -68,6 +71,7 @@ export function useReel(count) {
     };
     const onTouch = ({ touches }) => {
       held = touches.length > 0;
+      if (held) goalRef.current = null;
       place();
     };
     const observer = new ResizeObserver(place);
@@ -102,6 +106,7 @@ export function useReel(count) {
         strip.setPointerCapture(pointerId); // so that letting go does not press a name
         slides.style.scrollSnapType = "none";
         settlingRef.current = null;
+        goalRef.current = null;
       }
       slides.scrollLeft = from + ((start - clientX) / nameWidth) * slideWidth();
     };

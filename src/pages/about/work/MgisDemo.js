@@ -1,4 +1,5 @@
 import { useState } from "react";
+import satellite from "../../../assets/photos/pair-sat.jpg";
 import { useSteps } from "../../../hooks/useSteps";
 import "../../../styles/work/mgis.css";
 
@@ -24,13 +25,7 @@ const MgisDemo = () => {
   return (
     <div className="mgis">
       <div className={`mgis__screen ${isNew ? "is-new" : ""}`} aria-hidden="true">
-        <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice">
-          <path fill="#d9efdc" d="M0 0h300v220H0z" />
-          <path fill="#a9d8f5" d="M190 0c-18 40 24 66 8 108s-46 60-30 112h132V0z" />
-          <path d="M0 74c70 8 106-20 196-10M58 0c4 82 34 120 22 220M0 168c60-14 98-6 172 6" fill="none" stroke="#fff" strokeWidth="11" />
-          <path fill="#c21f4e" d="M104 122c-12-15-17-21-17-29a17 17 0 0 1 34 0c0 8-5 14-17 29z" />
-          <circle cx="104" cy="93" r="6" fill="#fff" />
-        </svg>
+        <img src={satellite} alt="" />
         {PARTS.map(({ before, after, color }, index) => (
           <i key={index} style={{ ...box(isNew ? after : before), "--color": color, "--order": index }} />
         ))}

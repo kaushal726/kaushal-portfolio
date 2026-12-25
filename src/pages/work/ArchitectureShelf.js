@@ -19,8 +19,9 @@ const Stack = ({ stack }) => (
   </div>
 );
 
-const Details = ({ text, stack }) => (
+const Details = ({ text, stack, photo }) => (
   <>
+    <img className="shelf__sheet-photo" src={photo} alt="" />
     <p>{text}</p>
     <Stack stack={stack} />
   </>
@@ -32,7 +33,7 @@ const Shelf = () => {
 
   return (
     <ul className="shelf" style={{ "--shut-ones": architectures.length - 1 }}>
-      {architectures.map(({ name, tagline, text, stack, Art }, index) => {
+      {architectures.map(({ name, tagline, text, stack, photo }, index) => {
         const isOpen = index === open;
         return (
           <li key={name} className={isOpen ? "is-open" : ""} style={{ "--folder": COLORS[index % COLORS.length] }}>
@@ -40,12 +41,13 @@ const Shelf = () => {
               {name}
             </button>
             <article aria-hidden={!isOpen}>
-              <div className="shelf__art">
-                <Art />
+              <img className="shelf__photo" src={photo} alt="" loading="lazy" />
+              <div>
+                <h3>{name}</h3>
+                <p className="shelf__tagline">{tagline}</p>
+                <p>{text}</p>
+                <Stack stack={stack} />
               </div>
-              <h3>{name}</h3>
-              <p className="shelf__tagline">{tagline}</p>
-              <Details text={text} stack={stack} />
             </article>
           </li>
         );

@@ -4,7 +4,7 @@ import SiteFooter from "../../components/layout/SiteFooter";
 import ButtonLink from "../../components/ui/ButtonLink";
 import Heading from "../../components/ui/Heading";
 import { bio } from "../../content/profile";
-import { links, routes } from "../../content/site";
+import { jobsPath, links } from "../../content/site";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import Jobs from "./Jobs";
 import Toolbox from "./Toolbox";
@@ -29,7 +29,7 @@ const AboutPage = () => {
               <ButtonLink href={links.resume} icon="arrowOut">
                 Read my resume
               </ButtonLink>
-              <ButtonLink to={routes.work} light>
+              <ButtonLink to={jobsPath} light>
                 See my work
               </ButtonLink>
             </div>

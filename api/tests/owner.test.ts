@@ -43,6 +43,15 @@ describe("owner only", () => {
     expect(world.db.raw.prepare("SELECT status FROM notes").all()).toEqual([{ status: "waiting" }]);
   });
 
+  it("keeps a sign-in for six months, and not longer", async () => {
+    const world = makeWorld();
+    await world.signIn(OWNER);
+    const askAfter = async (days: number) =>
+      (await world.call("/notes/waiting", { token: await issueSession(world.env, OWNER_ID, Date.now() - days * DAY_MS) })).status;
+    expect(await askAfter(182)).toBe(200);
+    expect(await askAfter(184)).toBe(401);
+  });
+
   it("locks an account out as soon as it leaves the list", async () => {
     const world = makeWorld();
     const token = await world.signIn("second@example.com");

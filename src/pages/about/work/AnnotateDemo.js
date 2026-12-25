@@ -1,12 +1,13 @@
 import { useRef, useState } from "react";
+import street from "../../../assets/photos/street.jpg";
 import "../../../styles/work/annotate.css";
 
 const WIDTH = 300;
-const HEIGHT = 210;
+const HEIGHT = 200;
 const THINGS = [
-  { name: "Balloon", color: "#c21f4e", x: 38, y: 16, width: 56, height: 82 },
-  { name: "Boat", color: "#0e3c7d", x: 164, y: 98, width: 84, height: 72 },
-  { name: "Sun", color: "#7a5600", x: 226, y: 18, width: 46, height: 46 },
+  { name: "Auto", color: "#c21f4e", x: 5, y: 116, width: 73, height: 47 },
+  { name: "Car", color: "#0e3c7d", x: 93, y: 121, width: 112, height: 42 },
+  { name: "Tree", color: "#1f6b3a", x: 164, y: 2, width: 134, height: 152 },
 ];
 const CLOSE_ENOUGH = 0.3; // how much two boxes must share to be the same thing
 const SMALLEST = 12;
@@ -65,20 +66,13 @@ const AnnotateDemo = () => {
         className="mark-up__picture"
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         role="img"
-        aria-label="A balloon, a boat and the sun over the sea"
+        aria-label="An auto rickshaw, a car and a tree on a street"
         onPointerDown={begin}
         onPointerMove={stretch}
         onPointerUp={finish}
         onPointerCancel={finish}
       >
-        <path fill="#e4f3fd" d="M0 0h300v210H0z" />
-        <path fill="#4aa3d8" d="M0 146c50-12 100 12 150 0s100 12 150 0v64H0z" />
-        <circle cx="249" cy="41" r="21" fill="#ffc933" />
-        <path fill="#f2557c" d="M66 18c19 0 27 14 27 27 0 15-13 26-21 34H60c-8-8-21-19-21-34 0-13 8-27 27-27z" />
-        <path fill="#ffd9e2" d="M66 18c8 0 11 14 11 27 0 15-6 26-8 34h-6c-2-8-8-19-8-34 0-13 3-27 11-27z" />
-        <path fill="#7a5637" d="M58 85h16v11H58z" />
-        <path fill="#14141a" d="M166 142h80l-14 26h-52z" />
-        <path fill="#fff" d="M204 100v38h-32zM210 108v30h27z" />
+        <image href={street} width={WIDTH} height={HEIGHT} />
         {marks.map(({ name, color, x, y, width, height }) => (
           <g key={name} className="mark-up__box" style={{ color }}>
             <rect x={x} y={y} width={width} height={height} rx="4" />

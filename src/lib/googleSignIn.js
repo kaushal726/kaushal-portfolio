@@ -1,4 +1,5 @@
 const SCRIPT_URL = "https://accounts.google.com/gsi/client";
+const MAX_BUTTON_WIDTH = 300; // px. Google takes no percentages
 const CLIENT_ID = process.env.REACT_APP_GOOGLE_CLIENT_ID;
 
 let loading = null;
@@ -22,5 +23,11 @@ const loadGoogle = () => {
 export const showGoogleButton = async (parent, onToken) => {
   const google = await loadGoogle();
   google.initialize({ client_id: CLIENT_ID, callback: ({ credential }) => onToken(credential) });
-  google.renderButton(parent, { theme: "outline", size: "large", shape: "pill", text: "continue_with" });
+  google.renderButton(parent, {
+    theme: "outline",
+    size: "large",
+    shape: "pill",
+    text: "continue_with",
+    width: Math.min(MAX_BUTTON_WIDTH, parent.clientWidth),
+  });
 };

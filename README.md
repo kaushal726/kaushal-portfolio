@@ -18,7 +18,7 @@ I'm a full-stack and DevOps developer and an AI engineering enthusiast. This sit
 | --- | --- |
 | [Home](https://kaushalraj.online) | My signature on a WebGL background, my skills, the time I've been working, and a quote for the day |
 | [About](https://kaushalraj.online/about) | Where I've worked and the tools I use |
-| [Work](https://kaushalraj.online/work) | e-BillX, my billing app, and the architectures I've worked with |
+| [Projects](https://kaushalraj.online/work) | e-BillX, my billing app, and the architectures I've worked with |
 | [Community](https://kaushalraj.online/community) | Sign in with Google to publish articles and short posts, and to like others' |
 | [Guestbook](https://kaushalraj.online/guestbook) | Draw or write a note, no account needed |
 | [Contact](https://kaushalraj.online/contact) | A letter that lands in my inbox |
@@ -39,7 +39,7 @@ flowchart LR
 
 - **Site:** React 18 and React Router, with plain CSS. The home background is a small hand-written shader.
 - **API:** TypeScript on a Cloudflare Worker, with a D1 database.
-- **Sign-in:** Google confirms who you are. The Worker checks that and gives the browser its own 30-day session.
+- **Sign-in:** Google confirms who you are. The Worker checks that and gives the browser its own session, good for six months.
 
 ## Run it on your computer
 

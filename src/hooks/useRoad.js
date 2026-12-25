@@ -22,7 +22,7 @@ const heightAt = (path, x) => {
   return path.getPointAtLength(from).y;
 };
 
-/** Plays the drawing in a card from the start. */
+/** Moves into the photo in a card, from the start. */
 const playScene = (stop) => {
   stop.classList.remove("is-playing");
   stop.getBoundingClientRect(); // lets the browser notice, so the animations start over

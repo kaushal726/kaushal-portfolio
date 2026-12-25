@@ -3,29 +3,30 @@ import { NavLink, useLocation } from "react-router-dom";
 import { navigation, routes } from "../../content/site";
 import { useMagnify } from "../../hooks/useMagnify";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
-import { useOnDark } from "../../hooks/useOnDark";
+import { useUser } from "../../hooks/useUser";
 import { PHONE } from "../../lib/media";
+import AccountSheet from "../ui/AccountSheet";
+import Avatar from "../ui/Avatar";
 import Icon from "../ui/Icon";
+import SignInSheet from "../ui/SignInSheet";
 import DockMenu from "./DockMenu";
 import "../../styles/dock.css";
 
 const barPages = navigation.filter(({ inMenu }) => !inMenu);
 const menuPages = navigation.filter(({ inMenu }) => inMenu);
-const MORE = { label: "More", icon: "grid" };
 const MENU_ID = "dock-menu";
+const SIGN_IN = "sign-in";
+const ACCOUNT = "account";
 
-/** Keeps the light mark behind the open menu's button or else the current page, and slides it there when that changes. */
-const useMark = (pathname, isMenuOpen) => {
+/** Keeps the dot under the open menu's button or else the current page, and slides it there when that changes. */
+const useDot = (pathname, isMenuOpen) => {
   const barRef = useRef(null);
 
   const place = useCallback(() => {
     const bar = barRef.current;
     const current = bar.querySelector("[aria-expanded=true]") ?? bar.querySelector("[aria-current]");
-    bar.style.setProperty("--mark-shown", current ? 1 : 0);
-    if (!current) return;
-    bar.style.setProperty("--mark-left", `${current.offsetLeft}px`);
-    bar.style.setProperty("--mark-width", `${current.offsetWidth}px`);
-    bar.style.setProperty("--mark-near", current.style.getPropertyValue("--near") || 0);
+    bar.style.setProperty("--dot-shown", current ? 1 : 0);
+    if (current) bar.style.setProperty("--dot-at", `${current.offsetLeft + current.offsetWidth / 2}px`);
   }, []);
 
   useLayoutEffect(place, [place, pathname, isMenuOpen]);
@@ -37,43 +38,33 @@ const useMark = (pathname, isMenuOpen) => {
     return () => observer.disconnect();
   }, [place]);
 
-  return { barRef, place };
+  return barRef;
 };
-
-/** The same bar in light colours, on top of the dark one. A circle uncovers it, so no icon ever has to fade from one colour to the other. */
-const LightCoat = ({ pages, isCurrent }) => (
-  <span className="dock__light" aria-hidden="true">
-    <span className="dock__mark" />
-    {pages.map(({ label, icon, to }) => (
-      <span key={label} className={`dock__item ${isCurrent(to) ? "is-current" : ""}`}>
-        <Icon name={icon} />
-      </span>
-    ))}
-  </span>
-);
 
 const Dock = () => {
   const { pathname, key } = useLocation();
   const phone = useMediaQuery(PHONE);
+  const user = useUser();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [openSheet, setOpenSheet] = useState(null); // SIGN_IN, ACCOUNT or null
   const closeMenu = useCallback(() => setIsMenuOpen(false), []);
-  const { barRef, place } = useMark(pathname, isMenuOpen);
-  const magnify = useMagnify(barRef, place);
-  const onDark = useOnDark(barRef);
-  const look = isMenuOpen ? "dock--open" : onDark ? "dock--light" : "";
+  const closeSheet = useCallback(() => setOpenSheet(null), []);
+  const barRef = useDot(pathname, isMenuOpen);
+  const magnify = useMagnify(barRef);
   const isMenuPage = menuPages.some(({ to }) => pathname.startsWith(to));
-  const isCurrent = (to) => {
-    if (!to) return isMenuPage;
-    return to === routes.home ? pathname === to : pathname.startsWith(to);
-  };
 
   useEffect(closeMenu, [closeMenu, key, phone]);
+
+  const openAccount = () => {
+    closeMenu();
+    setOpenSheet(user ? ACCOUNT : SIGN_IN);
+  };
 
   return (
     <>
       {isMenuOpen && <div className="dock-scrim" onClick={closeMenu} />}
-      <nav ref={barRef} className={`dock ${look}`} aria-label="Main" {...magnify}>
-        <span className="dock__mark" />
+      <nav ref={barRef} className="dock" aria-label="Main" {...magnify}>
+        <span className="dock__dot" />
         {(phone ? barPages : navigation).map(({ label, to, icon }) => (
           <NavLink key={to} className="dock__item" to={to} end={to === routes.home}>
             <Icon name={icon} />
@@ -93,9 +84,14 @@ const Dock = () => {
             <span className="dock__name">{isMenuOpen ? "Close" : "More"}</span>
           </button>
         )}
-        <LightCoat pages={phone ? [...barPages, MORE] : navigation} isCurrent={isCurrent} />
+        <button type="button" className="dock__item dock__item--me" aria-haspopup="dialog" onClick={openAccount}>
+          {user ? <Avatar {...user} /> : <Icon name="person" />}
+          <span className="dock__name">{user ? user.name : "Sign in"}</span>
+        </button>
         {phone && isMenuOpen && <DockMenu id={MENU_ID} onClose={closeMenu} />}
       </nav>
+      {openSheet === SIGN_IN && <SignInSheet title="Sign in" onClose={closeSheet} />}
+      {openSheet === ACCOUNT && user && <AccountSheet user={user} onClose={closeSheet} />}
     </>
   );
 };

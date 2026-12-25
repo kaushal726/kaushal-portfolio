@@ -1,7 +1,7 @@
 import { forwardRef } from "react";
 import photo from "../../assets/kaushal.jpg";
 import { background, bio, offer, roleLine } from "../../content/profile";
-import { links, routes } from "../../content/site";
+import { jobsPath, links } from "../../content/site";
 import ButtonLink from "../../components/ui/ButtonLink";
 import SkillRows from "./SkillRows";
 
@@ -25,7 +25,7 @@ const Introduction = forwardRef((_, ref) => (
       <ButtonLink href={links.resume} icon="arrowOut">
         Read my resume
       </ButtonLink>
-      <ButtonLink to={routes.work} light>
+      <ButtonLink to={jobsPath} light>
         See my work
       </ButtonLink>
     </div>

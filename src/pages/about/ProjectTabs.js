@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 
+const LONG = 12; // more names than this sit closer together, to stay as tall as the card
+
 /** A hand that taps the air over a button, until someone presses one. */
 const TapHand = () => (
   <svg className="tap-hand" viewBox="0 0 32 38" aria-hidden="true">
@@ -31,10 +33,15 @@ const ProjectTabs = ({ builds, open, onOpen, hinting }) => {
   }, [open]);
 
   return (
-    <div ref={ref} className="poster__menu" role="group" aria-label="Projects">
+    <div
+      ref={ref}
+      className={`poster__menu ${builds.length > LONG ? "poster__menu--long" : ""}`}
+      role="group"
+      aria-label="Projects"
+    >
       <span className="poster__mark" />
-      {builds.map(({ short, demo }, index) => (
-        <button key={demo} type="button" aria-pressed={index === open} onClick={() => onOpen(index)}>
+      {builds.map(({ short }, index) => (
+        <button key={short} type="button" aria-pressed={index === open} onClick={() => onOpen(index)}>
           {short}
           {index === 1 && hinting && <TapHand />}
         </button>

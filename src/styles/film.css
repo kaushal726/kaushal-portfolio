@@ -1,0 +1,181 @@
+/* A film of a real screen: the device, and the parts of the film beside or under it */
+.film {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  color: #fff;
+  animation: project-in 0.45s var(--ease);
+}
+
+.film--laptop {
+  padding: 0 clamp(14px, 2.4vw, 32px);
+}
+
+.film--phone {
+  grid-template-columns: auto minmax(0, 210px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.4vw, 36px);
+  padding: 0 16px;
+}
+
+.film__device {
+  position: relative;
+}
+
+.film__screen {
+  position: relative;
+  overflow: hidden;
+  border: 7px solid #0b0b10;
+  background: #0b0b10;
+  isolation: isolate; /* keeps the round corners while the picture is moving */
+}
+
+.film--phone .film__screen {
+  width: 226px;
+  border-radius: 34px;
+  box-shadow:
+    0 0 0 1.5px #4a4a55,
+    0 24px 50px rgba(0, 0, 0, 0.35);
+}
+
+.film--laptop .film__screen {
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 0 0 1.5px #4a4a55;
+}
+
+/* The lower half of the laptop */
+.film--laptop .film__device::after {
+  display: block;
+  height: 13px;
+  margin: 0 -14px;
+  border-radius: 2px 2px 14px 14px;
+  background:
+    linear-gradient(#0b0b10, #0b0b10) 50% 0 / 84px 5px no-repeat,
+    #c9ccd3;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.35);
+  content: "";
+}
+
+.film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition:
+    transform 1.1s var(--ease),
+    transform-origin 1.1s var(--ease);
+}
+
+/* The whole picture is the button. Its sign stays out of the way while the film plays. */
+.film__toggle {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  border: 0;
+  background: none;
+  color: #fff;
+}
+
+.film__toggle span {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(20, 20, 26, 0.78);
+  transition: opacity 0.2s;
+}
+
+.is-on .film__toggle:not(:focus-visible) span {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .is-on .film__toggle:hover span {
+    opacity: 1;
+  }
+}
+
+/* Parts */
+.film__parts {
+  display: grid;
+}
+
+.film--phone .film__parts {
+  gap: 10px;
+}
+
+.film--laptop .film__parts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.film__parts button {
+  position: relative;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 0 16px;
+  border: 0;
+  background: none;
+  color: var(--tone-tint);
+  font: 700 clamp(16px, 1.5vw, 21px) / 1.15 var(--display);
+  text-align: left;
+  transition: color 0.3s;
+}
+
+.film--laptop .film__parts button {
+  padding: 14px 0 8px;
+  font-size: clamp(15px, 1.3vw, 18px);
+}
+
+.film__parts [aria-current] {
+  color: var(--sun);
+}
+
+/* How far each part has played */
+.film__parts i {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  left: 0;
+  overflow: hidden;
+  height: 4px;
+  border-radius: 9px;
+  background: var(--tone-soft);
+}
+
+.film--laptop .film__parts i {
+  top: 0;
+  bottom: auto;
+}
+
+.film__parts [aria-current] i::after {
+  position: absolute;
+  inset: 0;
+  background: var(--sun);
+  transform: scaleX(var(--done, 0));
+  transform-origin: left;
+  transition: transform 0.26s linear; /* the browser tells the time about four times a second */
+  content: "";
+}
+
+@media (hover: hover) {
+  .film__parts button:hover {
+    color: #fff;
+  }
+}
+
+@media (max-width: 760px) {
+  .film--phone {
+    grid-template-columns: auto minmax(0, 150px);
+    padding: 0;
+  }
+
+  .film--phone .film__screen {
+    width: clamp(160px, 53vw, 230px);
+    border-width: 6px;
+    border-radius: 30px;
+  }
+}

@@ -1,21 +1,5 @@
-import { MicroservicesArt, MonorepoArt, OfflineSyncArt } from "../components/illustrations/architectures";
-import {
-  BillArt,
-  GrowthArt,
-  OneBoxArt,
-  ShieldArt,
-  ShopsArt,
-  TogetherArt,
-} from "../components/illustrations/ebillxCards";
 import { PhotoArt, SignatureArt } from "../components/illustrations/pages";
-import {
-  EdgeArt,
-  LocalFirstArt,
-  MicroFrontendsArt,
-  ModularMonolithArt,
-  MultiTenantArt,
-} from "../components/illustrations/patterns";
-import { DataModelArt, FullStackArt, InterfaceArt } from "../components/illustrations/services";
+import { photos } from "./photos";
 import { routes } from "./site";
 
 export const suggestions = ["database", "security", "scaling", "offline", "react", "hire"];
@@ -28,22 +12,22 @@ export const searchIndex = [
     icon: "person",
     text: "What I do, where I’ve worked, skills and tools",
     to: routes.about,
-    words: "resume cv experience zillout mapmyindia mappls bright code internship java react devops ai engineering marketing analytics events pos qr mgis annotation plugins",
+    words: "resume cv experience zillout mapmyindia mappls bright code internship java react devops ai engineering marketing analytics events pos seat move split bill kitchen kot cover qr mgis annotation plugins",
   },
   {
     kind: "Page",
-    title: "Work", Art: FullStackArt,
+    title: "Projects", photo: photos.layers,
     icon: "briefcase",
     text: "e‑BillX and the architectures I’ve built with",
     to: routes.work,
-    words: "projects portfolio",
+    words: "work portfolio",
   },
   { kind: "Page", title: "Community", icon: "chat", text: "Read an article, or publish your own", to: routes.community, words: "blog post write publish feed" },
   { kind: "Page", title: "Guestbook", icon: "note", text: "Draw a note for my wall", to: routes.guestbook, words: "sign message drawing visitor" },
   { kind: "Page", title: "Contact", icon: "mail", text: "Write to me", to: routes.contact, words: "email hire linkedin github" },
   {
     kind: "Project",
-    title: "e‑BillX", Art: ShopsArt,
+    title: "e‑BillX", photo: photos.bill,
     icon: "box",
     text: "Architecture of a multi-tenant billing platform",
     to: routes.ebillx,
@@ -51,7 +35,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Shop rules", Art: BillArt,
+    title: "Shop rules", photo: photos.bill,
     icon: "check",
     text: "GST, average cost, dues and salaries in e‑BillX",
     to: `${routes.ebillx}#shop`,
@@ -59,7 +43,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Transactions", Art: TogetherArt,
+    title: "Transactions", photo: photos.transaction,
     icon: "loop",
     text: "Try to break one and watch it roll back",
     to: `${routes.ebillx}#transaction`,
@@ -67,7 +51,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Security", Art: ShieldArt,
+    title: "Security", photo: photos.security,
     icon: "shield",
     text: "What keeps e‑BillX and its shops safe",
     to: `${routes.ebillx}#security`,
@@ -83,7 +67,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Database and indexes", Art: DataModelArt,
+    title: "Database and indexes", photo: photos.index,
     icon: "database",
     text: "15 collections, 23 indexes, shop id first",
     wideOnly: true,
@@ -92,7 +76,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "API endpoints", Art: ModularMonolithArt,
+    title: "API endpoints", photo: photos.gate,
     icon: "code",
     text: "All 90, grouped by module",
     wideOnly: true,
@@ -101,7 +85,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Scaling plan", Art: GrowthArt,
+    title: "Scaling plan", photo: photos.growth,
     icon: "flow",
     text: "What breaks first and what I would change",
     to: `${routes.ebillx}#scaling`,
@@ -109,7 +93,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Monorepo", Art: MonorepoArt,
+    title: "Monorepo", photo: photos.monorepo,
     icon: "git",
     text: "Many apps, one set of parts",
     to: `${routes.work}#architectures`,
@@ -117,7 +101,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Micro-frontends", Art: MicroFrontendsArt,
+    title: "Micro-frontends", photo: photos.frontends,
     icon: "plug",
     text: "One screen, many small apps",
     to: `${routes.work}#architectures`,
@@ -125,7 +109,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Microservices", Art: MicroservicesArt,
+    title: "Microservices", photo: photos.services,
     icon: "hexagon",
     text: "Small jobs, small services",
     to: `${routes.work}#architectures`,
@@ -133,7 +117,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Local-first", Art: LocalFirstArt,
+    title: "Local-first", photo: photos.local,
     icon: "box",
     text: "The phone is the database",
     to: `${routes.work}#architectures`,
@@ -141,7 +125,7 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Serverless at the edge", Art: EdgeArt,
+    title: "Serverless at the edge", photo: photos.edge,
     icon: "flow",
     text: "No server to look after",
     to: `${routes.work}#architectures`,
@@ -149,23 +133,23 @@ export const searchIndex = [
   },
   {
     kind: "System",
-    title: "Multi-tenant", Art: MultiTenantArt,
+    title: "Multi-tenant", photo: photos.tenants,
     icon: "person",
     text: "Many customers, one system",
     to: `${routes.work}#architectures`,
     words: "tenant saas isolation jwt",
   },
-  { kind: "Skill", title: "Java and Spring Boot", Art: OneBoxArt, icon: "cup", text: "Used at Zillout", to: `${routes.about}#jobs` },
+  { kind: "Skill", title: "Java and Spring Boot", photo: photos.monolith, icon: "cup", text: "Used at Zillout", to: `${routes.about}#jobs` },
   {
     kind: "Skill",
-    title: "React and TypeScript", Art: InterfaceArt,
+    title: "React and TypeScript", photo: photos.frontends,
     icon: "atom",
     text: "Used in almost everything",
     to: `${routes.about}#toolbox`,
   },
   {
     kind: "Skill",
-    title: "WebRTC and WebSocket", Art: OfflineSyncArt,
+    title: "WebRTC and WebSocket", photo: photos.offline,
     icon: "wave",
     text: "Devices that sync without internet",
     to: `${routes.work}#architectures`,

@@ -11,7 +11,6 @@ import { PHONE } from "../../lib/media";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import "../../styles/home.css";
-import "../../styles/parts.css";
 import "../../styles/road.css";
 import "../../styles/rightNow.css";
 import "../../styles/aboutMe.css";

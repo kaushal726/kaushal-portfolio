@@ -1,15 +1,14 @@
 import { useRef, useState } from "react";
 import { useSeen } from "../../hooks/useSeen";
-import { demos } from "./work/demos";
 import ProjectTabs from "./ProjectTabs";
+import Showcase from "./Showcase";
 
 /** The list of projects and a white card that work like tabs: the card shows the one that is picked. */
 const ProjectCard = ({ builds, hinting, onTouch }) => {
   const [open, setOpen] = useState(0);
   const stageRef = useRef(null);
   const seen = useSeen(stageRef);
-  const { title, text, stack, demo } = builds[open];
-  const Demo = demos[demo];
+  const { title, short, text, stack, demo, clip, photo } = builds[open];
 
   const show = (index) => {
     setOpen(index);
@@ -22,13 +21,9 @@ const ProjectCard = ({ builds, hinting, onTouch }) => {
       <div className="poster__card">
         <h4 key={title}>{title}</h4>
         <div ref={stageRef} className="poster__stage">
-          {seen && (
-            <div key={demo} className="work">
-              <Demo />
-            </div>
-          )}
+          {seen && <Showcase key={short} demo={demo} clip={clip} photo={photo} />}
         </div>
-        <div key={demo} className="poster__story" aria-live="polite">
+        <div key={short} className="poster__story" aria-live="polite">
           <p>{text}</p>
           <p className="poster__stack">{stack.join(", ")}</p>
         </div>

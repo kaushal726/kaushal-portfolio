@@ -33,7 +33,7 @@ npm run dev                      # http://localhost:8799
 | `PUT`, `DELETE /posts/:id/like` | signed in | Likes a live post, or takes it back. |
 | `GET /posts/waiting` | owner | Posts to review, oldest first. |
 | `POST /posts/:id/publish`, `/decline` | owner | Decides. Needs the `revision` that was read. |
-| `POST /auth/google` | anyone | Swaps a Google ID token for a 30-day session token. |
+| `POST /auth/google` | anyone | Swaps a Google ID token for a session token, good for six months. |
 
 Errors are always `{ "error": "unauthorized" | "invalid" | "not_found" | "changed" | "too_many" | "server" }`.
 

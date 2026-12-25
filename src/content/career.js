@@ -1,4 +1,5 @@
-// Where Kaushal has worked and what he built there. `demo` picks the thing to play with (pages/about/work).
+// Where Kaushal has worked and what he built there. Each has one of: a `clip`, a film of the real thing (content/clips.js),
+// a `photo` that explains it (content/photos.js), or a `demo` to play with (pages/about/work).
 // Newest first. `tone` is the colour of the company's poster (styles/career.css).
 export const jobs = [
   {
@@ -11,16 +12,44 @@ export const jobs = [
       {
         title: "Running an event from start to end",
         short: "Events",
-        demo: "event",
+        clip: "event",
         text: "Creating the event, selling passes and tables, letting people in, billing them and showing the report. I’ve worked on every step of it.",
         stack: ["React", "TypeScript", "Java", "Spring Boot"],
       },
       {
         title: "POS, billing and reports",
         short: "POS and billing",
-        demo: "pos",
+        clip: "pos",
         text: "Staff take orders, split and settle bills, and print them. The day’s reports have to match every rupee of it.",
         stack: ["React", "TypeScript", "Spring Boot", "SQL"],
+      },
+      {
+        title: "Guests change seats, the bill follows",
+        short: "Seat move",
+        clip: "move",
+        text: "Staff move a party to another table, or only some of the items. The running order and the bill go along, so nobody writes it twice.",
+        stack: ["React", "TypeScript", "Java", "Spring Boot"],
+      },
+      {
+        title: "One bill, many people paying",
+        short: "Split bills",
+        clip: "split",
+        text: "A table can share its bill, and each person pays in their own way. The bill closes only when every share is in.",
+        stack: ["React", "TypeScript", "Spring Boot"],
+      },
+      {
+        title: "Tickets for the kitchen and the bar",
+        short: "Kitchen tickets",
+        clip: "kitchen",
+        text: "Staff take the order once. The food prints in the kitchen and the drinks print at the bar.",
+        stack: ["Java", "Spring Boot", "React"],
+      },
+      {
+        title: "Entry money you can spend inside",
+        short: "Cover",
+        demo: "cover",
+        text: "The cover paid at the door turns into credit for food and drinks. Orders come out of it first, and the guest pays only what is over.",
+        stack: ["React", "Spring Boot", "SQL"],
       },
       {
         title: "Entry QR that keeps changing",
@@ -32,14 +61,14 @@ export const jobs = [
       {
         title: "Check-in without internet",
         short: "No internet",
-        demo: "offline",
+        photo: "offline",
         text: "When the internet goes, the staff devices talk to each other directly, so every door still has the same list.",
         stack: ["WebRTC", "WebSocket", "IndexedDB", "React"],
       },
       {
         title: "Numbers a venue can act on",
         short: "Analytics",
-        demo: "analytics",
+        clip: "analytics",
         text: "Who came, when it got busy and what sold. I built the analytics screens and worked on how quickly they load.",
         stack: ["React", "Chakra UI", "SQL"],
       },
@@ -53,7 +82,7 @@ export const jobs = [
       {
         title: "Picking a table on the floor plan",
         short: "Tables",
-        demo: "table",
+        clip: "booking",
         text: "Guests see the venue’s real layout and tap the table they want. It also suggests one for the size of the group.",
         stack: ["SVG", "React", "Spring Boot"],
       },
@@ -74,7 +103,7 @@ export const jobs = [
       {
         title: "Many web apps, one shared library",
         short: "Micro-frontends",
-        demo: "shared",
+        photo: "monorepo",
         text: "We split the website into separate apps in one repository. I moved screens across and built many of the shared parts, so one fix reaches every app.",
         stack: ["Micro-frontends", "Monorepo", "React"],
       },
@@ -104,7 +133,7 @@ export const jobs = [
       {
         title: "AI that finds things in a picture",
         short: "AI vision",
-        demo: "detect",
+        clip: "vision",
         text: "I worked on the AI vision app, where a model looks at a camera image and marks vehicles, number plates and road signs.",
         stack: ["Computer vision", "React", "REST APIs"],
       },
@@ -132,7 +161,7 @@ export const jobs = [
       {
         title: "Map plugins and layers",
         short: "Map plugins",
-        demo: "layers",
+        clip: "map",
         text: "I built plugins for their maps. Roads, places and satellite images come from different sources and have to line up as layers on one map.",
         stack: ["Geospatial", "Maps", "React"],
       },

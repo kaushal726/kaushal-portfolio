@@ -1,13 +1,13 @@
 /* Home: a drawer full of folders. Each tab stands a little higher than the folder in front of it. */
 .drawer-section {
   padding-bottom: 0;
-  overflow: hidden;
+  overflow: clip; /* not hidden: going through the tabs by keyboard would scroll the folders out of the drawer */
 }
 
 .files {
   --step: 34px; /* how much of each folder shows above the next one */
   --tab: 56px;
-  --body: 372px;
+  --body: 470px;
   --tabs: 4;
   position: relative;
   height: calc(var(--tab) + var(--step) * var(--count) + var(--body) + 92px);
@@ -65,7 +65,7 @@
 .file__paper {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, min(56%, 600px));
   gap: clamp(20px, 4vw, 60px);
   height: calc(var(--body) - 14px);
   padding: 34px clamp(22px, 3vw, 44px);
@@ -97,24 +97,18 @@
   font-weight: 700;
 }
 
-/* A sheet that slides up out of its folder */
-.file__art {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  place-items: center;
-  min-height: 0;
-  padding: 22px;
+/* A photo that slides up out of its folder */
+.file__photo {
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border: 8px solid #fff;
   border-radius: 20px;
-  background: #fff;
+  object-fit: cover;
   transform: translateY(70px) rotate(5deg);
 }
 
-.file__art svg {
-  height: 100%;
-  max-height: 250px;
-}
-
-.is-open .file__art {
+.is-open .file__photo {
   transform: rotate(1.5deg);
   transition: transform 0.7s cubic-bezier(0.34, 1.5, 0.64, 1) 0.12s;
 }
@@ -157,6 +151,7 @@
 @media (max-width: 1000px) {
   .files {
     --tabs: 2;
+    --body: 400px;
     --step: 44px;
   }
 
@@ -169,7 +164,7 @@
   .files {
     --step: 45px;
     --tab: 46px;
-    --body: 372px;
+    --body: 440px;
     height: calc(var(--tab) + var(--step) * var(--count) + var(--body) + 54px);
     margin-top: 22px;
   }
@@ -194,9 +189,8 @@
     padding: 14px;
   }
 
-  .file__art {
-    height: 142px;
-    padding: 12px;
+  .file__photo {
+    border-width: 5px;
     border-radius: 14px;
   }
 

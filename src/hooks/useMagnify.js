@@ -4,11 +4,9 @@ const REACH = 150; // px either side of the mouse that still rise
 const ITEMS = ".dock__item";
 
 /** Lifts a bar's items like a wave under the mouse: each gets `--near`, 1 right under it and 0 out of reach. */
-export function useMagnify(barRef, onChange) {
-  const lift = (nearOf) => {
+export function useMagnify(barRef) {
+  const lift = (nearOf) =>
     barRef.current.querySelectorAll(ITEMS).forEach((item) => item.style.setProperty("--near", nearOf(item)));
-    onChange();
-  };
 
   return {
     onPointerMove: (event) => {

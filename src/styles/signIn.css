@@ -3,26 +3,46 @@
   min-height: 44px;
 }
 
-.sign-in-card {
+.sign-in .form-error:empty {
+  display: none;
+}
+
+.sign-in-reasons {
   display: grid;
-  justify-items: center;
-  margin-bottom: 18px;
-  padding: 0 16px 26px;
-  border-radius: 24px;
-  background: #0a6b77;
-  color: #fff;
+  gap: 14px;
+  margin: 8px 0 28px;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 600;
+  list-style: none;
 }
 
-.sign-in-card .sign-in {
-  margin-top: 24px;
+.sign-in-reasons li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
 }
 
-.sign-in-card .form-error {
-  color: #ffd9d2;
-  text-align: center;
+.sign-in-reasons .icon {
+  flex: none;
+  box-sizing: border-box;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border-radius: 50%;
+  background: #dff1f2;
+  color: #0a6b77;
 }
 
-.sheet .text-link {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+.sign-in-note {
+  margin-top: 22px;
+  color: #5a5a66;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.sign-in-note a {
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 4px;
 }

@@ -2,7 +2,7 @@ import SiteFooter from "../../components/layout/SiteFooter";
 import CtaPanel from "../../components/ui/CtaPanel";
 import Heading from "../../components/ui/Heading";
 import WideOnly from "../../components/ui/WideOnly";
-import { routes } from "../../content/site";
+import { jobsPath, routes } from "../../content/site";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import ArchitectureShelf from "./ArchitectureShelf";
 import EbillxDeck from "./EbillxDeck";
@@ -39,18 +39,17 @@ const Principles = () => (
 );
 
 const WorkPage = () => {
-  usePageTitle("Work");
+  usePageTitle("Projects");
 
   return (
     <>
       <EbillxHero />
-      <div className="work-row">
-        <EbillxDeck />
-        <ArchitectureShelf />
-      </div>
+      <EbillxDeck />
+      <ArchitectureShelf />
       <WideOnly>
         <Principles />
       </WideOnly>
+      <CtaPanel to={jobsPath}>Where I’ve worked</CtaPanel>
       <CtaPanel to={routes.contact} wash="blush">
         Need someone who thinks like this?
       </CtaPanel>

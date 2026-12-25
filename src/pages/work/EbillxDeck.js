@@ -11,7 +11,7 @@ const titles = ebillxHighlights.map(({ title }) => title);
 
 // Kept out of the renders that follow the fan, so they cost nothing while it moves.
 const Cards = memo(({ pick }) =>
-  ebillxHighlights.map(({ title, text, Art, to }, index) => (
+  ebillxHighlights.map(({ title, text, photo, to }, index) => (
     <Link
       key={title}
       to={to}
@@ -20,9 +20,7 @@ const Cards = memo(({ pick }) =>
       onClick={(event) => !pick(index) && event.preventDefault()}
       onFocus={(event) => event.target.matches(":focus-visible") && pick(index)}
     >
-      <div className="deck__art">
-        <Art />
-      </div>
+      <img src={photo} alt="" draggable={false} />
       <h3>{title}</h3>
       <p>{text}</p>
       <i className="deck__shade" />

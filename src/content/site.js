@@ -26,14 +26,15 @@ export const routes = {
   privacy: "/privacy",
 };
 
+export const jobsPath = `${routes.about}#jobs`;
 export const postPath = (id) => `${routes.community}/${id}`;
 export const editPath = (id) => `${routes.communityWrite}?edit=${id}`;
 
 // `inMenu` pages sit behind "More" in the bar on a phone.
 export const navigation = [
   { label: "Home", to: routes.home, icon: "home" },
-  { label: "About", to: routes.about, icon: "person", inMenu: true },
-  { label: "Work", to: routes.work, icon: "briefcase" },
+  { label: "About", to: routes.about, icon: "smile", inMenu: true },
+  { label: "Projects", to: routes.work, icon: "briefcase" },
   { label: "Community", to: routes.community, icon: "chat" },
   { label: "Guestbook", to: routes.guestbook, icon: "note", inMenu: true },
   { label: "Contact", to: routes.contact, icon: "mail" },

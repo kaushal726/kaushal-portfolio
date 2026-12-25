@@ -2,7 +2,7 @@
 
 export const DAY_MS = 86_400_000;
 
-export const SESSION_DAYS = 30;
+export const SESSION_DAYS = 183; // six months. The site's SignInSheet.js says so too
 export const MIN_SECRET_BYTES = 32;
 export const GOOGLE_CERTS_URL = "https://www.googleapis.com/oauth2/v3/certs";
 export const GOOGLE_ISSUERS = ["https://accounts.google.com", "accounts.google.com"];

@@ -1,11 +1,4 @@
-import {
-  BillArt,
-  GrowthArt,
-  OneBoxArt,
-  ShieldArt,
-  ShopsArt,
-  TogetherArt,
-} from "../components/illustrations/ebillxCards";
+import { photos } from "./photos";
 import { routes } from "./site";
 
 // The shop rules inside e-BillX, read from its controllers. The amounts are worked examples.
@@ -83,37 +76,37 @@ export const ebillxHighlights = [
   {
     title: "The shop’s maths, done",
     text: "GST after discount, average cost, dues, part payments and salaries.",
-    Art: BillArt,
+    photo: photos.bill,
     to: `${routes.ebillx}#shop`,
   },
   {
     title: "No half-saved bills",
     text: "Stock, history, dues and the bill number all change together, or not at all.",
-    Art: TogetherArt,
+    photo: photos.transaction,
     to: `${routes.ebillx}#transaction`,
   },
   {
     title: "Every shop stays separate",
     text: "Many shops share one database, and every lookup checks whose record it is.",
-    Art: ShopsArt,
+    photo: photos.shops,
     to: `${routes.ebillx}#database`,
   },
   {
     title: "Safe by design",
     text: "How it handles guessed passwords, fake bills and bad files, and what I’m adding next.",
-    Art: ShieldArt,
+    photo: photos.security,
     to: `${routes.ebillx}#security`,
   },
   {
     title: "Kept simple",
     text: "Why everything a bill needs lives together, and which parts I would move out first.",
-    Art: OneBoxArt,
+    photo: photos.simple,
     to: `${routes.ebillx}#monolith`,
   },
   {
     title: "Room to grow",
     text: "The plan for more shops, longer history and busier evenings, step by step.",
-    Art: GrowthArt,
+    photo: photos.growth,
     to: `${routes.ebillx}#scaling`,
   },
 ];

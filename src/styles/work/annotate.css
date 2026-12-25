@@ -28,8 +28,8 @@
 }
 
 .mark-up__draft {
-  fill: rgba(20, 20, 26, 0.12);
-  stroke: var(--ink);
+  fill: rgba(255, 255, 255, 0.2);
+  stroke: #fff;
   stroke-dasharray: 6 5;
   stroke-width: 3;
 }

@@ -17,7 +17,7 @@ const ArchitectureDrawer = () => {
     <section id="architectures" className="panel drawer-section">
       <Heading>Architectures I’ve built with</Heading>
       <div ref={ref} className={`files ${seen ? "is-seen" : ""}`} style={{ "--count": architectures.length }}>
-        {architectures.map(({ name, tagline, text, stack, Art }, index) => (
+        {architectures.map(({ name, tagline, text, stack, photo }, index) => (
           <article
             key={name}
             className={`file ${index === open ? "is-open" : ""} ${index > open ? "is-down" : ""}`}
@@ -44,9 +44,7 @@ const ArchitectureDrawer = () => {
                   ))}
                 </ul>
               </div>
-              <div className="file__art">
-                <Art />
-              </div>
+              <img className="file__photo" src={photo} alt="" loading="lazy" />
             </div>
           </article>
         ))}

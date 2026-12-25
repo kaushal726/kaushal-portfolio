@@ -39,7 +39,7 @@ const Title = ({ title, typed }) => {
 };
 
 const Place = ({ place, index, color, spot, typed, chosen }) => {
-  const { title, text, icon, to, Art, tint } = place;
+  const { title, text, icon, to, photo, Art, tint } = place;
   const { x, y, width, height, turn, state } = spot;
   const front = state === "front";
   const away = state === "away";
@@ -64,7 +64,9 @@ const Place = ({ place, index, color, spot, typed, chosen }) => {
       <span className="place__body">
         {front && (
           <span className={`place__art ${tint ? "place__art--tint" : ""}`} style={{ background: tint }}>
-            {Art ? <Art /> : <Icon name={icon} size={92} stroke={1.4} />}
+            {photo && <img className="place__photo" src={photo} alt="" />}
+            {Art && <Art />}
+            {!photo && !Art && <Icon name={icon} size={92} stroke={1.4} />}
           </span>
         )}
         <Icon name={icon} size={24} />

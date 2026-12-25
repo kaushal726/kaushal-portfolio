@@ -299,6 +299,35 @@
   }
 }
 
+.place__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.place__art:has(.place__photo) {
+  padding: 0;
+}
+
+/* With room to spare, the photo stands beside the words, so none of it is cut off. */
+@media (min-width: 761px) {
+  .place--front .place__body:has(.place__photo) {
+    flex-direction: row-reverse;
+    align-items: center;
+  }
+
+  .place--front .place__art:has(.place__photo) {
+    flex: none;
+    height: 100%;
+    aspect-ratio: 3 / 2;
+  }
+
+  .place--front .place__art:has(.place__photo) ~ .place__text {
+    flex: 1;
+    padding: 0 24px;
+  }
+}
+
 .place__art > svg {
   width: 100%;
   max-width: 340px;
