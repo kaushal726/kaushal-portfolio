@@ -7,7 +7,14 @@ const LINE = "M0 30C60 16 100 12 150 12C300 12 300 48 450 48S600 12 750 12S900 4
 
 const Line = ({ className }) => (
   <svg className={`road__line ${className}`} viewBox="0 0 1200 60" preserveAspectRatio="none">
-    <path d={LINE} fill="none" stroke="#14141a" strokeWidth="4" strokeDasharray="8 8" vectorEffect="non-scaling-stroke" />
+    <path
+      d={LINE}
+      fill="none"
+      stroke="#14141a"
+      strokeWidth="4"
+      strokeDasharray="8 8"
+      vectorEffect="non-scaling-stroke"
+    />
   </svg>
 );
 
@@ -27,7 +34,7 @@ const Road = () => {
           {road.map(({ when, title, text, dark, photo, alt }, index) => (
             <li key={when} className={dark ? "stop stop--dark" : "stop"} onPointerEnter={() => visit(index)}>
               <div className="stop__photo">
-                <img src={photo} alt={alt} />
+                <img src={photo} alt={alt} loading="lazy" />
               </div>
               <div className="stop__text">
                 <span className="stop__when">{when}</span>

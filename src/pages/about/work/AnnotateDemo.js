@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import street from "../../../assets/photos/street.jpg";
+import street from "../../../assets/photos/street.webp";
 import "../../../styles/work/annotate.css";
 
 const WIDTH = 300;

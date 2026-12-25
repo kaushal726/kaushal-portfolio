@@ -1,6 +1,6 @@
 import { useState } from "react";
-import map from "../../../assets/photos/pair-map.jpg";
-import satellite from "../../../assets/photos/pair-sat.jpg";
+import map from "../../../assets/photos/pair-map.webp";
+import satellite from "../../../assets/photos/pair-sat.webp";
 import Icon from "../../../components/ui/Icon";
 import "../../../styles/work/swap.css";
 

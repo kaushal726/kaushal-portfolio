@@ -4,8 +4,9 @@ import ButtonLink from "../../components/ui/ButtonLink";
 import Heading from "../../components/ui/Heading";
 import Marked from "../../components/ui/Marked";
 import Portrait from "../../components/ui/Portrait";
+import { portraitSizes } from "../../content/portrait";
 import { bio } from "../../content/profile";
-import { jobsPath, links } from "../../content/site";
+import { jobsPath, links, routes } from "../../content/site";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import Jobs from "./Jobs";
 import Toolbox from "./Toolbox";
@@ -37,7 +38,7 @@ const AboutPage = () => {
               </ButtonLink>
             </div>
           </div>
-          <Portrait className="about-hero__photo" sizes="(max-width: 760px) 320px, (max-width: 1200px) 36vw, 500px" />
+          <Portrait className="about-hero__photo" sizes={portraitSizes[routes.about]} />
         </div>
       </PageHero>
       <WhatIDo />

@@ -38,7 +38,7 @@ const EmailEnvelope = () => {
       <span className="mail__paper">
         <span className="mail__stamp">
           <span>
-            <Portrait sizes="220px" />
+            <Portrait sizes="(max-width: 760px) 130px, 180px" loading="lazy" />
           </span>
         </span>
         <span className="mail__mark">

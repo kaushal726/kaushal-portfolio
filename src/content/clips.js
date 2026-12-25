@@ -1,18 +1,18 @@
-import analyticsPhonePoster from "../assets/clips/analytics-phone.jpg";
+import analyticsPhonePoster from "../assets/clips/analytics-phone.webp";
 import analyticsPhone from "../assets/clips/analytics-phone.mp4";
-import analyticsPoster from "../assets/clips/analytics.jpg";
+import analyticsPoster from "../assets/clips/analytics.webp";
 import analytics from "../assets/clips/analytics.mp4";
-import bookingPoster from "../assets/clips/booking.jpg";
+import bookingPoster from "../assets/clips/booking.webp";
 import booking from "../assets/clips/booking.mp4";
-import eventPoster from "../assets/clips/event.jpg";
+import eventPoster from "../assets/clips/event.webp";
 import event from "../assets/clips/event.mp4";
-import mapPoster from "../assets/clips/map.jpg";
+import mapPoster from "../assets/clips/map.webp";
 import map from "../assets/clips/map.mp4";
-import posPhonePoster from "../assets/clips/pos-phone.jpg";
+import posPhonePoster from "../assets/clips/pos-phone.webp";
 import posPhone from "../assets/clips/pos-phone.mp4";
-import posPoster from "../assets/clips/pos.jpg";
+import posPoster from "../assets/clips/pos.webp";
 import pos from "../assets/clips/pos.mp4";
-import visionPoster from "../assets/clips/vision.jpg";
+import visionPoster from "../assets/clips/vision.webp";
 import vision from "../assets/clips/vision.mp4";
 
 const DESKTOP = { width: 1280, height: 800 };

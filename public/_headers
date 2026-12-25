@@ -1,0 +1,3 @@
+# Files in /static have their content's hash in the name, so a browser never needs to ask for one again.
+/static/*
+  Cache-Control: public, max-age=31536000, immutable

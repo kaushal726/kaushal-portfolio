@@ -1,6 +1,7 @@
 import { memo } from "react";
 import { Link } from "react-router-dom";
 import Heading from "../../components/ui/Heading";
+import Photo from "../../components/ui/Photo";
 import SliderArrows from "../../components/ui/SliderArrows";
 import SliderDots from "../../components/ui/SliderDots";
 import { ebillxHighlights } from "../../content/ebillxRules";
@@ -20,7 +21,7 @@ const Cards = memo(({ pick }) =>
       onClick={(event) => !pick(index) && event.preventDefault()}
       onFocus={(event) => event.target.matches(":focus-visible") && pick(index)}
     >
-      <img src={photo} alt="" draggable={false} />
+      <Photo photo={photo} sizes="(max-width: 760px) 240px, 320px" loading="eager" draggable={false} />
       <h3>{title}</h3>
       <p>{text}</p>
       <i className="deck__shade" />

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import Heading from "../../components/ui/Heading";
 import MyPart from "../../components/ui/MyPart";
+import Photo from "../../components/ui/Photo";
 import { architectures } from "../../content/architectures";
 import { useSeen } from "../../hooks/useSeen";
 import "../../styles/drawer.css";
@@ -46,7 +47,11 @@ const ArchitectureDrawer = () => {
                   ))}
                 </ul>
               </div>
-              <img className="file__photo" src={photo} alt="" loading="lazy" />
+              <Photo
+                className="file__photo"
+                photo={photo}
+                sizes="(max-width: 760px) 300px, (max-width: 1300px) 46vw, 600px"
+              />
             </div>
           </article>
         ))}

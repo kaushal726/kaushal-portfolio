@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../../components/ui/Icon";
+import Photo from "../../components/ui/Photo";
 import { arrangeRoom } from "./roomLayout";
 import { useTorch } from "./useTorch";
 
@@ -64,7 +65,7 @@ const Place = ({ place, index, color, spot, typed, chosen }) => {
       <span className="place__body">
         {front && (
           <span className={`place__art ${tint ? "place__art--tint" : ""}`} style={{ background: tint }}>
-            {photo && <img className="place__photo" src={photo} alt="" />}
+            {photo && <Photo className="place__photo" photo={photo} sizes="(max-width: 760px) 90vw, 600px" />}
             {Art && <Art />}
             {!photo && !Art && <Icon name={icon} size={92} stroke={1.4} />}
           </span>

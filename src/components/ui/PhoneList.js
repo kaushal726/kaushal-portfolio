@@ -4,6 +4,7 @@ import { PHONE } from "../../lib/media";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import BottomSheet from "./BottomSheet";
 import Icon from "./Icon";
+import Photo from "./Photo";
 import "../../styles/phoneList.css";
 
 const ICON_SIZE = { rows: 26, tiles: 32 };
@@ -12,7 +13,7 @@ const plainText = ({ text }) => <p>{text}</p>;
 
 const Picture = ({ photo, icon, look }) => (
   <span className={`phone-list__picture ${photo ? "phone-list__picture--photo" : "phone-list__picture--icon"}`}>
-    {photo && <img src={photo} alt="" loading="lazy" />}
+    {photo && <Photo photo={photo} sizes="100px" />}
     {icon && <Icon name={icon} size={ICON_SIZE[look]} />}
   </span>
 );

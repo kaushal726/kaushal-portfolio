@@ -14,6 +14,19 @@
       property="og:description"
       content="System design, APIs and databases, and the screens in front of them."
     />
+    <script>
+      // Ask for his photo now, on the pages that show it near the top. Otherwise it waits for all of the site's code.
+      (function () {
+        var sizes = <%= JSON.stringify(require("../src/content/portrait.js").portraitSizes) %>[window.location.pathname];
+        if (!sizes) return;
+        var link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "image";
+        link.imageSrcset = "<%= require("../src/content/portrait.js").portraitFiles %>";
+        link.imageSizes = sizes;
+        document.head.appendChild(link);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

@@ -1,7 +1,7 @@
-import desk from "../assets/road/desk.jpg";
-import map from "../assets/road/map.jpg";
-import night from "../assets/road/night.jpg";
-import venue from "../assets/road/venue.jpg";
+import desk from "../assets/road/desk.webp";
+import map from "../assets/road/map.webp";
+import night from "../assets/road/night.webp";
+import venue from "../assets/road/venue.webp";
 
 // First who he is, then the work, in plain words: no scenes and no stories. Never “I built…”, and never when he moved from one company to the next.
 export const bio =

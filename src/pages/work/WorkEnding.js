@@ -42,7 +42,7 @@ const Hello = () => (
       </span>
     </span>
     <span className="hello__photo">
-      <Portrait sizes="(max-width: 760px) 190px, 340px" />
+      <Portrait sizes="(max-width: 760px) 190px, 340px" loading="lazy" />
     </span>
   </Link>
 );

@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../../components/ui/Icon";
+import Photo from "../../components/ui/Photo";
 import { mainWork } from "../../content/career";
 import { photos } from "../../content/photos";
 import { jobsPath } from "../../content/site";
@@ -31,7 +32,13 @@ const TicketArt = () => (
   </div>
 );
 
-const DevicesArt = () => <img className="art-devices" src={photos.offline} alt="" loading="lazy" decoding="async" />;
+const DevicesArt = () => (
+  <Photo
+    className="art-devices"
+    photo={photos.offline}
+    sizes="(max-width: 1300px) 270px, (max-width: 1600px) 350px, 500px"
+  />
+);
 
 /** Many lines run into one. */
 const QueriesArt = () => (

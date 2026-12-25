@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Heading from "../../components/ui/Heading";
 import MyPart from "../../components/ui/MyPart";
+import Photo from "../../components/ui/Photo";
 import PhoneList from "../../components/ui/PhoneList";
 import { architectures } from "../../content/architectures";
 import "../../styles/shelf.css";
@@ -22,7 +23,7 @@ const Stack = ({ stack }) => (
 
 const Details = ({ text, part, stack, photo }) => (
   <>
-    <img className="shelf__sheet-photo" src={photo} alt="" />
+    <Photo className="shelf__sheet-photo" photo={photo} sizes="90vw" />
     <p>{text}</p>
     <MyPart>{part}</MyPart>
     <Stack stack={stack} />
@@ -43,7 +44,11 @@ const Shelf = () => {
               {name}
             </button>
             <article aria-hidden={!isOpen}>
-              <img className="shelf__photo" src={photo} alt="" loading="lazy" />
+              <Photo
+                className="shelf__photo"
+                photo={photo}
+                sizes="(max-width: 1023px) 290px, (max-width: 1600px) 550px, 834px"
+              />
               <div>
                 <h3>{name}</h3>
                 <p className="shelf__tagline">{tagline}</p>

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import Heading from "../../components/ui/Heading";
 import Icon from "../../components/ui/Icon";
+import Photo from "../../components/ui/Photo";
 import { skillKeys } from "../../content/skillKeys";
 import { useSeen } from "../../hooks/useSeen";
 import "../../styles/whatIDo.css";
@@ -38,10 +39,11 @@ const WhatIDo = () => {
               const isOpen = index === open;
               return (
                 (seen || isOpen) && (
-                  <img
+                  <Photo
                     key={key}
                     className={isOpen ? "is-open" : ""}
-                    src={photo}
+                    photo={photo}
+                    sizes="(max-width: 760px) 80vw, 50vw"
                     alt={isOpen ? alt : ""}
                     aria-hidden={!isOpen}
                   />

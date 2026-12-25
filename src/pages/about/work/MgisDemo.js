@@ -1,5 +1,5 @@
 import { useState } from "react";
-import satellite from "../../../assets/photos/pair-sat.jpg";
+import satellite from "../../../assets/photos/pair-sat.webp";
 import { useSteps } from "../../../hooks/useSteps";
 import "../../../styles/work/mgis.css";
 
