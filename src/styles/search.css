@@ -347,7 +347,11 @@
 .place__art .photo-art {
   height: 100%;
   min-height: 0;
-  border-radius: 16px;
+}
+
+/* He stands on the bottom edge. */
+.place__art:has(.photo-art) {
+  padding-bottom: 0;
 }
 
 .place--front .place__text {

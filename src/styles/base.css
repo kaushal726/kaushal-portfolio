@@ -204,6 +204,10 @@ input[type="range"]:focus-visible {
   color: var(--ink);
 }
 
+.my-part {
+  margin-top: 10px;
+}
+
 .card__text {
   margin-top: 10px;
   font-size: 18px;

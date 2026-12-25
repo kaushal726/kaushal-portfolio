@@ -74,18 +74,13 @@
 /* Introduction */
 .intro {
   display: grid;
-  grid-template-columns: 250px minmax(0, 1fr);
+  grid-template-columns: 320px minmax(0, 1fr);
   gap: clamp(26px, 4vw, 60px);
   align-items: center;
 }
 
 .intro__photo {
-  width: 250px;
-  height: 300px;
-  border-radius: 28px;
-  object-fit: cover;
-  object-position: 50% 18%;
-  rotate: -3deg;
+  width: 100%;
 }
 
 .intro__hello {

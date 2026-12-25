@@ -4,6 +4,6 @@ const SITE_NAME = "Kaushal Raj";
 
 export function usePageTitle(title) {
   useEffect(() => {
-    document.title = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME}, full-stack developer`;
+    document.title = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME}, full-stack engineer`;
   }, [title]);
 }

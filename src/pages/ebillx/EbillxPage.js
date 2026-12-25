@@ -52,7 +52,7 @@ const EbillxPage = () => {
             </Heading>
             <p className="lead">
               Billing, stock, dues and staff salaries for many shops on one database, and no bill that is ever half
-              saved. I built the backend.
+              saved. The backend is mine.
             </p>
             <div className="row ebillx-hero__actions">
               <ButtonLink href={links.ebillxDemo} icon="arrowOut" light>

@@ -1,14 +1,14 @@
 import { forwardRef } from "react";
-import photo from "../../assets/kaushal.jpg";
-import { background, bio, offer, roleLine } from "../../content/profile";
+import { bio, roleLine, work } from "../../content/profile";
 import { jobsPath, links } from "../../content/site";
 import ButtonLink from "../../components/ui/ButtonLink";
+import Portrait from "../../components/ui/Portrait";
 import SkillRows from "./SkillRows";
 
 const Introduction = forwardRef((_, ref) => (
   <section ref={ref} id="about" className="panel">
     <div className="intro">
-      <img className="intro__photo" src={photo} alt="Kaushal Raj" width="860" height="937" data-reveal />
+      <Portrait className="intro__photo" />
       <div data-reveal>
         <p className="intro__hello">Namaste, I’m</p>
         <h1 className="intro__name">Kaushal Raj</h1>
@@ -17,9 +17,7 @@ const Introduction = forwardRef((_, ref) => (
     </div>
     <div className="intro__text">
       <p>{bio}</p>
-      <p>
-        {background} {offer}
-      </p>
+      <p>{work}</p>
     </div>
     <div className="row intro__actions">
       <ButtonLink href={links.resume} icon="arrowOut">

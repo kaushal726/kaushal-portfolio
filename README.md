@@ -2,7 +2,7 @@
 
 My portfolio, live at **[kaushalraj.online](https://kaushalraj.online)**.
 
-I'm a full-stack and DevOps developer and an AI engineering enthusiast. This site shows how I work, and visitors can write on it too: publish an article, or draw a note for the wall.
+I'm a full-stack and DevOps engineer and an AI engineering enthusiast. This site shows how I work, and visitors can write on it too: publish an article, or draw a note for the wall.
 
 [![The home page: a white signature on a moving peacock background](docs/home.jpg)](https://kaushalraj.online)
 

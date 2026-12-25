@@ -3,7 +3,8 @@ import { listNotes, noteStatus } from "../lib/guestbook";
 
 const OWN_NOTE_KEY = "guestbook-waiting-note";
 
-const readOwnNote = () => {
+/** This visitor's own note while it waits to be pinned, or null. */
+export const readOwnNote = () => {
   try {
     return JSON.parse(localStorage.getItem(OWN_NOTE_KEY));
   } catch {

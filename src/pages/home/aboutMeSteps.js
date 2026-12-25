@@ -72,7 +72,7 @@ export const aboutMeSteps = [
   },
   {
     title: "How I start",
-    text: "Data first, screen last. A good schema makes everything after it easier, and a bad one follows you for years.",
+    text: "The data first, then the API, and the screen last.",
     card: { icon: "flow", title: "A new feature", note: "The order I build it in", status: "Method" },
     body: (
       <Lines

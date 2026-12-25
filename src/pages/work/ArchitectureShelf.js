@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Heading from "../../components/ui/Heading";
+import MyPart from "../../components/ui/MyPart";
 import PhoneList from "../../components/ui/PhoneList";
 import { architectures } from "../../content/architectures";
 import "../../styles/shelf.css";
@@ -19,10 +20,11 @@ const Stack = ({ stack }) => (
   </div>
 );
 
-const Details = ({ text, stack, photo }) => (
+const Details = ({ text, part, stack, photo }) => (
   <>
     <img className="shelf__sheet-photo" src={photo} alt="" />
     <p>{text}</p>
+    <MyPart>{part}</MyPart>
     <Stack stack={stack} />
   </>
 );
@@ -33,7 +35,7 @@ const Shelf = () => {
 
   return (
     <ul className="shelf" style={{ "--shut-ones": architectures.length - 1 }}>
-      {architectures.map(({ name, tagline, text, stack, photo }, index) => {
+      {architectures.map(({ name, tagline, text, part, stack, photo }, index) => {
         const isOpen = index === open;
         return (
           <li key={name} className={isOpen ? "is-open" : ""} style={{ "--folder": COLORS[index % COLORS.length] }}>
@@ -46,6 +48,7 @@ const Shelf = () => {
                 <h3>{name}</h3>
                 <p className="shelf__tagline">{tagline}</p>
                 <p>{text}</p>
+                <MyPart>{part}</MyPart>
                 <Stack stack={stack} />
               </div>
             </article>

@@ -3,16 +3,14 @@ import map from "../assets/road/map.jpg";
 import night from "../assets/road/night.jpg";
 import venue from "../assets/road/venue.jpg";
 
-// Now, before, and what that means for whoever is reading. Only facts the roles below back up.
+// The systems come first. Never “I built…”, and never when he moved from one company to the next.
 export const bio =
-  "I’m a full-stack developer at Zillout. I build the React and TypeScript screens, the Spring Boot APIs behind them, and the database changes underneath.";
+  "Offline check-in over WebRTC. Entry QRs that keep changing. Micro-frontends, microservices and a modular monolith. This is the kind of work I like most.";
 
-export const background =
-  "Before that, I spent three years at MapmyIndia, building React micro-frontends and the microservices alongside them.";
+export const work =
+  "At Zillout it is React, Java and Spring Boot across five apps, from POS and split billing to seat maps. At MapmyIndia it was React and Angular, for maps and an AI vision app. After hours it is Cloudflare Workers, local-first apps and AI.";
 
-export const roleLine = "Full-stack and DevOps developer, AI engineering enthusiast";
-
-export const offer = "I also work in DevOps, so I can take a feature from the database schema to production.";
+export const roleLine = "Full-stack and DevOps engineer, AI engineering enthusiast";
 
 export const careerStart = { year: 2022, month: 7, day: 1 }; // months count from 0. Only the time since is shown, never the date
 
@@ -62,29 +60,29 @@ export const skillRows = [
 export const road = [
   {
     when: "2022",
-    title: "It began with a search box",
-    text: "An internship at Bright Code, and one React component that had to filter, search and sort without fuss.",
+    title: "My first React component",
+    text: "An internship at Bright Code, and one React list that searches, filters and sorts.",
     photo: desk,
     alt: "A laptop, a notebook and tea on a desk in the morning",
   },
   {
     when: "2022 to 2025",
-    title: "Then I helped India find its way",
-    text: "Three years at MapmyIndia, splitting big map screens into small React apps, with microservices behind them.",
+    title: "Maps at MapmyIndia",
+    text: "Micro-frontends, microservices and an AI vision app, in React and Angular.",
     photo: map,
     alt: "The Mappls map of Kolkata",
   },
   {
     when: "2025 to now",
-    title: "Now I work on the whole stack",
-    text: "At Zillout, from the database to the last button, including devices that keep each other in sync when the internet drops.",
+    title: "Front end and back end at Zillout",
+    text: "Offline check-in, dynamic QR, split billing and seat maps, in React and Spring Boot.",
     photo: venue,
     alt: "A venue's floor plan in the Zillout booking page",
   },
   {
     when: "After hours",
-    title: "And evenings are for my own ideas",
-    text: "Things I build for myself, from an empty file to a live link, with every layer mine to decide.",
+    title: "My own apps, after work",
+    text: "Local-first apps, Cloudflare Workers and a lot of AI.",
     dark: true,
     photo: night,
     alt: "A laptop on a desk at night, with city lights outside",

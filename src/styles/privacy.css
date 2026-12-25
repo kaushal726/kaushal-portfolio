@@ -1,0 +1,157 @@
+.privacy-hero {
+  background: #d3efee;
+}
+
+.privacy-hero__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.privacy-hero .lead {
+  max-width: 30ch;
+  margin-top: 24px;
+}
+
+/* What the visitor's own browser holds */
+.device {
+  padding: clamp(22px, 2.4vw, 34px);
+  border-radius: 30px;
+  background: #fff;
+}
+
+.device h2 {
+  font: 700 24px/1.15 var(--display);
+  letter-spacing: -0.01em;
+}
+
+.device dl {
+  margin: 14px 0 -14px;
+}
+
+.device dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  border-top: 1px solid var(--line);
+}
+
+.device dl > div:first-child {
+  border-top: 0;
+}
+
+.device dt {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.device dd {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink-quiet);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device .is-on dd {
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+
+/* One row for each topic */
+.privacy {
+  padding-block: clamp(24px, 3vw, 48px);
+}
+
+.topic {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1.7fr);
+  align-items: start;
+  gap: 0 clamp(20px, 2.4vw, 36px);
+  padding: clamp(30px, 3.4vw, 50px) 0;
+  border-top: 1px solid rgba(20, 20, 26, 0.12);
+}
+
+.topic:first-child {
+  border-top: 0;
+}
+
+.topic__icon {
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  border-radius: 20px;
+}
+
+.topic h2 {
+  max-width: 14ch;
+  padding-top: 10px;
+  font: 700 clamp(26px, 2.4vw, 34px) / 1.1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.topic .prose,
+.privacy-end .prose {
+  gap: 14px;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.topic .prose {
+  padding-top: 12px;
+}
+
+.privacy-end {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+}
+
+.privacy-end .prose {
+  max-width: 56ch;
+}
+
+@media (max-width: 900px) {
+  .privacy-hero__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .topic {
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 26px 0;
+  }
+
+  .topic__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+  }
+
+  .topic h2 {
+    max-width: none;
+    padding-top: 0;
+    font-size: 23px;
+  }
+
+  .topic .prose {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+
+  .topic .prose,
+  .privacy-end .prose {
+    font-size: 17px;
+  }
+}

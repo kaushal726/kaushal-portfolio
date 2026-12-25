@@ -40,7 +40,7 @@ const SiteFooter = () => (
       <div className="footer__signature" role="img" aria-label="Kaushal Raj">
         <SmallName />
       </div>
-      <p>Full-stack and DevOps developer. Open to collaboration.</p>
+      <p>Full-stack and DevOps engineer. Open to collaboration.</p>
     </div>
     <nav aria-label="Pages">
       {navigation.map(({ label, to }) => (

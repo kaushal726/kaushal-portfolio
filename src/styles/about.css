@@ -5,13 +5,9 @@
   align-items: end;
 }
 
-.about-hero img {
-  width: 100%;
-  aspect-ratio: 4 / 4.6;
-  border-radius: 34px;
-  object-fit: cover;
-  object-position: 50% 15%;
-  rotate: 2.5deg;
+.about-hero__photo {
+  justify-self: center;
+  width: min(100%, 500px);
 }
 
 .about-hero__actions {
@@ -32,15 +28,10 @@
     align-items: stretch;
   }
 
-  .about-hero img {
+  .about-hero__photo {
     order: -1;
-    width: 100%;
-    max-width: none;
-    aspect-ratio: 1 / 0.76;
-    border-radius: 26px;
-    object-fit: cover;
-    object-position: 50% 0;
-    rotate: none;
+    align-self: center;
+    width: min(82%, 320px);
   }
 
   .about-hero .lead {

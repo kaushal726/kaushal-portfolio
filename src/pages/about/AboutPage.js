@@ -1,8 +1,8 @@
-import photo from "../../assets/kaushal.jpg";
 import PageHero from "../../components/layout/PageHero";
 import SiteFooter from "../../components/layout/SiteFooter";
 import ButtonLink from "../../components/ui/ButtonLink";
 import Heading from "../../components/ui/Heading";
+import Portrait from "../../components/ui/Portrait";
 import { bio } from "../../content/profile";
 import { jobsPath, links } from "../../content/site";
 import { usePageTitle } from "../../hooks/usePageTitle";
@@ -34,7 +34,7 @@ const AboutPage = () => {
               </ButtonLink>
             </div>
           </div>
-          <img src={photo} alt="Kaushal Raj" width="860" height="937" data-reveal />
+          <Portrait className="about-hero__photo" />
         </div>
       </PageHero>
       <WhatIDo />

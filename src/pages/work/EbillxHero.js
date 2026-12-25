@@ -55,7 +55,7 @@ const EbillxHero = () => {
     <PageHero className="ebx">
       <div className="ebx__say">
         <h1>e‑BillX</h1>
-        <p className="ebx__line">I built the backend that runs a whole shop. Go on, make a bill.</p>
+        <p className="ebx__line">One backend that runs a whole shop. Go on, make a bill.</p>
         <div className="row ebx__links">
           <ButtonLink to={routes.ebillx} icon="arrowRight">
             Open the architecture

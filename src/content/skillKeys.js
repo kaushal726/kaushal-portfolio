@@ -9,7 +9,7 @@ export const skillKeys = [
     alt: "A screen, an API and a database, one on top of the other",
     color: "#86d6d8",
     title: "Full-stack development",
-    text: "I take a feature from the first sketch to the day it goes live, and look after it from there.",
+    text: "React and TypeScript on one side, Java, Spring Boot and SQL on the other, and the testing and release that come after.",
     stack: ["React", "Java", "Spring Boot", "SQL"],
   },
   {
@@ -39,7 +39,7 @@ export const skillKeys = [
     alt: "An index leading straight to one row of a large table",
     color: "#8fdcab",
     title: "Databases that stay fast",
-    text: "Tables, indexes and queries that hold up as the data grows. I took one busy list from hundreds of queries down to one.",
+    text: "Tables, indexes and queries for data that keeps growing. One busy list went from hundreds of queries to one.",
     stack: ["PostgreSQL", "MongoDB", "MySQL"],
   },
   {
@@ -49,7 +49,7 @@ export const skillKeys = [
     alt: "The same floor plan on a laptop, a tablet and a phone",
     color: "#ffa9bf",
     title: "Devices that stay in step",
-    text: "Change something on one and the others follow. I’ve kept this going even when a venue’s internet goes down.",
+    text: "WebSocket when there is internet, WebRTC between the devices when there isn’t, and IndexedDB on each one.",
     stack: ["WebSocket", "WebRTC", "IndexedDB"],
   },
   {
@@ -59,7 +59,7 @@ export const skillKeys = [
     alt: "A tangled server before, four tidy apps on one base after",
     color: "#a9c4ff",
     title: "Architecture and big cleanups",
-    text: "I’ve split large apps into small ones, moved shared parts into one library, and cleaned up old code along the way.",
+    text: "A modular monolith, micro-frontends, microservices and a monorepo, plus the cleanup that old code needs.",
     stack: ["Micro-frontends", "Microservices", "Monorepo"],
   },
   {
@@ -69,7 +69,7 @@ export const skillKeys = [
     alt: "A release moving through build, test, deploy and live",
     color: "#8fd3f2",
     title: "Getting it live",
-    text: "Building it, testing it with the QA team, shipping it, then fixing whatever comes up after.",
+    text: "Builds, testing with the QA team, releases, and the fixes after a release.",
     stack: ["Docker", "Linux", "Git"],
   },
   {
@@ -79,7 +79,7 @@ export const skillKeys = [
     alt: "A car, a tree and a building marked in a street picture",
     color: "#e0b3f2",
     title: "AI engineering",
-    text: "At MapmyIndia I worked on an AI vision app and a platform for labelling pictures. AI is what I’m most curious about now.",
+    text: "An AI vision app and a platform for labelling pictures at MapmyIndia. AI is what I’m most curious about now.",
     stack: ["Computer vision", "Generative AI"],
   },
 ];

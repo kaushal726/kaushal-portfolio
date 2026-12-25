@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import Heading from "../../components/ui/Heading";
+import MyPart from "../../components/ui/MyPart";
 import { architectures } from "../../content/architectures";
 import { useSeen } from "../../hooks/useSeen";
 import "../../styles/drawer.css";
@@ -17,7 +18,7 @@ const ArchitectureDrawer = () => {
     <section id="architectures" className="panel drawer-section">
       <Heading>Architectures I’ve built with</Heading>
       <div ref={ref} className={`files ${seen ? "is-seen" : ""}`} style={{ "--count": architectures.length }}>
-        {architectures.map(({ name, tagline, text, stack, photo }, index) => (
+        {architectures.map(({ name, tagline, text, part, stack, photo }, index) => (
           <article
             key={name}
             className={`file ${index === open ? "is-open" : ""} ${index > open ? "is-down" : ""}`}
@@ -38,6 +39,7 @@ const ArchitectureDrawer = () => {
               <div className="file__words">
                 <p className="file__tagline">{tagline}</p>
                 <p>{text}</p>
+                <MyPart>{part}</MyPart>
                 <ul>
                   {stack.map((item) => (
                     <li key={item}>{item}</li>
